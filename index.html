@@ -92,19 +92,27 @@
   <main>
     <p class="eyebrow">Enter the world</p>
     <h1>Coria</h1>
-    <p class="series">rem<span class="ember-word">EMBER</span> · Book One</p>
+    <p class="series">rem<span class="ember-word">EMBER</span> · Season One</p>
     <p class="tagline">— your one-line invitation into the world goes here; a sentence that makes a stranger want to step inside —</p>
     <div class="ember-dot"></div>
-    <a class="enter" href="contents.html">Begin reading →</a>
+    <a class="enter" href="/season-1/">Begin reading →</a>
   </main>
 
-  <footer>coria.world</footer>
+  <footer>coria.world · an ecotech sci-fantasy series</footer>
 
 <script>
-  var root = document.documentElement;
-  document.getElementById('themeToggle').addEventListener('click', function () {
-    root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-  });
+  (function () {
+    var root = document.documentElement;
+    try {
+      var saved = localStorage.getItem('coria-theme');
+      if (saved) root.setAttribute('data-theme', saved);
+    } catch (e) {}
+    document.getElementById('themeToggle').addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('coria-theme', next); } catch (e) {}
+    });
+  })();
 </script>
 </body>
 </html>

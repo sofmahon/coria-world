@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>remEMBER — Season One</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#EBE0CA; --paper:#F3EBD8; --ink:#2C2419; --muted:#6E6048;
+    --ember:#B5531E; --rule:#D6C7A8; --ember-glow:transparent;
+    --player-bg:#F3EBD8; --reading:1.18rem;
+  }
+  [data-theme="dark"] {
+    --bg:#14110C; --paper:#1D1812; --ink:#E9E0CC; --muted:#9C8E76;
+    --ember:#EE8A3E; --rule:#2E261B; --ember-glow:rgba(238,138,62,0.45);
+    --player-bg:#1D1812;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Spectral',Georgia,serif; font-size:1.1rem; line-height:1.6;
+    transition:background .5s ease,color .5s ease; -webkit-font-smoothing:antialiased;
+  }
+  /* ---------- header ---------- */
+  .topbar {
+    position:sticky; top:0; z-index:10;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:12px 16px 10px;
+    background:linear-gradient(to bottom,var(--bg) 78%,transparent);
+  }
+  .brand {
+    font-family:'Fraunces',serif; font-size:.95rem; color:var(--muted);
+    text-decoration:none; white-space:nowrap; transition:color .3s ease;
+  }
+  .brand:hover { color:var(--ember); }
+  .brand .ember-word { color:var(--ember); }
+  [data-theme="dark"] .brand .ember-word { text-shadow:0 0 9px var(--ember-glow); }
+  .nav-right { display:inline-flex; align-items:center; gap:9px; flex-wrap:wrap; justify-content:flex-end; }
+  .toggle, .pill {
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--rule); background:var(--paper); color:var(--muted);
+    border-radius:999px; padding:7px 12px; cursor:pointer;
+    font-family:'Spectral',serif; font-size:.82rem; letter-spacing:.04em; line-height:1;
+    transition:border-color .3s ease,color .3s ease;
+    text-decoration:none;
+  }
+  .toggle:hover, .pill:hover { border-color:var(--ember); color:var(--ember); }
+  .toggle:focus-visible, .pill:focus-visible { outline:2px solid var(--ember); outline-offset:2px; }
+  .toggle .dot { width:13px; height:13px; border-radius:50%; background:var(--ember);
+    box-shadow:0 0 0 var(--ember-glow); transition:box-shadow .4s ease; }
+  [data-theme="dark"] .toggle .dot { box-shadow:0 0 12px 1px var(--ember-glow); }
+  .toggle .label-dark { display:none; }
+  [data-theme="dark"] .toggle .label-dark { display:inline; }
+  [data-theme="dark"] .toggle .label-light { display:none; }
+
+  .fontsize {
+    display:inline-flex; align-items:stretch;
+    border:1px solid var(--rule); background:var(--paper);
+    border-radius:999px; overflow:hidden;
+  }
+  .fontsize button {
+    border:none; background:transparent; color:var(--muted); cursor:pointer;
+    font-family:'Fraunces',serif; line-height:1; padding:6px 11px;
+    transition:color .25s ease, background .2s ease;
+  }
+  .fontsize button.smaller { font-size:.78rem; }
+  .fontsize button.larger  { font-size:1.02rem; }
+  .fontsize button:first-child { border-right:1px solid var(--rule); }
+  .fontsize button:hover { color:var(--ember); background:var(--bg); }
+  @media (max-width:420px) {
+    .pill .btn-text { display:none; }
+  }
+
+  /* ---------- main ---------- */
+  main { max-width:38rem; margin:0 auto; padding:6px 22px 80px; }
+  main.wide { max-width:46rem; }
+
+  .eyebrow {
+    font-size:.78rem; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--muted); margin:16px 0 0;
+  }
+  .eyebrow .ember-word { color:var(--ember); }
+  [data-theme="dark"] .eyebrow .ember-word { text-shadow:0 0 10px var(--ember-glow); }
+
+  h1 {
+    font-family:'Fraunces',serif; font-weight:600;
+    font-size:clamp(2.4rem,11vw,3.4rem); line-height:1.04;
+    letter-spacing:-.01em; margin:10px 0 6px;
+  }
+  .lede, .scene-tag {
+    font-family:'Fraunces',serif; font-style:italic; color:var(--muted);
+    font-size:1.15rem; margin:0 0 24px;
+  }
+  .ember-rule {
+    border:none; height:1px; background:var(--rule);
+    margin:0 0 20px; position:relative;
+  }
+  .ember-rule::before {
+    content:""; position:absolute; left:0; top:-3px;
+    width:7px; height:7px; border-radius:50%; background:var(--ember);
+    box-shadow:0 0 0 var(--ember-glow); transition:box-shadow .4s ease;
+  }
+  [data-theme="dark"] .ember-rule::before { box-shadow:0 0 12px 2px var(--ember-glow); }
+
+  /* ---------- scene list (season hub) ---------- */
+  .toc { display:grid; gap:1px; }
+  @media (min-width:760px) { .toc { grid-template-columns:1fr 1fr; column-gap:34px; } }
+  .row {
+    display:flex; align-items:center; gap:10px;
+    border-bottom:1px solid var(--rule);
+    transition:background .2s ease;
+  }
+  .row:hover { background:var(--paper); }
+  .row-link {
+    display:flex; align-items:baseline; gap:12px;
+    flex:1; min-width:0;
+    padding:13px 0 13px 10px;
+    text-decoration:none; color:var(--ink);
+    transition:padding-left .2s ease;
+  }
+  .row:hover .row-link { padding-left:16px; }
+  .row-link .num {
+    font-family:'Fraunces',serif; font-style:italic; color:var(--ember);
+    font-size:.9rem; min-width:2.2rem; flex:0 0 auto;
+  }
+  .row-link .ttl { font-family:'Fraunces',serif; font-weight:600; flex:1; min-width:0; }
+  .row-link .ttl.untitled { color:var(--muted); font-weight:400; font-style:italic; }
+  .row.current .ttl { color:var(--ember); }
+
+  /* inline song play chip (TOC) */
+  .play {
+    flex:0 0 auto;
+    display:inline-flex; align-items:center; gap:7px;
+    margin-right:8px;
+    border:1px solid var(--rule); background:transparent;
+    color:var(--muted); border-radius:999px;
+    padding:6px 11px 6px 9px; cursor:pointer;
+    font-family:'Spectral',serif; font-size:.72rem; letter-spacing:.06em;
+    text-transform:uppercase; white-space:nowrap; line-height:1;
+    transition:border-color .25s ease, color .25s ease, box-shadow .4s ease;
+  }
+  .play:hover { border-color:var(--ember); color:var(--ember); }
+  .play .glyph {
+    width:16px; height:16px; border-radius:50%;
+    display:grid; place-items:center;
+    background:var(--ember); color:#fff; font-size:.6rem; line-height:1;
+    box-shadow:0 0 0 var(--ember-glow); flex:0 0 auto;
+  }
+  [data-theme="dark"] .play .glyph { box-shadow:0 0 8px 1px var(--ember-glow); }
+  .play.playing { color:var(--ember); border-color:var(--ember); }
+  .play.playing .glyph { animation:pulse 1.5s ease-in-out infinite; }
+  @keyframes pulse {
+    0%,100% { box-shadow:0 0 8px 1px var(--ember-glow); }
+    50%     { box-shadow:0 0 16px 4px var(--ember-glow); }
+  }
+
+  /* season meta (hub footer) */
+  .season-meta {
+    display:grid; grid-template-columns:repeat(2,1fr); gap:12px 24px;
+    margin:28px 0 0; padding:18px 2px 0;
+    border-top:1px solid var(--rule);
+    font-size:.82rem; color:var(--muted);
+  }
+  .season-meta dt { letter-spacing:.14em; text-transform:uppercase; font-size:.68rem; }
+  .season-meta dd { margin:4px 0 0; font-family:'Fraunces',serif; font-style:italic; color:var(--ink); }
+
+  /* ---------- scene page ---------- */
+  .progress {
+    display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+    margin:14px 0 4px; padding:0;
+  }
+  .progress .pip {
+    width:8px; height:8px; border-radius:50%;
+    background:transparent; border:1px solid var(--rule);
+    transition:background .2s ease, border-color .2s ease, box-shadow .4s ease;
+  }
+  .progress .pip.done { background:var(--rule); border-color:var(--rule); }
+  .progress .pip.now {
+    background:var(--ember); border-color:var(--ember);
+    box-shadow:0 0 0 var(--ember-glow);
+  }
+  [data-theme="dark"] .progress .pip.now { box-shadow:0 0 10px 2px var(--ember-glow); }
+  .progress .label {
+    margin-left:6px; font-family:'Spectral',serif;
+    font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+  }
+
+  .scene-tag .num { color:var(--ember); font-style:normal; }
+
+  /* song player (scene) */
+  .player {
+    background:var(--player-bg); border:1px solid var(--rule); border-radius:16px;
+    padding:14px 16px; display:flex; align-items:center; gap:14px;
+    margin:0 0 26px;
+  }
+  .play-btn {
+    flex:0 0 auto; width:44px; height:44px; border-radius:50%;
+    border:none; background:var(--ember); color:#fff; cursor:pointer;
+    display:grid; place-items:center;
+    box-shadow:0 0 0 var(--ember-glow);
+    transition:box-shadow .4s ease, transform .15s ease;
+  }
+  .play-btn:active { transform:scale(.94); }
+  [data-theme="dark"] .play-btn { box-shadow:0 0 16px 1px var(--ember-glow); }
+  .play-btn.playing { animation:pulse 1.6s ease-in-out infinite; }
+  .play-btn svg { width:16px; height:16px; display:block; }
+  .track-meta { min-width:0; flex:1; }
+  .track-meta .kind {
+    font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--muted); margin:0 0 4px;
+  }
+  .track-meta .song {
+    font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem; margin:0;
+  }
+  .track-meta .song.tbd { color:var(--muted); font-style:italic; font-weight:400; }
+
+  /* chapter prose */
+  .prose { font-size:var(--reading); transition:font-size .2s ease; }
+  .prose p { margin:0 0 1.35em; }
+  .prose p:first-of-type::first-letter {
+    font-family:'Fraunces',serif; font-weight:600; float:left;
+    font-size:2.9em; line-height:.78; padding:6px 10px 0 0;
+    color:var(--ember); text-shadow:0 0 0 transparent;
+    transition:text-shadow .4s ease;
+  }
+  [data-theme="dark"] .prose p:first-of-type::first-letter { text-shadow:0 0 14px var(--ember-glow); }
+  .prose .dinkus {
+    text-align:center; color:var(--muted); letter-spacing:.6em;
+    margin:2em 0; font-family:'Fraunces',serif;
+  }
+  .placeholder-note {
+    font-size:.8rem; color:var(--muted); font-style:italic;
+    text-align:center; border-top:1px solid var(--rule);
+    margin-top:30px; padding-top:18px;
+  }
+
+  /* scene footer prev/next */
+  .scene-foot {
+    display:flex; align-items:stretch; justify-content:space-between; gap:10px;
+    margin:46px 0 0; padding-top:18px; border-top:1px solid var(--rule);
+  }
+  .scene-foot a {
+    flex:1; min-width:0;
+    display:flex; flex-direction:column; gap:3px;
+    padding:12px 16px; border:1px solid var(--rule); border-radius:14px;
+    text-decoration:none; color:var(--ink);
+    font-family:'Fraunces',serif;
+    transition:border-color .3s ease, background .2s ease;
+  }
+  .scene-foot a:hover { border-color:var(--ember); background:var(--paper); }
+  .scene-foot a.next { text-align:right; align-items:flex-end; }
+  .scene-foot .dir {
+    font-size:.7rem; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--muted); font-family:'Spectral',serif; font-style:normal;
+  }
+  .scene-foot .ttl { font-size:1rem; font-style:italic; }
+  .scene-foot a.disabled { opacity:.35; pointer-events:none; }
+
+  @media (min-width:720px) {
+    body { font-size:1.22rem; }
+    :root { --reading:1.22rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a class="brand" href="/">← <span class="ember-word">Coria</span></a>
+    <div class="nav-right">
+      
+      
+      <button class="toggle" id="themeToggle" aria-label="Switch color theme">
+        <span class="dot"></span>
+        <span class="label-light">Light</span>
+        <span class="label-dark">Dark</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="wide">
+    <p class="eyebrow">Season One &nbsp;·&nbsp; <span class="ember-word">rem</span><span class="ember-word">EMBER</span></p>
+    <h1>remEMBER</h1>
+    <p class="lede">Twelve scenes. A season to enter. Take the lamp and choose your light.</p>
+    <hr class="ember-rule" />
+    <nav class="toc" aria-label="Season 1 scenes">
+
+      <div class="row">
+        <a class="row-link" href="/season-1/scene-01-blood-in-the-water/">
+          <span class="num">I</span>
+          <span class="ttl">Blood in the Water</span>
+        </a>
+        <button class="play" data-src="" aria-label="Play Blood Reigns"><span class="glyph">▶</span>Blood Reigns</button>
+      </div>
+      <div class="row">
+        <a class="row-link" href="/season-1/scene-02-mighty-familiar/">
+          <span class="num">II</span>
+          <span class="ttl">Mighty Familiar</span>
+        </a>
+        <button class="play" data-src="" aria-label="Soundtrack TBD"><span class="glyph">▶</span>soundtrack tbd</button>
+      </div>
+      <div class="row">
+        <a class="row-link" href="/season-1/scene-03-ocean-of-love-and-danger-boy/">
+          <span class="num">III</span>
+          <span class="ttl">Ocean of Love & Danger Boy</span>
+        </a>
+        <button class="play" data-src="" aria-label="Soundtrack TBD"><span class="glyph">▶</span>soundtrack tbd</button>
+      </div>
+      <div class="row">
+        <a class="row-link" href="/season-1/scene-04-docs-in-his-socks/">
+          <span class="num">IV</span>
+          <span class="ttl">Docs in His Socks</span>
+        </a>
+        <button class="play" data-src="" aria-label="Soundtrack TBD"><span class="glyph">▶</span>soundtrack tbd</button>
+      </div>
+      <div class="row">
+        <a class="row-link" href="/season-1/scene-05-starlines-truck-stop/">
+          <span class="num">V</span>
+          <span class="ttl">Starlines Truck Stop</span>
+        </a>
+        <button class="play" data-src="" aria-label="Soundtrack TBD"><span class="glyph">▶</span>soundtrack tbd</button>
+      </div>
+      <div class="row">
+        <a class="row-link" href="/season-1/scene-06-mama-melts-ice/">
+          <span class="num">VI</span>
+          <span class="ttl">Mama Melts Ice</span>
+        </a>
+        <button class="play" data-src="" aria-label="Soundtrack TBD"><span class="glyph">▶</span>soundtrack tbd</button>
+      </div>
+      <div class="row">
+        <a class="row-link" href="/season-1/scene-07-kin-trouble/">
+          <span class="num">VII</span>
+          <span class="ttl">Kin Trouble</span>
+        </a>
+        <button class="play" data-src="" aria-label="Soundtrack TBD"><span class="glyph">▶</span>soundtrack tbd</button>
+      </div>
+      <div class="row">
+        <a class="row-link" href="/season-1/scene-08-prayin-over-me/">
+          <span class="num">VIII</span>
+          <span class="ttl">Prayin' Over Me?</span>
+        </a>
+        <button class="play" data-src="" aria-label="Soundtrack TBD"><span class="glyph">▶</span>soundtrack tbd</button>
+      </div>
+      <div class="row">
+        <a class="row-link" href="/season-1/scene-09-revolvinator/">
+          <span class="num">IX</span>
+          <span class="ttl">Revolvinator</span>
+        </a>
+        <button class="play" data-src="" aria-label="Soundtrack TBD"><span class="glyph">▶</span>soundtrack tbd</button>
+      </div>
+      <div class="row">
+        <a class="row-link" href="/season-1/scene-10-untitled/">
+          <span class="num">X</span>
+          <span class="ttl untitled">untitled</span>
+        </a>
+        <button class="play" data-src="" aria-label="Soundtrack TBD"><span class="glyph">▶</span>soundtrack tbd</button>
+      </div>
+      <div class="row">
+        <a class="row-link" href="/season-1/scene-11-untitled/">
+          <span class="num">XI</span>
+          <span class="ttl untitled">untitled</span>
+        </a>
+        <button class="play" data-src="" aria-label="Soundtrack TBD"><span class="glyph">▶</span>soundtrack tbd</button>
+      </div>
+      <div class="row">
+        <a class="row-link" href="/season-1/scene-12-untitled/">
+          <span class="num">XII</span>
+          <span class="ttl untitled">untitled</span>
+        </a>
+        <button class="play" data-src="" aria-label="Soundtrack TBD"><span class="glyph">▶</span>soundtrack tbd</button>
+      </div>
+    </nav>
+
+    <dl class="season-meta">
+      <div><dt>Series</dt><dd>Coria · Season 1 of 5</dd></div>
+      <div><dt>Scenes</dt><dd>Twelve</dd></div>
+      <div><dt>Genre</dt><dd>ecotech sci-fantasy</dd></div>
+      <div><dt>Status</dt><dd>In the shaping</dd></div>
+    </dl>
+  </main>
+
+<script>
+  // Theme toggle — remembers in localStorage.
+  (function () {
+    var root = document.documentElement;
+    try {
+      var saved = localStorage.getItem('coria-theme');
+      if (saved) root.setAttribute('data-theme', saved);
+    } catch (e) {}
+    var btn = document.getElementById('themeToggle');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('coria-theme', next); } catch (e) {}
+      });
+    }
+  })();
+</script>
+
+
+<script>
+  // Album-style inline song play — one at a time.
+  (function () {
+    var current = null, audio = null;
+    function stop() {
+      if (current) {
+        current.classList.remove('playing');
+        var g = current.querySelector('.glyph');
+        if (g) g.textContent = '▶';
+      }
+      if (audio) { audio.pause(); audio = null; }
+      current = null;
+    }
+    document.querySelectorAll('.play').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (current === btn) { stop(); return; }
+        stop();
+        current = btn;
+        btn.classList.add('playing');
+        var g = btn.querySelector('.glyph');
+        if (g) g.textContent = '❚❚';
+        var src = btn.getAttribute('data-src');
+        if (src) { audio = new Audio(src); audio.play(); audio.onended = stop; }
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
