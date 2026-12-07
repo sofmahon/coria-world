@@ -8,7 +8,7 @@ backend:
   # OAuth proxy — our own Cloudflare Worker at oauth-worker/ in this repo.
   # After deploying the Worker (see oauth-worker/README.md), update the
   # subdomain below to match the Worker's actual URL.
-  base_url: https://coria-oauth.lizsilverman333.workers.dev
+  base_url: https://oauth.coria.world
   auth_endpoint: auth
 
 # Where committed media files live. Audio files uploaded through the editor
