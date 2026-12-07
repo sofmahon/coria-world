@@ -1,0 +1,9 @@
+{
+  // Cloudflare Worker that handles the GitHub OAuth dance for Decap CMS.
+  // Deploys to a workers.dev subdomain (e.g. coria-oauth.<your-handle>.workers.dev)
+  // or to a custom domain if you add a route.
+  "name": "coria-oauth",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-06-12",
+  "observability": { "enabled": true }
+}

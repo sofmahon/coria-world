@@ -5,10 +5,10 @@ backend:
   name: github
   repo: sofmahon/coria-world
   branch: main
-  # OAuth is served by Decap's public proxy — works out of the box.
-  # If Sof later wants to self-host the OAuth proxy on a Cloudflare Worker,
-  # swap this for `base_url: https://your-worker.workers.dev` etc.
-  base_url: https://api.netlify.com
+  # OAuth proxy — our own Cloudflare Worker at oauth-worker/ in this repo.
+  # After deploying the Worker (see oauth-worker/README.md), update the
+  # subdomain below to match the Worker's actual URL.
+  base_url: https://coria-oauth.CHANGE-ME.workers.dev
   auth_endpoint: auth
 
 # Where committed media files live. Audio files uploaded through the editor
