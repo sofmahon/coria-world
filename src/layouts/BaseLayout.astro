@@ -1,0 +1,106 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>{title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="/">
+      <span class="led"></span>
+      <span>Coria</span>
+    </a>
+  </header>
+
+  <slot />
+
+  <script>
+    // ========== Kindle-style reader controls (scene pages only) ==========
+    (function () {
+      var reader = document.getElementById('readerBody');
+      if (!reader) return;
+
+      // reader light/dark mode — persists in localStorage
+      try {
+        var savedMode = localStorage.getItem('coria-reader-mode');
+        if (savedMode === 'dark' || savedMode === 'light') {
+          reader.setAttribute('data-reader', savedMode);
+          document.body.setAttribute('data-current-reader', savedMode);
+        } else {
+          document.body.setAttribute('data-current-reader', 'light');
+        }
+      } catch (e) { document.body.setAttribute('data-current-reader', 'light'); }
+
+      var modeBtn = document.getElementById('readerMode');
+      if (modeBtn) {
+        modeBtn.addEventListener('click', function () {
+          var cur = reader.getAttribute('data-reader') === 'dark' ? 'dark' : 'light';
+          var next = cur === 'dark' ? 'light' : 'dark';
+          reader.setAttribute('data-reader', next);
+          document.body.setAttribute('data-current-reader', next);
+          try { localStorage.setItem('coria-reader-mode', next); } catch (e) {}
+        });
+      }
+
+      // text size — persists per-reader
+      var MIN = 0.95, MAX = 1.55, STEP = 0.09;
+      var size = 1.15;
+      try {
+        var s = parseFloat(localStorage.getItem('coria-reader-size'));
+        if (!isNaN(s)) size = Math.min(MAX, Math.max(MIN, s));
+      } catch (e) {}
+      function apply() {
+        reader.style.setProperty('--r-size', size.toFixed(2) + 'rem');
+        try { localStorage.setItem('coria-reader-size', size.toFixed(2)); } catch (e) {}
+      }
+      apply();
+      var up = document.getElementById('fontUp');
+      var dn = document.getElementById('fontDown');
+      if (up) up.addEventListener('click', function () { size = Math.min(MAX, size + STEP); apply(); });
+      if (dn) dn.addEventListener('click', function () { size = Math.max(MIN, size - STEP); apply(); });
+    })();
+
+    // ========== soundtrack playback ==========
+    // Any button with data-track-src="<url>" plays that audio.
+    // Clicking the one that's playing stops it. Clicking another stops the first.
+    (function () {
+      var audio = null, activeBtn = null;
+
+      function stop() {
+        if (audio) { try { audio.pause(); } catch (e) {} audio = null; }
+        if (activeBtn) activeBtn.classList.remove('playing');
+        activeBtn = null;
+      }
+
+      document.querySelectorAll('[data-track-src]').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault(); e.stopPropagation();
+          var src = btn.getAttribute('data-track-src');
+          if (!src) return;
+
+          if (activeBtn === btn && audio && !audio.paused) { stop(); return; }
+
+          stop();
+          audio = new Audio(src);
+          audio.play().catch(function () { stop(); });
+          audio.addEventListener('ended', stop);
+          activeBtn = btn;
+          btn.classList.add('playing');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

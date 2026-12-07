@@ -1,0 +1,25 @@
+# build artifacts
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# environment
+.env
+.env.production
+
+# macOS
+.DS_Store
+
+# editors
+.vscode/
+.idea/
+
+# NOTE: dist/ is intentionally NOT ignored — it's committed so Cloudflare
+# serves the latest build without needing CI secrets. GitHub Action rebuilds
+# it automatically on every push to main (with [skip ci] to avoid loops).

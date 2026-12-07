@@ -1,0 +1,56 @@
+# Decap CMS config — defines the content model for coria.world
+# Visit /admin/ to log in and edit scenes with a real editor.
+
+backend:
+  name: github
+  repo: sofmahon/coria-world
+  branch: main
+  # OAuth is served by Decap's public proxy — works out of the box.
+  # If Sof later wants to self-host the OAuth proxy on a Cloudflare Worker,
+  # swap this for `base_url: https://your-worker.workers.dev` etc.
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+# Where committed media files live. Audio files uploaded through the editor
+# land in /public/audio/ so the built site can serve them at /audio/<file>.
+media_folder: "public/audio"
+public_folder: "/audio"
+
+# Nice auto-saved drafts and preview while editing.
+publish_mode: simple
+show_preview_links: false
+
+collections:
+  - name: "scenes"
+    label: "Scenes"
+    folder: "src/content/scenes"
+    create: true
+    delete: false # scenes are deleted by renaming/moving — not from the editor
+    slug: "{{fields.slug}}"
+    identifier_field: title
+    summary: "Scene {{number}} — {{title}}  ·  {{soundtrack}}"
+    sortable_fields: [number, title]
+    view_filters:
+      - label: "Untitled only"
+        field: untitled
+        pattern: true
+    fields:
+      - { label: "Scene number (1–12)", name: "number", widget: "number", min: 1, max: 12, step: 1 }
+      - { label: "Title", name: "title", widget: "string" }
+      - label: "Filename slug"
+        name: "slug"
+        widget: "string"
+        hint: "lowercase-with-dashes, becomes the URL. e.g. scene-01-blood-in-the-water"
+      - { label: "Soundtrack name (optional)", name: "soundtrack", widget: "string", required: false, hint: "e.g. Blood Reigns" }
+      - label: "Soundtrack file (optional)"
+        name: "soundtrack_file"
+        widget: "file"
+        required: false
+        media_folder: "/public/audio"
+        public_folder: "/audio"
+        hint: "mp3 file — gets served from /audio/"
+      - { label: "Mark as untitled (hides title)", name: "untitled", widget: "boolean", default: false, required: false }
+      - label: "Scene body (markdown)"
+        name: "body"
+        widget: "markdown"
+        hint: "Your scene prose. *italics*, **bold**, * * * for section breaks."

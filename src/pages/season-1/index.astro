@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const scenes = (await getCollection('scenes')).sort(
+  (a, b) => a.data.number - b.data.number
+);
+---
+<BaseLayout title="remEMBER — Season One">
+  <div class="toc-wrap">
+    <div class="toc-head">
+      <p class="toc-eyebrow">Season One</p>
+      <h1 class="toc-title">rem<span class="emb">EMBER</span></h1>
+    </div>
+
+    <nav class="scenes" aria-label="Season 1 scenes">
+      {scenes.map((scene) => {
+        const { number, title, soundtrack, soundtrack_file, untitled } = scene.data;
+        const displayTitle = untitled ? 'untitled' : title;
+        const padded = number.toString().padStart(2, '0');
+        return (
+          <a href={`/season-1/${scene.id.replace(/\.md$/, '')}/`} class="scene-row">
+            <span class="scene-num">{padded}</span>
+            <span class={untitled ? 'scene-ttl untitled' : 'scene-ttl'}>{displayTitle}</span>
+            {soundtrack && soundtrack_file ? (
+              <button
+                class="play-chip"
+                data-track-src={`/audio/${soundtrack_file}`}
+                aria-label={`Play ${soundtrack}`}
+              >
+                <span class="tri"></span>{soundtrack}
+              </button>
+            ) : soundtrack ? (
+              <button class="play-chip tbd" onclick="event.preventDefault();event.stopPropagation();">
+                <span class="tri"></span>{soundtrack}
+              </button>
+            ) : (
+              <button class="play-chip tbd" onclick="event.preventDefault();event.stopPropagation();">
+                <span class="tri"></span>soundtrack tbd
+              </button>
+            )}
+          </a>
+        );
+      })}
+    </nav>
+  </div>
+</BaseLayout>
