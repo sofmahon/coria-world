@@ -26,7 +26,10 @@ collections:
     folder: "src/content/scenes"
     create: true
     delete: false # scenes are deleted by renaming/moving — not from the editor
-    slug: "{{fields.slug}}"
+    # Filename for new scenes auto-generates from the title:
+    #   "Blood in the Water" → scene-1-blood-in-the-water.md
+    # For existing scenes, the current filename is kept on save.
+    slug: "scene-{{fields.number}}-{{slug}}"
     identifier_field: title
     summary: "Scene {{number}} — {{title}}  ·  {{soundtrack}}"
     sortable_fields: [number, title]
@@ -37,10 +40,6 @@ collections:
     fields:
       - { label: "Scene number (1–12)", name: "number", widget: "number", min: 1, max: 12, step: 1 }
       - { label: "Title", name: "title", widget: "string" }
-      - label: "Filename slug"
-        name: "slug"
-        widget: "string"
-        hint: "lowercase-with-dashes, becomes the URL. e.g. scene-01-blood-in-the-water"
       - { label: "Soundtrack name (optional)", name: "soundtrack", widget: "string", required: false, hint: "e.g. Blood Reigns" }
       - label: "Soundtrack file (optional)"
         name: "soundtrack_file"
