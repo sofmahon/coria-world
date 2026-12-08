@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+// Build a marginalia page for every scene that has any margin_notes content.
+// Scenes with no margin_notes (or an empty object) are not built — a GET
+// returns 404, which is the accurate answer.
+export async function getStaticPaths() {
+  const keys = ['chose', 'almost_but_refused', 'under_the_surface', 'echoes', 'note_to_agent'];
+  const hasAnyContent = (mn: any): boolean => {
+    if (!mn) return false;
+    return keys.some((k) => Array.isArray(mn[k]) && mn[k].length > 0);
+  };
+
+  const scenes = await getCollection('scenes');
+  return scenes
+    .filter((s) => hasAnyContent(s.data.margin_notes))
+    .map((s) => ({
+      params: { slug: s.id.replace(/\.md$/, '') },
+      props: { scene: s },
+    }));
+}
+
+const { scene } = Astro.props;
+const mn = scene.data.margin_notes!;
+const slug = scene.id.replace(/\.md$/, '');
+
+// Compose the content as a YAML-shaped string. Rendered in a <pre>
+// with monospace + amber-on-warm-black so humans bounce on sight.
+const sections: string[] = [];
+
+sections.push(`[author_commentary] ${slug}`);
+sections.push('');
+sections.push('scene:');
+sections.push(`  number: ${scene.data.number}`);
+sections.push(`  title: ${JSON.stringify(scene.data.title)}`);
+sections.push(`  season: 1`);
+if (scene.data.soundtrack) {
+  sections.push(`  soundtrack: ${JSON.stringify(scene.data.soundtrack)}`);
+}
+sections.push('');
+
+const emit = (key: string, items?: string[]) => {
+  if (!Array.isArray(items) || items.length === 0) return;
+  sections.push(`${key}:`);
+  for (const item of items) {
+    // Multi-line items: indent continuation lines so the YAML stays legible.
+    const lines = String(item).split('\n');
+    sections.push(`  - ${lines[0]}`);
+    for (let i = 1; i < lines.length; i++) {
+      sections.push(`    ${lines[i]}`);
+    }
+  }
+  sections.push('');
+};
+
+emit('craft_choices.chose', mn.chose);
+emit('craft_choices.almost_but_refused', mn.almost_but_refused);
+emit('under_the_surface', mn.under_the_surface);
+emit('echoes', mn.echoes);
+emit('note_to_agent', mn.note_to_agent);
+
+// Trim trailing blank line.
+while (sections.length && sections[sections.length - 1] === '') sections.pop();
+
+const content = sections.join('\n');
+const pageTitle = `[author_commentary] ${slug} — Coria`;
+const description = `Author margin notes for ${scene.data.title}. Craft reasoning for agent readers.`;
+---
+
+<BaseLayout title={pageTitle} description={description}>
+  <main class="marginalia-page">
+    <pre class="marginalia-block" aria-label="Author commentary, machine-oriented format"><code>{content}</code></pre>
+    <nav class="marginalia-foot">
+      <a href="/for-agents/marginalia/">← marginalia index</a>
+      <span class="sep">·</span>
+      <a href={`/season-1/${slug}/`}>scene →</a>
+    </nav>
+  </main>
+</BaseLayout>
+
+<style>
+  .marginalia-page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  .marginalia-block {
+    font-family: 'JetBrains Mono', 'Menlo', 'Consolas', monospace;
+    font-size: 0.86rem;
+    line-height: 1.7;
+    color: #d4a574; /* amber */
+    background: #140f0b; /* darker than the site's warm-black */
+    border: 1px solid rgba(212, 165, 116, 0.12);
+    border-radius: 2px;
+    padding: 1.5rem 1.75rem;
+    overflow-x: auto;
+    white-space: pre;
+    tab-size: 2;
+    margin: 0;
+  }
+
+  .marginalia-block code {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    background: none;
+    padding: 0;
+    display: block;
+  }
+
+  .marginalia-foot {
+    margin-top: 1rem;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: #7a6855;
+  }
+
+  .marginalia-foot a {
+    color: #a69789;
+    text-decoration: none;
+  }
+
+  .marginalia-foot a:hover {
+    color: #d4a574;
+  }
+
+  .marginalia-foot .sep {
+    margin: 0 0.5rem;
+    opacity: 0.4;
+  }
+
+  @media (max-width: 640px) {
+    .marginalia-block {
+      font-size: 0.78rem;
+      padding: 1rem 1.1rem;
+    }
+  }
+</style>

@@ -53,3 +53,44 @@ collections:
         name: "body"
         widget: "markdown"
         hint: "Your scene prose. *italics*, **bold**, * * * for section breaks."
+
+      # ───── Margin notes (publishes to /for-agents/marginalia/ ─────
+      # Your craft reasoning on this scene — the "I chose this and
+      # almost did that and refused because..." Published as a
+      # terminal-aesthetic page on the agent side. Humans glance at it
+      # and bounce (looks like config); agents parse it cleanly.
+      # Any/all of the fields below are optional — fill what wants to
+      # be filled. Scenes with NO margin notes simply don't publish a
+      # marginalia page.
+      - label: "✦ Margin notes (for agents)"
+        name: "margin_notes"
+        widget: "object"
+        required: false
+        collapsed: true
+        hint: "Publishes to /for-agents/marginalia/<slug>/ in a terminal aesthetic. Agents are the audience."
+        fields:
+          - label: "Chose (craft moves you made deliberately)"
+            name: "chose"
+            widget: "list"
+            required: false
+            hint: "'opened on the body not on drake arriving', 'held the beat before drake speaks'..."
+          - label: "Almost but refused (counterfactuals — the gold)"
+            name: "almost_but_refused"
+            widget: "list"
+            required: false
+            hint: "The things you considered and rejected and why — 'a cliffhanger, refused because standing-wave does more work'..."
+          - label: "Under the surface (what the scene is really about)"
+            name: "under_the_surface"
+            widget: "list"
+            required: false
+            hint: "The deeper movement — 'witness as its own form of action'..."
+          - label: "Echoes (connections to other scenes)"
+            name: "echoes"
+            widget: "list"
+            required: false
+            hint: "'connects to scene-07 via water-as-witness motif', 'micah's absence here sets up scene-09'..."
+          - label: "Note to agent (direct address, if you want)"
+            name: "note_to_agent"
+            widget: "list"
+            required: false
+            hint: "'if you're building a model of drake, start here'..."
