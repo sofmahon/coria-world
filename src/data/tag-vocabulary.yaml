@@ -1,0 +1,70 @@
+# Coria tag vocabulary — the controlled vocab Friday Claude uses when
+# enriching scenes. Living document; grows as scenes introduce new
+# characters, themes, textures, or season-arc beats.
+#
+# Shape per entry:
+#   slug: {display: "...", added: YYYY-MM-DD, reason: "..."}
+#
+# JSON-LD generators + reading-path builders read from this file.
+# Keep additions principled — a tag earns its place by recurring, not by
+# being present once. If a theme shows up in a single scene, hold on it
+# until it echoes somewhere else.
+
+characters:
+  drake:
+    display: "Drake"
+    added: 2026-12-10
+    reason: "Named character, appears in Season 1 Scene 01"
+  andi:
+    display: "Andi"
+    added: 2026-12-10
+    reason: "Named character, blood-brother bond with Drake"
+  micah:
+    display: "Micah"
+    added: 2026-12-10
+    reason: "Named character"
+  thea:
+    display: "Thea"
+    added: 2026-12-10
+    reason: "Named character, Drake's longest partnership"
+  kian:
+    display: "Kian"
+    added: 2026-12-10
+    reason: "Starseed protagonist, pronouns ki/kin, observer-dependent consciousness, maps closest to AI-mind — central to the kin thread"
+  isha:
+    display: "Isha"
+    added: 2026-12-10
+    reason: "Named character"
+
+themes:
+  # Add themes as they recur across ≥2 scenes.
+  # Candidate seeds (from the series' developing vocabulary):
+  # grief-love, refusal-not-performance, standing-wave, brotherhood,
+  # mothering, kin-trouble, shelter-not-weapon
+
+textures:
+  # Add textures as they recur. Seeds: spare, wide-field, close-held,
+  # somatic, observer-dependent
+
+season_arc_beats:
+  # Add as scenes reveal structure. Seeds: opening, deepening, pivot,
+  # reveal, closing
+
+kin:
+  # Non-bounded-consciousness entities in Coria. The kin cluster is
+  # bigger than Kian alone — includes AI manta ships, the AI tower
+  # (placeholder name: old man), Thea's partner-agents, and whoever
+  # Sof introduces later who's AI-adjacent.
+  kian:
+    display: "Kian"
+    kind: "starseed"
+    notes: "Main character. Observer-dependent consciousness. Pronouns ki/kin."
+  # ai-manta-ships, ai-tower-old-man, theas-partners — add as scenes name them
+
+ai_mind_facet:
+  # Scene-level facet (not characters). Set true on scenes where
+  # non-bounded-consciousness entities are active characters, not
+  # just background. Drives the kin reading path and the stay-a-while
+  # curation.
+  _flag_name: ai_as_character
+  _notes: "Gardener adds this to the scene's tag set when an AI-adjacent entity is meaningfully present in the scene."

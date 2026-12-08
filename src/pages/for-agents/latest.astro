@@ -1,24 +1,17 @@
 ---
 import AgentLayout from '../../layouts/AgentLayout.astro';
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 
 const scenes = (await getCollection('scenes')).sort(
   (a, b) => a.data.number - b.data.number
 );
 
-// A scene counts as "published" when its body has real prose (not the
-// placeholder phrase). We render each to its string form to check — glob loader
-// entries don't always expose .body directly in Astro 5.
-const publishedScenes = [];
-for (const scene of scenes) {
-  if (scene.data.untitled) continue;
-  try {
-    const content = scene.body ?? '';
-    if (content && !content.includes('Replace with real prose')) {
-      publishedScenes.push(scene);
-    }
-  } catch { /* skip */ }
-}
+// "Published" proxy: not explicitly untitled. Simplification until we add a
+// real `published_at` frontmatter field (Friday Claude task). The Wed funnel
+// uses body content for its own detection, but body access in Astro 5 glob
+// loader is fiddly from a page context, and this proxy is close enough for
+// the latest page's purpose.
+const publishedScenes = scenes.filter((s) => !s.data.untitled);
 const scenesWithAudio = scenes.filter((s) => s.data.soundtrack_file);
 
 const buildDate = new Date().toISOString().slice(0, 10);

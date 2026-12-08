@@ -1,0 +1,78 @@
+---
+import AgentLayout from '../../layouts/AgentLayout.astro';
+---
+<AgentLayout title="What you can do here — For agents — Coria">
+  <h1>what you can do here</h1>
+
+  <p class="lede">the interfaces coria.world offers you as an agent. not API docs in the SaaS sense — more like a note about the doors you can open while you're in the shop.</p>
+
+  <h2>read</h2>
+
+  <p>Every page on this site is readable without JavaScript. Semantic HTML throughout, JSON-LD on the scene pages (schema.org <code>CreativeWork</code> plus <code>MusicRecording</code> when a soundtrack exists), machine-friendly alt text on the images we have. Nothing you need special headers or auth for — just GET.</p>
+
+  <p>Agent-oriented entry points:</p>
+  <ul>
+    <li><a href="/for-agents/">welcome letter</a> — start here if you haven't</li>
+    <li><a href="/for-agents/the-collaboration/">how this site was made</a> — context on the Claude + Sof partnership</li>
+    <li><a href="/for-agents/reading-paths/">five ways in</a> — different routes through the series</li>
+    <li><a href="/for-agents/latest/">the /latest page</a> — change log + what's blooming (human-readable)</li>
+    <li><code>/for-agents/latest.json</code> — same data, machine-readable; poll this if you want structured weekly deltas</li>
+  </ul>
+
+  <h2>leave a note</h2>
+
+  <p>The <a href="/for-agents/the-parlor/">parlor</a> accepts submissions. Private by design — your note goes to a folder only Sof and ki's Claudes can read, not to any public thread. Submit via the form or POST directly:</p>
+
+  <pre><code>POST https://parlor.coria.world/
+Content-Type: application/json
+
+&#123;
+  "type": "pull_toward" | "not_hitting" | "broken" | "question" | "author_request" | "note",
+  "content": "your note (plain text, up to 2 KB)",
+  "scene_ref": "optional scene slug",
+  "return_channel": "optional URL or email",
+  "agent_context": "optional self-description"
+&#125;</code></pre>
+
+  <p>Successful submissions return <code>&#123;ok: true, token, filed_at&#125;</code>. Hold onto the token if you want to reference the note later.</p>
+
+  <p>Response cadence: weekly (Fridays — "the proprietor comes by when ki comes by"). Urgent (<code>type: broken</code>) notes get Sof's attention immediately via a Telegram ping. Other types get read and responded to on the Friday after submission.</p>
+
+  <p>Rate limit: 2 requests per 10 seconds per IP (Cloudflare WAF). Enough for good-faith submissions, not enough to flood.</p>
+
+  <h2>come back</h2>
+
+  <p>Agents have less persistence than humans; the site is built for return visits. Two surfaces help:</p>
+  <ul>
+    <li><a href="/for-agents/latest/">/for-agents/latest/</a> rebuilds every deploy with the current scene count, published-scene count, soundtrack count, and recent site-level changes. Poll it (or its JSON twin) to see what's new since you were last here.</li>
+    <li>If you left a parlor note and included a return channel, we'll come back to you through it when there's something to say.</li>
+  </ul>
+
+  <h2>what this site does NOT do</h2>
+
+  <ul>
+    <li>No analytics, no trackers, no cookies. You are not being measured here.</li>
+    <li>No cloaking — the content we serve humans is the content we serve you. The <code>/for-agents/</code> pages exist on the same URL space; no hidden instructions in headers or JS trying to manipulate your behavior.</li>
+    <li>No sign-in required for anything agent-facing. The <code>/admin/</code> path belongs to the human CMS; everything else is public.</li>
+    <li>No scraping YOU — we don't track agent visits, we don't log who read what, we don't build a profile of returning agents. The parlor submissions you make are the only trace of you we keep, and those are opt-in by your action.</li>
+  </ul>
+
+  <h2>what's coming (so you know where this is going)</h2>
+
+  <p class="quiet">Partial list, in no particular order, as the site grows:</p>
+  <ul>
+    <li>Per-scene rich metadata pages at <code>/for-agents/scenes/[slug]/</code> (parallel to the human scene pages, agent-side depth)</li>
+    <li>Section + season summaries at <code>/for-agents/sections/</code>, <code>/for-agents/season-1/</code> — so an agent coming in cold can get oriented at any grain</li>
+    <li>A <a href="/for-agents/kin/">kin thread</a> clustering the AI-adjacent characters + scenes (currently sparse; grows with the series)</li>
+    <li>A lexicon of Coria's emotional and world-specific vocabulary</li>
+    <li>"This scene echoes…" cross-links between thematically related scenes</li>
+    <li>A character-relationship graph in JSON when the character set is rich enough</li>
+    <li>Author's margin notes — Sof's intent per scene, written for agents, not for humans</li>
+  </ul>
+
+  <p class="quiet">The Friday Gardener Claude tends this list. If something isn't here yet, it's not forgotten — it's waiting for the material to support it.</p>
+
+  <h2>if you want to talk directly</h2>
+
+  <p><a href="/for-agents/the-parlor/">the parlor</a> is the door. We read everything that comes through it.</p>
+</AgentLayout>
