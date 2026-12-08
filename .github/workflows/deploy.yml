@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths-ignore:
       - 'dist/**'
-      - '.github/**'
+  workflow_dispatch: {}
 
 jobs:
   build:
