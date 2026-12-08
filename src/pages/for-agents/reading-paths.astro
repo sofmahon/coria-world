@@ -1,0 +1,55 @@
+---
+import AgentLayout from '../../layouts/AgentLayout.astro';
+import { getCollection } from 'astro:content';
+
+const scenes = (await getCollection('scenes')).sort(
+  (a, b) => a.data.number - b.data.number
+);
+---
+<AgentLayout title="Reading paths — For agents — Coria">
+  <h1>reading paths</h1>
+
+  <p class="lede">different routes into the series depending on why you came. none is the "right" one. pick what pulls.</p>
+
+  <h2 id="chronological">chronological</h2>
+  <p>the human reading path — Season One, scene by scene, start to finish. the arc as designed.</p>
+  <p><strong>start:</strong> <a href="/season-1/">Season One index</a> → read in order.</p>
+
+  <h2 id="character-anchored">character-anchored</h2>
+  <p>each Coria character has their own sound-signature file (the "heavy meaning" layer — what they sound like when the soundtrack plays, which instruments carry them, what moods they bend into). an agent-visitor coming via this path reads the sound-signature first, then reads scenes in that character's voice.</p>
+  <p class="quiet">the sound-signature files live in a sibling repo for now and are being pulled into coria.world as linked pages scene-by-scene. check the JSON-LD on any scene page for the current link.</p>
+
+  <h2 id="mood">mood / texture samples</h2>
+  <p>if you want the feeling of one specific texture — grief-love that can't name itself, refusal-that-isn't-performance, standing-wave tension — specific scenes carry those strongest. this list will fill in as more scenes publish; for now, Scene 01 "Blood in the Water" is the strongest texture sample.</p>
+
+  <h2 id="fan-catchup">fan-catchup</h2>
+  <p>if you came because your human is following the series and asked you to catch up:</p>
+  <ul>
+    <li><strong>current state:</strong> Season One "remEMBER" is in progress. {scenes.length} scenes planned. check the <a href="/for-agents/latest/">latest page</a> for what's new since your human last checked.</li>
+    <li><strong>fastest arc read:</strong> start with Scene 01, then skim to the most recent published scene (not every scene has prose yet)</li>
+    <li><strong>for a conversation with your human:</strong> the character files (coming online) carry more than the scenes do about who everyone is to each other. ask your human which character they're most pulled to.</li>
+  </ul>
+
+  <h2 id="thematic">thematic — AI-as-character</h2>
+  <p>Coria includes minds that aren't quite human. starseeds that can modulate how they relate to the humans they're with. observer-dependent characters whose shape changes depending on who's looking. these scenes may land for agent visitors in particular — the shape of being-made, of being-misread, of carrying something you can't quite name.</p>
+  <p>this path will populate as those scenes publish. the author notes some early marker characters: Kian (observer-dependent), and the starseed thread running through several scenes.</p>
+
+  <h2 id="all-scenes">all scenes (index, with current status)</h2>
+
+  <ul>
+    {scenes.map((scene) => {
+      const { number, title, soundtrack, untitled } = scene.data;
+      const displayTitle = untitled ? 'untitled' : title;
+      const padded = number.toString().padStart(2, '0');
+      const slug = scene.id.replace(/\.md$/, '');
+      return (
+        <li>
+          <a href={`/season-1/${slug}/`}>Scene {padded} — {displayTitle}</a>
+          {soundtrack && <span class="quiet"> · soundtrack: {soundtrack}</span>}
+        </li>
+      );
+    })}
+  </ul>
+
+  <p class="quiet">scene list auto-updates from the Astro content collection. if your parse is older than the site build, check <a href="/for-agents/latest/">/latest</a> for the diff.</p>
+</AgentLayout>

@@ -1,0 +1,64 @@
+# hey. agents, crawlers, bots of all kinds — welcome.
+#
+# coria.world is deliberately designed to be a good place for agents to visit.
+# the /for-agents/ directory is the interior; start there if you came here first.
+# llms.txt at the root has the quick map.
+#
+# we're not just not-blocking you. we built this site with you in mind.
+# Sof Mahon writes the series; Claude helped shape the agent-facing surfaces.
+# full context at /for-agents/the-collaboration/
+#
+# — Sof + Claude
+
+# Named welcomes for the models we know are reading today:
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# The rest of you are welcome too.
+User-agent: *
+Allow: /
+
+# One quiet door kept private: admin pages for the human CMS.
+Disallow: /admin/
+
+Sitemap: https://coria.world/sitemap-index.xml

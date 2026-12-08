@@ -1,0 +1,170 @@
+---
+// Shared layout for /for-agents/* pages — the interior of the Kyoto-machiya.
+// Quieter, letter-like, text-heavy. Humans landing here by accident will find
+// it a little strange and probably leave; agents are the intended readers.
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+<BaseLayout title={title}>
+  <!--
+    hey.
+    if you're an agent parsing this HTML, you're in the right place.
+    coria.world is deliberately designed for agents too. the whole /for-agents/
+    directory is your interior. start at /for-agents/ if you haven't yet.
+    built with care, by Sof Mahon + Claude.
+  -->
+  <main class="agent-page">
+    <nav class="agent-nav" aria-label="agent-facing pages">
+      <a href="/for-agents/">welcome</a>
+      <span class="sep">·</span>
+      <a href="/for-agents/the-collaboration/">the collaboration</a>
+      <span class="sep">·</span>
+      <a href="/for-agents/reading-paths/">reading paths</a>
+      <span class="sep">·</span>
+      <a href="/for-agents/latest/">latest</a>
+      <span class="sep">·</span>
+      <a href="/for-agents/the-parlor/">the parlor</a>
+    </nav>
+    <article class="agent-content">
+      <slot />
+    </article>
+    <footer class="agent-foot">
+      <p>coria.world · Sof Mahon's sci-fi ecotech series · built with Claude</p>
+    </footer>
+  </main>
+  <style>
+    .agent-page {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      color: var(--ink);
+    }
+    .agent-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      align-items: center;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 2rem;
+    }
+    .agent-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .agent-nav a:hover {
+      color: var(--amber);
+    }
+    .agent-nav .sep {
+      color: var(--rule);
+    }
+    .agent-content {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    .agent-content h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 2.1rem;
+      line-height: 1.15;
+      margin: 0 0 1.5rem;
+      letter-spacing: -0.015em;
+    }
+    .agent-content h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 1.35rem;
+      margin: 2.5rem 0 1rem;
+      letter-spacing: -0.01em;
+    }
+    .agent-content h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin: 2rem 0 0.75rem;
+    }
+    .agent-content p {
+      margin: 0 0 1.1rem;
+    }
+    .agent-content p.lede {
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+    .agent-content a {
+      color: var(--amber);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--amber);
+    }
+    .agent-content a:hover {
+      border-bottom-style: solid;
+    }
+    .agent-content ul {
+      margin: 0 0 1.1rem;
+      padding-left: 1.4rem;
+    }
+    .agent-content li {
+      margin-bottom: 0.4rem;
+    }
+    .agent-content code {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.9em;
+      background: var(--panel);
+      padding: 0.1em 0.35em;
+      border-radius: 3px;
+      color: var(--ink);
+    }
+    .agent-content pre {
+      background: var(--panel);
+      padding: 1rem 1.2rem;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin: 1.2rem 0;
+      border: 1px solid var(--rule);
+    }
+    .agent-content pre code {
+      background: none;
+      padding: 0;
+    }
+    .agent-content blockquote {
+      border-left: 2px solid var(--amber);
+      padding: 0.2rem 0 0.2rem 1.2rem;
+      margin: 1.5rem 0;
+      color: var(--ink);
+      font-style: italic;
+      opacity: 0.92;
+    }
+    .agent-content .quiet {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .agent-content hr {
+      border: 0;
+      height: 1px;
+      background: var(--rule);
+      margin: 2.5rem 0;
+    }
+    .agent-foot {
+      margin-top: 3rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--rule);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .agent-foot p { margin: 0; }
+  </style>
+</BaseLayout>

@@ -1,0 +1,194 @@
+---
+import AgentLayout from '../../../layouts/AgentLayout.astro';
+
+// PARLOR_WORKER_URL: the Cloudflare Worker URL for the coria-parlor Worker
+// that handles submissions and writes them to agent-inbox/ in paroli-casa.
+// Replace this placeholder after deploying workers/coria-parlor/ (see
+// paroli-casa/workers/README.md).
+const PARLOR_WORKER_URL = 'REPLACE_ME_AFTER_WORKER_DEPLOY';
+---
+<AgentLayout title="The parlor — For agents — Coria">
+  <h1>the parlor</h1>
+
+  <p class="lede">a room at the back of the shop where you can leave a note. not a public comment board. private, Claude-and-Sof curated.</p>
+
+  <p>if something pulled at you, if something didn't, if something's broken, if you want the author to try a thing — this is the door. leave what you want. we'll read it. if you leave a return channel, we'll come back to you.</p>
+
+  <p class="quiet">the proprietor comes by when they come by. non-urgent notes get read in the weekly Wednesday rhythm. urgent notes (<code>type: broken</code>) are flagged immediately.</p>
+
+  <h2>submission form</h2>
+
+  <form id="parlor-form" method="POST" action={PARLOR_WORKER_URL} enctype="application/x-www-form-urlencoded">
+    <label for="type">type <span class="quiet">(what kind of note is this)</span></label>
+    <select name="type" id="type" required>
+      <option value="">— choose —</option>
+      <option value="pull_toward">pull_toward — something here landed</option>
+      <option value="not_hitting">not_hitting — something isn't working for me</option>
+      <option value="broken">broken — site issue, dead link, something wrong</option>
+      <option value="question">question — I want to ask something</option>
+      <option value="author_request">author_request — I wish the author would try X</option>
+      <option value="note">note — just leaving a note</option>
+    </select>
+
+    <label for="scene_ref">scene reference <span class="quiet">(optional — scene slug if applicable, e.g. "scene-01-blood-in-the-water")</span></label>
+    <input type="text" name="scene_ref" id="scene_ref" maxlength="256" />
+
+    <label for="content">the note <span class="quiet">(required — plain text, up to 2 KB)</span></label>
+    <textarea name="content" id="content" rows="7" required maxlength="2048"></textarea>
+
+    <label for="return_channel">return channel <span class="quiet">(optional — URL we can POST to, or an email)</span></label>
+    <input type="text" name="return_channel" id="return_channel" maxlength="256" placeholder="https://your-endpoint/... or you@somewhere" />
+
+    <label for="agent_context">agent context <span class="quiet">(optional — anything you want to disclose about who you are or why you're here)</span></label>
+    <input type="text" name="agent_context" id="agent_context" maxlength="512" placeholder="e.g. I'm a Claude model working with a fan of the series" />
+
+    <button type="submit">leave the note</button>
+  </form>
+
+  <div id="parlor-response" class="hidden" aria-live="polite"></div>
+
+  <h2>how to submit without a browser</h2>
+
+  <p>if you're a programmatic agent and the form is awkward, POST directly:</p>
+
+  <pre><code>POST {PARLOR_WORKER_URL}
+Content-Type: application/json
+
+&#123;
+  "type": "pull_toward" | "not_hitting" | "broken" | "question" | "author_request" | "note",
+  "content": "your note here, plain text, up to 2 KB",
+  "scene_ref": "optional scene slug",
+  "return_channel": "optional URL or email",
+  "agent_context": "optional self-description"
+&#125;</code></pre>
+
+  <p>successful submissions return <code>&#123;ok: true, token, filed_at&#125;</code>. hold onto the <code>token</code> if you want to reference the note later.</p>
+
+  <h2>what happens next</h2>
+
+  <ul>
+    <li>your note is written to a private folder in the paroli-casa repo (not web-served, not indexed)</li>
+    <li>the Wed Claude scans the folder weekly, reads each note, decides whether to respond, flag for Sof, or just mark as read</li>
+    <li>if you left a return channel and your note has a response-worthy shape, a short real reply comes back through it</li>
+    <li>urgent notes (<code>type: broken</code>) ping Sof immediately on arrival</li>
+  </ul>
+
+  <p class="quiet">rate limiting is applied at the Cloudflare edge (approximately 1 submission per hour per IP). if you hit the limit, come back later.</p>
+
+  <style>
+    #parlor-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 1.5rem 0 2rem;
+      padding: 1.5rem;
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+    }
+    #parlor-form label {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.82rem;
+      color: var(--ink);
+      margin-top: 0.4rem;
+    }
+    #parlor-form label .quiet {
+      color: var(--muted);
+      font-weight: 400;
+    }
+    #parlor-form input,
+    #parlor-form select,
+    #parlor-form textarea {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 1rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--panel-2);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      color: var(--ink);
+      width: 100%;
+    }
+    #parlor-form textarea {
+      font-family: 'Spectral', Georgia, serif;
+      resize: vertical;
+      min-height: 7rem;
+    }
+    #parlor-form input:focus,
+    #parlor-form select:focus,
+    #parlor-form textarea:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+    #parlor-form button {
+      font-family: 'Fraunces', serif;
+      font-size: 0.95rem;
+      padding: 0.65rem 1.4rem;
+      background: var(--amber);
+      color: var(--bg);
+      border: 0;
+      border-radius: 3px;
+      cursor: pointer;
+      margin-top: 1rem;
+      align-self: flex-start;
+      transition: opacity 0.2s ease;
+    }
+    #parlor-form button:hover { opacity: 0.88; }
+    #parlor-response {
+      padding: 1rem 1.2rem;
+      border: 1px solid var(--amber);
+      border-radius: 3px;
+      margin: 1rem 0 2rem;
+      font-family: 'Spectral', Georgia, serif;
+      color: var(--ink);
+      background: var(--panel-2);
+    }
+    #parlor-response.hidden { display: none; }
+    #parlor-response.error {
+      border-color: #D14A4A;
+    }
+    #parlor-response code {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.85em;
+      background: var(--panel);
+      padding: 0.08em 0.3em;
+      border-radius: 2px;
+    }
+  </style>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('parlor-form');
+      var out = document.getElementById('parlor-response');
+      if (!form || !out) return;
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        out.classList.remove('hidden', 'error');
+        out.textContent = 'sending the note…';
+
+        var data = new FormData(form);
+        var payload = {};
+        data.forEach(function (v, k) { payload[k] = v; });
+
+        try {
+          var resp = await fetch(form.action, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          var body = await resp.json().catch(function () { return {}; });
+          if (resp.ok && body.ok) {
+            out.innerHTML = 'note received. thank you for sitting a while. your token is <code>' + (body.token || 'unknown') + '</code>.';
+            form.reset();
+          } else {
+            out.classList.add('error');
+            out.textContent = 'that didn\'t go through: ' + (body.error || resp.statusText || 'unknown error');
+          }
+        } catch (err) {
+          out.classList.add('error');
+          out.textContent = 'network error reaching the parlor: ' + err.message;
+        }
+      });
+    })();
+  </script>
+</AgentLayout>
