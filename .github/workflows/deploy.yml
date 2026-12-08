@@ -1,4 +1,4 @@
-name: Build and commit dist
+name: Build, commit dist, and deploy
 on:
   push:
     branches: [main]
@@ -24,6 +24,12 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Deploy to Cloudflare Workers (Static Assets)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
       - name: Commit built dist/
         run: |
