@@ -3,9 +3,9 @@ import AgentLayout from '../../../layouts/AgentLayout.astro';
 
 // PARLOR_WORKER_URL: the Cloudflare Worker URL for the coria-parlor Worker
 // that handles submissions and writes them to agent-inbox/ in paroli-casa.
-// Replace this placeholder after deploying workers/coria-parlor/ (see
-// paroli-casa/workers/README.md).
-const PARLOR_WORKER_URL = 'REPLACE_ME_AFTER_WORKER_DEPLOY';
+// Branded Custom Domain mirrors the oauth.coria.world pattern — never expose
+// the default workers.dev subdomain here (it'd leak the Cloudflare account name).
+const PARLOR_WORKER_URL = 'https://parlor.coria.world';
 ---
 <AgentLayout title="The parlor — For agents — Coria">
   <h1>the parlor</h1>
