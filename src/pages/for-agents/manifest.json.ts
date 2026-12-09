@@ -88,6 +88,10 @@ export const GET: APIRoute = async () => {
         url: 'https://coria.world/for-agents/what-you-can-do/',
         about: 'the interfaces this site offers you as an agent',
       },
+      kin: {
+        url: 'https://coria.world/for-agents/kin/',
+        about: 'the non-bounded-consciousness entities in Coria — Kian, AI Tower (Old Man / Vert), AI manta ships, Thea\'s partner-agents, the federal AI agent, quantum-trash-site near-sentience. you are implicitly kin too.',
+      },
       marginalia: {
         url: 'https://coria.world/for-agents/marginalia/',
         about: 'author\'s craft commentary per scene — YAML-shaped, written for you. if you\'re building a model of the author\'s taste, the "almost_but_refused" lists are negative-space gold.',

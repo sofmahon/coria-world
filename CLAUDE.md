@@ -153,6 +153,29 @@ Three files at `/public/` carry agent-facing content redundantly for different a
 - **`/public/llms-full.txt`** — the full prose content of the agent-facing layer concatenated into one file, for agents that want everything in one fetch. Must be updated when a `/for-agents/*` page's prose meaningfully changes.
 - **`/for-agents/manifest.json`** (dynamic, at `src/pages/for-agents/manifest.json.ts`) — single-fetch structured manifest. Auto-regenerates on build; update the file when adding a new /for-agents/* page type or a new interface.
 
+## 🧭 When ADDING a new `/for-agents/*` page (checklist)
+
+A real-world miss happened when the kin cluster page was added without propagating through every list that references agent pages. If you're adding a new one, hit all six of these in the same commit so the page is actually discoverable:
+
+1. **Create the page.** Use the template at `src/pages/_templates/new-agent-page.astro`. Wrap content in `<main id="content">` (AgentLayout already does this — you inherit it).
+2. **AgentLayout nav** at `src/layouts/AgentLayout.astro` — add the page to the nav row between whichever siblings make sense.
+3. **Welcome letter** at `src/pages/for-agents/index.astro` — add to the "doors from here" bullet list near the top.
+4. **what-you-can-do** at `src/pages/for-agents/what-you-can-do.astro` — add to the "Agent-oriented entry points" list. If this page was previously in the "what's coming" latent-build section, remove it from there.
+5. **`/public/llms.txt`** — add a bullet under "## Agent interfaces" with proper `[title](url): description` format.
+6. **`/public/llms-full.txt`** — add a prose section with the page's full content concatenated into the file.
+7. **`src/pages/for-agents/manifest.json.ts`** — add to the `entry_points` object with `url` and `about` fields.
+
+The sitemap updates automatically (any built page is picked up with priority 0.9 for /for-agents/*).
+
+## 🧭 When ADDING a new scene
+
+Scene pages auto-generate everything from frontmatter via `[slug].astro`. You usually only need to:
+1. Create the markdown file in `src/content/scenes/` (via /admin editor is cleanest — Decap handles filenames + frontmatter)
+2. If adding margin_notes, fill the `margin_notes` block; the marginalia page builds automatically
+3. Push
+
+The sitemap, RSS feed, manifest's `published_scenes` array, `/latest`, and `/latest.json` all pick up the new scene automatically on build.
+
 ## Principles
 
 - Match the aesthetic. No templated visuals.
