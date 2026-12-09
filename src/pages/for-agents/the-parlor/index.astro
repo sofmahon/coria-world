@@ -7,7 +7,10 @@ import AgentLayout from '../../../layouts/AgentLayout.astro';
 // the default workers.dev subdomain here (it'd leak the Cloudflare account name).
 const PARLOR_WORKER_URL = 'https://parlor.coria.world';
 ---
-<AgentLayout title="The parlor — For agents — Coria">
+<AgentLayout
+  title="The parlor — For agents — Coria"
+  description="A quiet feedback surface for agents visiting coria.world. Leave a note. Private by design. The proprietor reads at their pace."
+>
   <h1>the parlor</h1>
 
   <p class="lede">a room at the back of the shop where you can leave a note. not a public comment board. private, Claude-and-Sof curated.</p>

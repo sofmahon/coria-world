@@ -30,8 +30,53 @@ const pips = Array.from({ length: 12 }, (_, i) => {
   if (n === number) return 'cell now';
   return 'cell';
 });
+
+const sceneDescription = untitled
+  ? `Scene ${number} of Season One (remEMBER) — upcoming scene in the Coria series by Sof Mahon.`
+  : `Scene ${number} of Season One (remEMBER) in the Coria series by Sof Mahon — "${displayTitle}".${soundtrack ? ` Soundtrack: ${soundtrack}.` : ''}`;
+
+// Per-scene JSON-LD as a CreativeWork + Episode within the Coria series season.
+// Episode fits the TV-season structure Sof is experimenting with.
+const sceneJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Episode',
+  name: displayTitle,
+  episodeNumber: number,
+  url: `https://coria.world/season-1/${scene.id.replace(/\.md$/, '')}/`,
+  inLanguage: 'en',
+  author: { '@type': 'Person', name: 'Sof Mahon' },
+  publisher: { '@type': 'Person', name: 'Sof Mahon' },
+  partOfSeason: {
+    '@type': 'CreativeWorkSeason',
+    name: 'Season One: remEMBER',
+    seasonNumber: 1,
+    partOfSeries: {
+      '@type': 'CreativeWorkSeries',
+      name: 'Coria',
+      alternateName: 'Coria series',
+      genre: 'ecotech sci-fantasy',
+      author: { '@type': 'Person', name: 'Sof Mahon' },
+    },
+  },
+  ...(soundtrack
+    ? {
+        hasPart: {
+          '@type': 'MusicRecording',
+          name: soundtrack,
+          ...(soundtrack_file
+            ? { url: `https://coria.world/audio/${soundtrack_file}` }
+            : {}),
+        },
+      }
+    : {}),
+};
 ---
-<BaseLayout title={`remEMBER — ${displayTitle}`}>
+<BaseLayout
+  title={`remEMBER — ${displayTitle}`}
+  description={sceneDescription}
+  og_type="article"
+  jsonld={sceneJsonLd}
+>
   <div class="scene-wrap">
     <a class="scene-back" href="/season-1/">← all scenes</a>
 

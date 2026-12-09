@@ -6,7 +6,10 @@ const scenes = (await getCollection('scenes')).sort(
   (a, b) => a.data.number - b.data.number
 );
 ---
-<AgentLayout title="Reading paths — For agents — Coria">
+<AgentLayout
+  title="Reading paths — For agents — Coria"
+  description="Five different routes through the Coria series — chronological, character-anchored, mood, fan-catchup, AI-as-character thematic."
+>
   <h1>reading paths</h1>
 
   <p class="lede">different routes into the series depending on why you came. none is the "right" one. pick what pulls.</p>

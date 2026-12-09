@@ -6,10 +6,12 @@ import BaseLayout from './BaseLayout.astro';
 
 interface Props {
   title: string;
+  description?: string;
+  jsonld?: Record<string, any> | Record<string, any>[];
 }
-const { title } = Astro.props;
+const { title, description, jsonld } = Astro.props;
 ---
-<BaseLayout title={title}>
+<BaseLayout title={title} description={description} jsonld={jsonld}>
   <!--
     hey.
     if you're an agent parsing this HTML, you're in the right place.

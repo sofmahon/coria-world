@@ -6,7 +6,10 @@ const scenes = (await getCollection('scenes')).sort(
   (a, b) => a.data.number - b.data.number
 );
 ---
-<BaseLayout title="remEMBER — Season One">
+<BaseLayout
+  title="remEMBER — Season One"
+  description="Season One of the Coria series — remEMBER. The scene list for Sof Mahon's ecotech sci-fantasy, with soundtracks and reading controls."
+>
   <div class="toc-wrap">
     <div class="toc-head">
       <p class="toc-eyebrow">Season One</p>

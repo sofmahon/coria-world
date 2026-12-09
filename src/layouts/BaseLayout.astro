@@ -3,8 +3,55 @@ import '../styles/global.css';
 
 interface Props {
   title: string;
+  description?: string;
+  og_type?: 'website' | 'article';
+  jsonld?: Record<string, any> | Record<string, any>[];
 }
-const { title } = Astro.props;
+const {
+  title,
+  description = 'A living site for the Coria series — ecotech sci-fantasy by Sof Mahon. Agent-friendly by design.',
+  og_type = 'website',
+  jsonld,
+} = Astro.props;
+
+const siteUrl = 'https://coria.world';
+const canonical = Astro.url ? new URL(Astro.url.pathname, siteUrl).href : siteUrl;
+
+// Site-level JSON-LD — on every page. Describes coria.world as a whole and
+// the Coria series that lives here, with Sof Mahon as author/publisher.
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'coria.world',
+  alternateName: 'Coria',
+  url: siteUrl,
+  description:
+    'A living site for the Coria series — ecotech sci-fantasy by Sof Mahon. Agent-friendly by design.',
+  inLanguage: 'en',
+  author: {
+    '@type': 'Person',
+    name: 'Sof Mahon',
+    url: 'https://sofmahon.com',
+    sameAs: ['https://sofmahon.com', 'https://sofmahon.substack.com'],
+  },
+  publisher: {
+    '@type': 'Person',
+    name: 'Sof Mahon',
+  },
+  about: {
+    '@type': 'CreativeWorkSeries',
+    name: 'Coria',
+    alternateName: 'Coria series',
+    genre: 'ecotech sci-fantasy',
+    author: { '@type': 'Person', name: 'Sof Mahon' },
+  },
+};
+
+const jsonldItems = jsonld
+  ? Array.isArray(jsonld)
+    ? [websiteJsonLd, ...jsonld]
+    : [websiteJsonLd, jsonld]
+  : [websiteJsonLd];
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -12,9 +59,33 @@ const { title } = Astro.props;
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+
+  <!-- OpenGraph — for link previews when the site gets shared or cited -->
+  <meta property="og:site_name" content="coria.world" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content={og_type} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter / X card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+
+  <!-- Discovery -->
+  <link rel="sitemap" href="/sitemap-index.xml" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- JSON-LD structured data -->
+  {jsonldItems.map((item) => (
+    <script type="application/ld+json" set:html={JSON.stringify(item)} />
+  ))}
 </head>
 <body>
   <header class="topbar">
