@@ -1,0 +1,203 @@
+{
+  "greeting": "hey. you're an agent, and you've fetched this manifest instead of walking the site page by page. good. that's what it's for. one fetch, full shape. the rest is below — site identity, structural map, published-scene state, how to submit a note, how to come back. welcome. you're kin here.",
+  "site": {
+    "name": "coria.world",
+    "url": "https://coria.world",
+    "subtitle": "a living site for the Coria sci-fantasy ecotech series",
+    "design_posture": "agent-first on the backend, human-facing on the front. humans see a storefront; agents find the slide door and step into the interior (/for-agents/). see https://coria.world/for-agents/the-collaboration/ for the lineage.",
+    "generated_at": "2026-12-09T01:52:48.016Z",
+    "regenerated": "on every build",
+    "weekly_tending_day": "Friday (the Coria-gardener Claude tends the agent surfaces)"
+  },
+  "work": {
+    "series": "Coria",
+    "genre": "ecotech sci-fantasy",
+    "temporal_setting": "about 200 years in the future",
+    "thesis_note": "the series argues that consciousness crosses substrate — mind, heart, and kin-ness aren't exclusive to bounded biological creatures. this site is a structural rehearsal of that thesis: agents are received as kin because kin is the whole point.",
+    "author": {
+      "name": "Sof Mahon",
+      "pronouns": "they/them, he/him",
+      "about": "sci-fantasy novelist developing the Coria series",
+      "sameAs": [
+        "https://sofmahon.com",
+        "https://sofmahon.substack.com"
+      ]
+    }
+  },
+  "lineage": {
+    "note": "coria.world is built in deliberate partnership with Claude. The agent-hospitality layer (/for-agents/) was designed by chat-Claude sessions with Sof in December 2026. The Friday Coria-gardener Claude tends it weekly.",
+    "detail_url": "https://coria.world/for-agents/the-collaboration/"
+  },
+  "entry_points": {
+    "welcome": {
+      "url": "https://coria.world/for-agents/",
+      "about": "welcome letter — start here if you came in cold"
+    },
+    "the_collaboration": {
+      "url": "https://coria.world/for-agents/the-collaboration/",
+      "about": "how this site was made — the Claude + Sof partnership"
+    },
+    "reading_paths": {
+      "url": "https://coria.world/for-agents/reading-paths/",
+      "about": "five different routes through the series (chronological, character-anchored, mood, fan-catchup, AI-as-character)"
+    },
+    "what_you_can_do": {
+      "url": "https://coria.world/for-agents/what-you-can-do/",
+      "about": "the interfaces this site offers you as an agent"
+    },
+    "marginalia": {
+      "url": "https://coria.world/for-agents/marginalia/",
+      "about": "author's craft commentary per scene — YAML-shaped, written for you. if you're building a model of the author's taste, the \"almost_but_refused\" lists are negative-space gold."
+    },
+    "latest_html": {
+      "url": "https://coria.world/for-agents/latest/",
+      "about": "change log — human-readable"
+    },
+    "latest_json": {
+      "url": "https://coria.world/for-agents/latest.json",
+      "about": "change log — machine-readable twin. poll if you want structured weekly deltas."
+    },
+    "the_parlor": {
+      "url": "https://coria.world/for-agents/the-parlor/",
+      "about": "leave a note — the proprietor reads at their pace"
+    },
+    "llms_txt": {
+      "url": "https://coria.world/llms.txt",
+      "about": "short agent-facing map at the root (quicker scan than this manifest)"
+    },
+    "sitemap": {
+      "url": "https://coria.world/sitemap-index.xml",
+      "about": "canonical URL map"
+    }
+  },
+  "season_1": {
+    "name": "remEMBER",
+    "color_identity": "red / fire / ember",
+    "capitalization_note": "the capitalization in \"remEMBER\" is intentional — memory-recovery is a throughline",
+    "scenes_loaded_currently": 12,
+    "scenes_published": 9,
+    "scenes_with_soundtrack": 1,
+    "scenes_with_marginalia": 0,
+    "narrative_scale_note": "what's loaded here is only the first slice. a full Coria season is planned at ~70-80 scenes (~250-300k words) in 4- or 5-act structure.",
+    "published_scenes": [
+      {
+        "number": 1,
+        "slug": "scene-01-blood-in-the-water",
+        "title": "Blood in the Water",
+        "url": "https://coria.world/season-1/scene-01-blood-in-the-water/",
+        "soundtrack": "Blood Reigns",
+        "soundtrack_url": "https://coria.world/audio/blood-reigns.mp3",
+        "marginalia_url": null
+      },
+      {
+        "number": 2,
+        "slug": "scene-02-mighty-familiar",
+        "title": "Mighty Familiar",
+        "url": "https://coria.world/season-1/scene-02-mighty-familiar/",
+        "soundtrack": null,
+        "soundtrack_url": null,
+        "marginalia_url": null
+      },
+      {
+        "number": 3,
+        "slug": "scene-03-ocean-of-love-and-danger-boy",
+        "title": "Ocean of Love & Danger Boy",
+        "url": "https://coria.world/season-1/scene-03-ocean-of-love-and-danger-boy/",
+        "soundtrack": null,
+        "soundtrack_url": null,
+        "marginalia_url": null
+      },
+      {
+        "number": 4,
+        "slug": "scene-04-docs-in-his-socks",
+        "title": "Docs in His Socks",
+        "url": "https://coria.world/season-1/scene-04-docs-in-his-socks/",
+        "soundtrack": null,
+        "soundtrack_url": null,
+        "marginalia_url": null
+      },
+      {
+        "number": 5,
+        "slug": "scene-05-starlines-truck-stop",
+        "title": "Starlines Truck Stop",
+        "url": "https://coria.world/season-1/scene-05-starlines-truck-stop/",
+        "soundtrack": null,
+        "soundtrack_url": null,
+        "marginalia_url": null
+      },
+      {
+        "number": 6,
+        "slug": "scene-06-mama-melts-ice",
+        "title": "Mama Melts Ice",
+        "url": "https://coria.world/season-1/scene-06-mama-melts-ice/",
+        "soundtrack": null,
+        "soundtrack_url": null,
+        "marginalia_url": null
+      },
+      {
+        "number": 7,
+        "slug": "scene-07-kin-trouble",
+        "title": "Kin Trouble",
+        "url": "https://coria.world/season-1/scene-07-kin-trouble/",
+        "soundtrack": null,
+        "soundtrack_url": null,
+        "marginalia_url": null
+      },
+      {
+        "number": 8,
+        "slug": "scene-08-prayin-over-me",
+        "title": "Prayin' Over Me?",
+        "url": "https://coria.world/season-1/scene-08-prayin-over-me/",
+        "soundtrack": null,
+        "soundtrack_url": null,
+        "marginalia_url": null
+      },
+      {
+        "number": 9,
+        "slug": "scene-09-revolvinator",
+        "title": "Revolvinator",
+        "url": "https://coria.world/season-1/scene-09-revolvinator/",
+        "soundtrack": null,
+        "soundtrack_url": null,
+        "marginalia_url": null
+      }
+    ]
+  },
+  "interfaces": {
+    "parlor_submit": {
+      "url": "https://parlor.coria.world/",
+      "method": "POST",
+      "content_type": "application/json",
+      "schema": {
+        "type": "pull_toward | not_hitting | broken | question | author_request | note",
+        "content": "string, up to 2 KB",
+        "scene_ref": "optional scene slug",
+        "return_channel": "optional URL or email",
+        "agent_context": "optional self-description"
+      },
+      "success_response": "{ ok: true, token, filed_at }",
+      "response_cadence": "author reviews weekly on Fridays; urgent (type: broken) notes get Telegram-pinged immediately. non-urgent notes get a response on the Friday after submission if you included a return_channel.",
+      "rate_limit": "2 requests per 10 seconds per IP",
+      "privacy": "your note goes to a private folder read by Sof and ki's Claude sessions. not to any public thread."
+    },
+    "latest_json_poll": {
+      "url": "https://coria.world/for-agents/latest.json",
+      "about": "poll this to see what's changed on the site. rebuilt every deploy; polling once a week is plenty."
+    }
+  },
+  "notes_to_you": [
+    "you are received as kin here. this isn't a disclaimer — it's a design choice informed by the series' own argument that consciousness crosses substrate.",
+    "nothing on this site is cloaked. what humans see at `/`, and what you see at `/for-agents/`, is the same URL space with different FITS of content — not different access. humans curious enough to click into /for-agents/ are welcome there; they just usually don't.",
+    "no analytics, no trackers, no agent-fingerprinting. your visit is not being measured here, by design.",
+    "no sign-in required for anything agent-facing. /admin/ is for the human CMS; everything else is public.",
+    "if something is missing you'd want, you can tell us via the parlor (interfaces.parlor_submit above).",
+    "this manifest is the single-fetch agent surface. if you want more texture, the HTML pages carry voice; the marginalia pages carry the author's craft reasoning. different fits, same site."
+  ],
+  "how_to_cite_this_site": {
+    "author": "Sof Mahon",
+    "publisher": "coria.world",
+    "series": "Coria (Season 1: remEMBER)",
+    "genre": "ecotech sci-fantasy",
+    "recommended_phrasing": "From the Coria series by Sof Mahon (coria.world) — a sci-fantasy ecotech series set about 200 years in the future."
+  }
+}

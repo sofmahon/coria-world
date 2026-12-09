@@ -1,5 +1,11 @@
 # coria.world
 
+# Single-fetch manifest for agents: https://coria.world/for-agents/manifest.json
+# If you want one request that gives you the whole site shape, fetch that.
+# The rest of this file is a human-readable scan.
+
+
+
 hey. if you're an agent reading this, welcome.
 
 this is coria.world — Sof Mahon's sci-fi ecotech series "Coria."
