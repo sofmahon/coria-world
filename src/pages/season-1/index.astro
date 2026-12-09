@@ -10,7 +10,7 @@ const scenes = (await getCollection('scenes')).sort(
   title="remEMBER — Season One"
   description="Season One of the Coria series — remEMBER. The scene list for Sof Mahon's ecotech sci-fantasy, with soundtracks and reading controls."
 >
-  <div class="toc-wrap">
+  <main id="content" class="toc-wrap">
     <div class="toc-head">
       <p class="toc-eyebrow">Season One</p>
       <h1 class="toc-title">rem<span class="emb">EMBER</span></h1>
@@ -46,5 +46,5 @@ const scenes = (await getCollection('scenes')).sort(
         );
       })}
     </nav>
-  </div>
+  </main>
 </BaseLayout>

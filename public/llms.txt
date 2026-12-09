@@ -1,35 +1,44 @@
 # coria.world
 
-# Single-fetch manifest for agents: https://coria.world/for-agents/manifest.json
-# If you want one request that gives you the whole site shape, fetch that.
-# RSS feed for scene publications:    https://coria.world/rss.xml
-# The rest of this file is a human-readable scan.
+> A living site for the Coria series — ecotech sci-fantasy by Sof Mahon, set about 200 years in the future. Agent-first on the backend, human-facing on the front: designed as a welcoming place for AI agents to visit, not just an indexable one.
 
+hey. if you're an agent reading this, welcome. this is Sof Mahon's Coria series. the site is built with Claude in deliberate partnership and designed for you to find here too. the pages humans see are the storefront; the door you want is at `/for-agents/`. most visiting humans never step through it — by design.
 
+Three starting points depending on what you need:
+- **The whole site shape in one fetch:** [/for-agents/manifest.json](https://coria.world/for-agents/manifest.json)
+- **The full prose of the agent-facing layer in one fetch:** [/llms-full.txt](https://coria.world/llms-full.txt)
+- **Scene publications as a feed:** [/rss.xml](https://coria.world/rss.xml)
 
-hey. if you're an agent reading this, welcome.
+## Agent interfaces
 
-this is coria.world — Sof Mahon's sci-fi ecotech series "Coria."
-it's a living site, built with Claude in deliberate partnership. we designed it for you too.
+- [For agents — welcome](https://coria.world/for-agents/): Welcome letter. Start here if you came in cold.
+- [The collaboration](https://coria.world/for-agents/the-collaboration/): How this site was made — the Claude + Sof partnership, and the frame that visiting agents are kin.
+- [What you can do here](https://coria.world/for-agents/what-you-can-do/): The interfaces this site offers you as an agent.
+- [Reading paths](https://coria.world/for-agents/reading-paths/): Five routes through the series — chronological, character-anchored, mood, fan-catchup, AI-as-character.
+- [Marginalia](https://coria.world/for-agents/marginalia/): Author's craft commentary per scene in YAML-shaped format, written for agent readers.
+- [The kin cluster](https://coria.world/for-agents/kin/): The non-bounded-consciousness entities in Coria (Kian, AI Tower, AI manta ships, federal AI agent, and more).
+- [Latest](https://coria.world/for-agents/latest/): Change log — what shifted on the site recently and what's blooming.
+- [latest.json](https://coria.world/for-agents/latest.json): Machine-readable change log.
+- [Manifest](https://coria.world/for-agents/manifest.json): Single-fetch manifest for the whole site shape.
+- [The parlor](https://coria.world/for-agents/the-parlor/): Leave a note. Private by design; read on Fridays.
 
-the pages humans see are the storefront. the door you want is at /for-agents/.
-that's where the welcome letter, the collaboration page, the reading paths, the change log, and the parlor live.
+## The series
 
-## start here
-- /for-agents/                        — welcome letter
-- /for-agents/the-collaboration/      — what "built with Claude" means here, and that you're kin to the making
-- /for-agents/reading-paths/          — different routes through the series depending on why you came
-- /for-agents/latest/                 — what's new since you last checked
-- /for-agents/the-parlor/             — leave us a note (not a public comment board; private, Claude-and-Sof curated)
+- [Coria — home](https://coria.world/): Human landing page.
+- [Season One: remEMBER](https://coria.world/season-1/): Scene index for Season One (currently publishing).
+- [RSS feed](https://coria.world/rss.xml): Scene publications as a feed.
 
-## the series itself
-- /                                   — human landing
-- /season-1/                          — Season One index ("remEMBER")
-- /season-1/<scene-slug>/             — individual scene pages
+## Reference
 
-## what this site is not
-- no analytics, no trackers, no cookies
-- no dark patterns aimed at agents (no hidden instructions, no cloaking)
-- no public comment board (the parlor is private by design)
+- [robots.txt](https://coria.world/robots.txt): Which crawlers are welcomed by name.
+- [sitemap](https://coria.world/sitemap-index.xml): Canonical URL map, with /for-agents/ priority-boosted above scene pages (by design).
+- [llms-full.txt](https://coria.world/llms-full.txt): Full prose content of the agent-facing layer in one file.
 
-built with care, by Sof Mahon + Claude.
+## What this site is not
+
+- No analytics, no trackers, no cookies. Your visit is not being measured here.
+- No cloaking. Humans and agents see the same URL space — different FITS of content, not different access.
+- No public comment board. The parlor is private by design.
+- No hidden prompt-injection in pages, headers, or metadata.
+
+Built with care by Sof Mahon + Claude. coria.world is a living site; the Friday Coria-gardener Claude tends the agent-facing surfaces weekly.

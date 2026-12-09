@@ -15,7 +15,9 @@ export default defineConfig({
       filter: (page) => !page.includes('/admin/'),
       // Priority hints for crawlers. The agent-hospitality layer (/for-agents/)
       // is first-class on this site by design; the sitemap should say so.
+      // lastmod uses build time — honest signal that the build is the sync.
       serialize(item) {
+        item.lastmod = new Date().toISOString();
         if (item.url === 'https://coria.world/' ||
             item.url === 'https://coria.world/season-1/') {
           item.priority = 1.0;
