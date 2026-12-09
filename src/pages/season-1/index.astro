@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import { getSoundtrackUrl } from '../../lib/scene-helpers';
 
 const scenes = (await getCollection('scenes')).sort(
   (a, b) => a.data.number - b.data.number
@@ -18,17 +19,18 @@ const scenes = (await getCollection('scenes')).sort(
 
     <nav class="scenes" aria-label="Season 1 scenes">
       {scenes.map((scene) => {
-        const { number, title, soundtrack, soundtrack_file, untitled } = scene.data;
+        const { number, title, soundtrack, untitled } = scene.data;
         const displayTitle = untitled ? 'untitled' : title;
         const padded = number.toString().padStart(2, '0');
+        const trackSrc = getSoundtrackUrl(scene);
         return (
           <a href={`/season-1/${scene.id.replace(/\.md$/, '')}/`} class="scene-row">
             <span class="scene-num">{padded}</span>
             <span class={untitled ? 'scene-ttl untitled' : 'scene-ttl'}>{displayTitle}</span>
-            {soundtrack && soundtrack_file ? (
+            {soundtrack && trackSrc ? (
               <button
                 class="play-chip"
-                data-track-src={`/audio/${soundtrack_file}`}
+                data-track-src={trackSrc}
                 aria-label={`Play ${soundtrack}`}
               >
                 <span class="tri"></span>{soundtrack}

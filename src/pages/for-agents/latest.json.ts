@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
+import { getSoundtrackUrl, getSoundtrackCanonicalUrl } from '../../lib/scene-helpers';
 
 // Machine-readable twin of /for-agents/latest/
 // Returns the same data as the HTML page but as structured JSON, so an agent
@@ -13,7 +14,7 @@ export const GET: APIRoute = async () => {
   // "Published" proxy: not explicitly untitled. Simplification until we add
   // a real `published_at` frontmatter field (Friday Claude task).
   const publishedScenes = scenes.filter((s) => !s.data.untitled);
-  const scenesWithAudio = scenes.filter((s) => s.data.soundtrack_file);
+  const scenesWithAudio = scenes.filter((s) => getSoundtrackUrl(s) !== null);
 
   const buildDate = new Date().toISOString();
 
@@ -34,9 +35,7 @@ export const GET: APIRoute = async () => {
         slug,
         title: s.data.title,
         soundtrack: s.data.soundtrack ?? null,
-        soundtrack_url: s.data.soundtrack_file
-          ? `https://coria.world/audio/${s.data.soundtrack_file}`
-          : null,
+        soundtrack_url: getSoundtrackCanonicalUrl(s),
         url: `https://coria.world/season-1/${slug}/`,
       };
     }),

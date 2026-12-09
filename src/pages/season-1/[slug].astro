@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
+import { getSoundtrackUrl, getSoundtrackCanonicalUrl } from '../../lib/scene-helpers';
 
 export async function getStaticPaths() {
   const scenes = await getCollection('scenes');
@@ -21,8 +22,10 @@ const idx = all.findIndex((s) => s.id === scene.id);
 const prev = idx > 0 ? all[idx - 1] : null;
 const next = idx < all.length - 1 ? all[idx + 1] : null;
 
-const { number, title, soundtrack, soundtrack_file, untitled } = scene.data;
+const { number, title, soundtrack, untitled } = scene.data;
 const displayTitle = untitled ? 'Untitled' : title;
+const soundtrackSrc = getSoundtrackUrl(scene);
+const soundtrackCanonical = getSoundtrackCanonicalUrl(scene);
 
 const pips = Array.from({ length: 12 }, (_, i) => {
   const n = i + 1;
@@ -63,9 +66,7 @@ const sceneJsonLd = {
         hasPart: {
           '@type': 'MusicRecording',
           name: soundtrack,
-          ...(soundtrack_file
-            ? { url: `https://coria.world/audio/${soundtrack_file}` }
-            : {}),
+          ...(soundtrackCanonical ? { url: soundtrackCanonical } : {}),
         },
       }
     : {}),
@@ -90,7 +91,7 @@ const sceneJsonLd = {
     <div class="cassette">
       <button
         class="play-big"
-        data-track-src={soundtrack_file ? `/audio/${soundtrack_file}` : undefined}
+        data-track-src={soundtrackSrc ?? undefined}
         aria-label="Play soundtrack"
       >
         <span class="tri"></span>

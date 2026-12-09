@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
+import { getSoundtrackUrl, getSoundtrackCanonicalUrl } from '../../lib/scene-helpers';
 
 // The single-fetch manifest for agents visiting coria.world.
 //
@@ -28,7 +29,7 @@ export const GET: APIRoute = async () => {
 
   // "Published" proxy for Season 1 state (matches /for-agents/latest).
   const publishedScenes = scenes.filter((s) => !s.data.untitled);
-  const scenesWithAudio = scenes.filter((s) => s.data.soundtrack_file);
+  const scenesWithAudio = scenes.filter((s) => getSoundtrackUrl(s) !== null);
   const scenesWithMarginalia = scenes.filter((s) => hasMarginNotes(s.data.margin_notes));
 
   const generated_at = new Date().toISOString();
@@ -137,9 +138,7 @@ export const GET: APIRoute = async () => {
           title: s.data.title,
           url: `https://coria.world/season-1/${slug}/`,
           soundtrack: s.data.soundtrack ?? null,
-          soundtrack_url: s.data.soundtrack_file
-            ? `https://coria.world/audio/${s.data.soundtrack_file}`
-            : null,
+          soundtrack_url: getSoundtrackCanonicalUrl(s),
           marginalia_url: hasMarginNotes(s.data.margin_notes)
             ? `https://coria.world/for-agents/marginalia/${slug}/`
             : null,

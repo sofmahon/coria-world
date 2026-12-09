@@ -176,6 +176,24 @@ Scene pages auto-generate everything from frontmatter via `[slug].astro`. You us
 
 The sitemap, RSS feed, manifest's `published_scenes` array, `/latest`, and `/latest.json` all pick up the new scene automatically on build.
 
+## Audio storage (R2 for new scenes, in-repo files are legacy)
+
+**New scenes should host their audio in Cloudflare R2, not in the repo.** The R2 bucket is `coria-audio`, served at `https://audio.coria.world/<filename>`. Scene frontmatter uses `soundtrack_url` (full URL) going forward.
+
+**Legacy `soundtrack_file` field** (filename only, in-repo at `/public/audio/<file>`) still works for backwards compat. Only the first scene (`blood-reigns.mp3`) uses it; the rest should use `soundtrack_url`.
+
+**One helper, one source of truth:** `src/lib/scene-helpers.ts` exports `getSoundtrackUrl(scene)` and `getSoundtrackCanonicalUrl(scene)`. They prefer `soundtrack_url` over `soundtrack_file`. Every page that needs the audio URL imports and uses these — don't compute `/audio/${soundtrack_file}` inline anywhere.
+
+**Sof's workflow for a new scene with audio:**
+1. Upload the mp3 to R2 via Cloudflare dashboard (R2 → coria-audio bucket → Upload → pick file).
+2. Copy the public URL (`https://audio.coria.world/<filename>.mp3`).
+3. In Decap (/admin), paste the URL into the "Soundtrack URL" field. Leave "Soundtrack file" empty.
+4. Publish. Build picks it up automatically.
+
+**Rationale:** audio files are big (~4MB each) and bloat the git repo. R2 is free for coria's foreseeable scale and serves fast via Cloudflare's CDN. See `paroli-casa/docs/growth-thresholds.md` for the numbers behind this decision.
+
+**Video:** coria.world does NOT embed video. Per the funnel direction, video companions live on YouTube (don't bounce readers back off the site mid-scene). If a scene has a video companion, link to it from the scene, don't embed.
+
 ## Analytics convention
 
 Any analytics or tracking script we ever add goes on **human-facing pages only** — never on `/for-agents/*`. The agent-hospitality layer's "no analytics, no fingerprinting" promise stays true forever by design, regardless of what we add to the human side.

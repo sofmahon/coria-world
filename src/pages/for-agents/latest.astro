@@ -1,6 +1,7 @@
 ---
 import AgentLayout from '../../layouts/AgentLayout.astro';
 import { getCollection } from 'astro:content';
+import { getSoundtrackUrl } from '../../lib/scene-helpers';
 
 const scenes = (await getCollection('scenes')).sort(
   (a, b) => a.data.number - b.data.number
@@ -12,7 +13,7 @@ const scenes = (await getCollection('scenes')).sort(
 // loader is fiddly from a page context, and this proxy is close enough for
 // the latest page's purpose.
 const publishedScenes = scenes.filter((s) => !s.data.untitled);
-const scenesWithAudio = scenes.filter((s) => s.data.soundtrack_file);
+const scenesWithAudio = scenes.filter((s) => getSoundtrackUrl(s) !== null);
 
 const buildDate = new Date().toISOString().slice(0, 10);
 ---
