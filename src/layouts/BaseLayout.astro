@@ -21,10 +21,15 @@ const canonical = Astro.url ? new URL(Astro.url.pathname, siteUrl).href : siteUr
 // no fingerprinting. Only loads on human-facing pages (NOT /for-agents/*)
 // so the agent-facing "no analytics" promise stays true forever.
 //
-// To enable: Cloudflare dashboard → Analytics & Logs → Web Analytics →
-// Add a site → coria.world → copy the beacon token → paste below.
-// Leave this empty to disable the script entirely (nothing loads).
-const CF_WEB_ANALYTICS_TOKEN = '';
+// The site was switched from "automatic injection" to "manual JS Snippet
+// installation" in Cloudflare on 2026-12-09 so that this conditional
+// actually governs where the beacon loads. See CLAUDE.md "Analytics
+// convention" for the full design.
+//
+// To rotate the token: Cloudflare dashboard → Analytics & Logs → Web
+// Analytics → coria.world → Manage site → copy the token from the
+// snippet box → paste below. To disable entirely, set to ''.
+const CF_WEB_ANALYTICS_TOKEN = 'f3232196c4c64dbc8ec586153e5a58b0';
 const isAgentPage = Astro.url?.pathname?.startsWith('/for-agents/') ?? false;
 const includeAnalytics = Boolean(CF_WEB_ANALYTICS_TOKEN) && !isAgentPage;
 
@@ -107,9 +112,10 @@ const jsonldItems = jsonld
   ))}
 
   {/* Cloudflare Web Analytics — human-facing pages only (NOT /for-agents/*).
-      No cookies, no fingerprinting, no individual tracking. */}
+      No cookies, no fingerprinting, no individual tracking.
+      Exact snippet format per Cloudflare's "Install JS Snippet" box. */}
   {includeAnalytics && (
-    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_WEB_ANALYTICS_TOKEN })} />
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={`{"token": "${CF_WEB_ANALYTICS_TOKEN}"}`} />
   )}
 
   <style is:global>
