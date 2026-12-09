@@ -12,7 +12,7 @@ export const GET: APIRoute = async () => {
   );
 
   // "Published" proxy: not explicitly untitled. Simplification until we add
-  // a real `published_at` frontmatter field (Friday Claude task).
+  // a real `published_at` frontmatter field (Gardener Claude task).
   const publishedScenes = scenes.filter((s) => !s.data.untitled);
   const scenesWithAudio = scenes.filter((s) => getSoundtrackUrl(s) !== null);
 

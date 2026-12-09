@@ -50,7 +50,7 @@ Pages in the interior:
 
 The parlor POSTs to a Cloudflare Worker (`coria-parlor`, in paroli-casa) that
 writes each submission as a markdown file to `/agent-inbox/` in paroli-casa.
-The Wed Coria-funnel scheduled Claude scans that folder weekly and routes each
+The Creative Claude scans that folder weekly and routes each
 unread note (respond / flag for Sof / mark read).
 
 **Full design brief:** `claude/coria-world-agent-hospitality.md` in the "Sof
@@ -82,7 +82,7 @@ overall brand thesis that coria.world sits inside.
 - Takes ~1-2 minutes end-to-end
 - Scene content changes don't need any code changes — add/edit `src/content/scenes/*.md` and push
 
-## For scheduled Claudes (Wed Coria-funnel, etc.)
+## For scheduled Claudes (Creative Claude, etc.)
 
 - Add a soundtrack to a scene: write the mp3 to `public/audio/<slug>.mp3`, update the scene's frontmatter (`soundtrack: <title>`, `soundtrack_file: <slug>.mp3`), commit + push
 - The for-agents pages auto-update on build from the scenes content collection (reading-paths and latest both read it)

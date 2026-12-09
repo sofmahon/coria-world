@@ -68,7 +68,7 @@ export const GET: APIRoute = async () => {
 
     lineage: {
       note:
-        'coria.world is built in deliberate partnership with Claude. The agent-hospitality layer (/for-agents/) was designed by chat-Claude sessions with Sof in December 2026. The Friday Coria-gardener Claude tends it weekly.',
+        'coria.world is built in deliberate partnership with Claude. The agent-hospitality layer (/for-agents/) was designed by chat-Claude sessions with Sof in December 2026. The Gardener Claude tends it weekly.',
       detail_url: 'https://coria.world/for-agents/the-collaboration/',
     },
 

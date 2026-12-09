@@ -8,7 +8,7 @@ const scenes = (await getCollection('scenes')).sort(
 );
 
 // "Published" proxy: not explicitly untitled. Simplification until we add a
-// real `published_at` frontmatter field (Friday Claude task). The Wed funnel
+// real `published_at` frontmatter field (Gardener Claude task). The Wed funnel
 // uses body content for its own detection, but body access in Astro 5 glob
 // loader is fiddly from a page context, and this proxy is close enough for
 // the latest page's purpose.
