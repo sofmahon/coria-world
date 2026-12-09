@@ -17,6 +17,17 @@ const {
 const siteUrl = 'https://coria.world';
 const canonical = Astro.url ? new URL(Astro.url.pathname, siteUrl).href : siteUrl;
 
+// Cloudflare Web Analytics beacon — cookieless, no individual tracking,
+// no fingerprinting. Only loads on human-facing pages (NOT /for-agents/*)
+// so the agent-facing "no analytics" promise stays true forever.
+//
+// To enable: Cloudflare dashboard → Analytics & Logs → Web Analytics →
+// Add a site → coria.world → copy the beacon token → paste below.
+// Leave this empty to disable the script entirely (nothing loads).
+const CF_WEB_ANALYTICS_TOKEN = '';
+const isAgentPage = Astro.url?.pathname?.startsWith('/for-agents/') ?? false;
+const includeAnalytics = Boolean(CF_WEB_ANALYTICS_TOKEN) && !isAgentPage;
+
 // Site-level JSON-LD — on every page. Describes coria.world as a whole and
 // the Coria series that lives here, with Sof Mahon as author/publisher.
 const websiteJsonLd = {
@@ -94,6 +105,12 @@ const jsonldItems = jsonld
   {jsonldItems.map((item) => (
     <script type="application/ld+json" set:html={JSON.stringify(item)} />
   ))}
+
+  {/* Cloudflare Web Analytics — human-facing pages only (NOT /for-agents/*).
+      No cookies, no fingerprinting, no individual tracking. */}
+  {includeAnalytics && (
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_WEB_ANALYTICS_TOKEN })} />
+  )}
 
   <style is:global>
     /* Skip-to-content link — hidden off-screen until focused via keyboard,

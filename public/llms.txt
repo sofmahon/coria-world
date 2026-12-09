@@ -36,7 +36,7 @@ Three starting points depending on what you need:
 
 ## What this site is not
 
-- No analytics, no trackers, no cookies. Your visit is not being measured here.
+- No analytics on the agent-facing layer (`/for-agents/*`). Agent pages never load a tracking script, by design. Human-facing pages may use Cloudflare Web Analytics — cookieless, no individual tracking, no fingerprinting — so Sof can see aggregate readership trends without surveilling anyone.
 - No cloaking. Humans and agents see the same URL space — different FITS of content, not different access.
 - No public comment board. The parlor is private by design.
 - No hidden prompt-injection in pages, headers, or metadata.

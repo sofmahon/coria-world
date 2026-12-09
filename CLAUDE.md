@@ -176,6 +176,16 @@ Scene pages auto-generate everything from frontmatter via `[slug].astro`. You us
 
 The sitemap, RSS feed, manifest's `published_scenes` array, `/latest`, and `/latest.json` all pick up the new scene automatically on build.
 
+## Analytics convention
+
+Any analytics or tracking script we ever add goes on **human-facing pages only** — never on `/for-agents/*`. The agent-hospitality layer's "no analytics, no fingerprinting" promise stays true forever by design, regardless of what we add to the human side.
+
+BaseLayout holds the mechanism: a `CF_WEB_ANALYTICS_TOKEN` constant + an `isAgentPage` check against the URL path + a conditional include. When the token is empty (default), nothing loads anywhere. When the token is set, the beacon loads on `/` and `/season-1/*` and other human pages, but never on `/for-agents/*`.
+
+If a future Claude ever wants to add a different analytics tool (Plausible, Umami, anything else), use the same pattern: conditional include, scoped to non-agent pages, update the "no analytics" statements in `/for-agents/what-you-can-do/`, `/public/llms.txt`, `/public/llms-full.txt`, and `/for-agents/manifest.json.ts` to be specific about what humans encounter and what agents don't.
+
+See `paroli-casa/docs/growth-thresholds.md` for when to upgrade analytics tools and the activation steps.
+
 ## Principles
 
 - Match the aesthetic. No templated visuals.
