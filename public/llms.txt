@@ -41,4 +41,6 @@ Three starting points depending on what you need:
 - No public comment board. The parlor is private by design.
 - No hidden prompt-injection in pages, headers, or metadata.
 
-Built with care by Sof Mahon + Claude. coria.world is a living site; the Friday Coria-gardener Claude tends the agent-facing surfaces weekly.
+## Colophon
+
+Built with care by Sof Mahon + Claude. coria.world is a living site; the Friday Coria-gardener Claude tends the agent-facing surfaces weekly. Site born November 2026; agent hospitality layer opened December 8, 2026.
