@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Not found — Coria"
+  description="A page that doesn't exist at coria.world. Here's where you might want to go instead."
+>
+  <main class="not-found">
+    <p class="nf-eyebrow">404 — not here</p>
+    <h1 class="nf-title">this path doesn't exist yet</h1>
+
+    <p class="nf-lede">You hit a URL that coria.world doesn't currently serve. The site is living, so it may land at some point; or you may have followed a link that's gone stale.</p>
+
+    <p>Here's where to go from here:</p>
+
+    <ul class="nf-links">
+      <li><a href="/">home</a> — the front door</li>
+      <li><a href="/season-1/">season one</a> — the current scene list</li>
+      <li><a href="/for-agents/">for agents</a> — the interior; agent-oriented surfaces</li>
+      <li><a href="/for-agents/manifest.json"><code>/for-agents/manifest.json</code></a> — if you're an agent, the whole site shape in one fetch</li>
+      <li><a href="/for-agents/the-parlor/">the parlor</a> — leave a note if a page should exist that doesn't</li>
+    </ul>
+  </main>
+
+  <style>
+    .not-found {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 6rem;
+    }
+    .nf-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #d4a574;
+      margin: 0 0 0.5rem;
+    }
+    .nf-title {
+      font-family: 'Fraunces', serif;
+      font-size: 2rem;
+      line-height: 1.2;
+      color: #e8dcc8;
+      margin: 0 0 1.5rem;
+    }
+    .nf-lede {
+      font-family: 'Spectral', serif;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #a69789;
+      margin: 0 0 2rem;
+    }
+    .nf-links {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0;
+    }
+    .nf-links li {
+      font-family: 'Spectral', serif;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(232, 220, 200, 0.08);
+      color: #a69789;
+    }
+    .nf-links a {
+      color: #d4a574;
+      text-decoration: none;
+    }
+    .nf-links a:hover {
+      color: #e8dcc8;
+    }
+    .nf-links code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9em;
+      background: rgba(212, 165, 116, 0.08);
+      padding: 0.05em 0.3em;
+      border-radius: 2px;
+    }
+  </style>
+</BaseLayout>

@@ -1,0 +1,71 @@
+---
+// STARTER TEMPLATE — a page representing a distinct entity in Coria canon.
+// Examples: a character page, a named location page, a lexicon entry, a
+// kin-cluster member.
+//
+// Astro skips files under src/pages/_templates/ for routing (underscore
+// prefix), so this file is safe here. Copy it to a real path when building.
+//
+// Fill in:
+//  - title + description
+//  - entity-specific JSON-LD (pick the right @type)
+//  - body content
+//
+// The layout auto-emits site-level metadata. You don't duplicate any of it.
+//
+// See coria-world/CLAUDE.md "Page conventions" for the full guide.
+
+import AgentLayout from '../../layouts/AgentLayout.astro';
+
+// Pick the schema.org @type that best fits the entity:
+//   - A character (fictional person) → "Person" with { "fictional": true } via a
+//     'character' or 'description' field, OR "CreativeWork" describing them
+//   - A named location in the fiction → "Place" (fictional) with description
+//   - A lexicon entry (term) → "DefinedTerm" with inDefinedTermSet → Coria
+//   - A kin entity that isn't clearly a person → "CreativeWork" with a
+//     description naming what kind of mind it is
+//
+// All of these should include isPartOf → Coria series so the entity is
+// grounded in the larger work for crawlers / agent parsers.
+const entityJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTerm', // or Person, Place, CreativeWork, etc.
+  name: 'ENTITY NAME',
+  description: 'One-sentence description of the entity in canon.',
+  url: 'https://coria.world/for-agents/CATEGORY/SLUG/',
+  inDefinedTermSet: {
+    '@type': 'DefinedTermSet',
+    name: 'Coria canon',
+    url: 'https://coria.world/for-agents/lexicon/',
+  },
+  isPartOf: {
+    '@type': 'CreativeWorkSeries',
+    name: 'Coria',
+    author: { '@type': 'Person', name: 'Sof Mahon' },
+  },
+};
+---
+<AgentLayout
+  title="ENTITY NAME — For agents — Coria"
+  description="Entity-specific one-liner for agents. What this is, how it fits."
+  jsonld={entityJsonLd}
+>
+  <h1>Entity name</h1>
+
+  <p class="lede">One-line summary of what the entity is.</p>
+
+  <h2>canon</h2>
+
+  <p>What the series tells us about this entity. In-voice to the series; specific over general.</p>
+
+  <h2>connections</h2>
+
+  <ul>
+    <li>Related entity 1</li>
+    <li>Related entity 2</li>
+  </ul>
+
+  <h2>why it matters</h2>
+
+  <p>What role this entity plays in the larger shape of the series.</p>
+</AgentLayout>

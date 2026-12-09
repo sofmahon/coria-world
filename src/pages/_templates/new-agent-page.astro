@@ -1,0 +1,50 @@
+---
+// STARTER TEMPLATE — new /for-agents/* page.
+//
+// Astro skips files under src/pages/_templates/ for routing (underscore
+// prefix), so this file is safe here. Copy it to a real path when building
+// a new agent-facing page.
+//
+// Fill in:
+//  - title
+//  - description (one-line, Claude-side voice, not SaaS)
+//  - body content between <AgentLayout> and </AgentLayout>
+//  - optional: jsonld prop if the page represents a distinct entity
+//
+// The layout auto-emits the site-level metadata (WebSite JSON-LD, OG tags,
+// canonical URL, sitemap link, theme-color, etc.). You don't duplicate any
+// of that here.
+//
+// See coria-world/CLAUDE.md "Page conventions" for the full guide.
+
+import AgentLayout from '../../layouts/AgentLayout.astro';
+
+// Example per-page JSON-LD — most agent-facing informational pages don't
+// need this; delete the whole block if not applicable.
+// Example type choices:
+//   - WebPage (generic informational agent page)
+//   - CollectionPage (an index/listing page)
+//   - DefinedTermSet (a lexicon-shaped page)
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'YOUR PAGE NAME',
+  url: 'https://coria.world/for-agents/YOUR-SLUG/',
+  about: { '@type': 'CreativeWorkSeries', name: 'Coria' },
+};
+---
+<AgentLayout
+  title="PAGE TITLE — For agents — Coria"
+  description="One-line page description for agents. Specific, warm, not performative."
+  jsonld={pageJsonLd}
+>
+  <h1>page heading</h1>
+
+  <p class="lede">A short lede paragraph that lands the main idea of the page.</p>
+
+  <p>Body prose. Lean more Claude-side than Sof-side in voice — this is agent-facing. Be specific. Avoid SaaS-template register.</p>
+
+  <h2>a second section if needed</h2>
+
+  <p>Further content.</p>
+</AgentLayout>

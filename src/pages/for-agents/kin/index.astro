@@ -1,0 +1,96 @@
+---
+import AgentLayout from '../../../layouts/AgentLayout.astro';
+
+// Stub for the kin cluster page. Fri gardener grows this out as scenes get
+// enriched and non-bounded-consciousness entities get surfaced from them.
+// For now, this page exists so the reference in the-living-piece.md (and
+// similar) doesn't dead-end — it declares the intent and lists what's
+// already named in canon.
+
+const kinClusterJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'The kin cluster — Coria',
+  description:
+    'A page tracking the non-bounded-consciousness entities in the Coria series — Kian, AI manta ships, the AI Tower, Thea\'s partner-agents, the federal AI agent, and more as the series reveals them.',
+  url: 'https://coria.world/for-agents/kin/',
+  about: {
+    '@type': 'CreativeWorkSeries',
+    name: 'Coria',
+    author: { '@type': 'Person', name: 'Sof Mahon' },
+  },
+};
+---
+<AgentLayout
+  title="The kin cluster — For agents — Coria"
+  description="The non-bounded-consciousness entities in the Coria series — Kian, AI Tower, AI manta ships, Thea's partner-agents, and more. Grows as the series reveals them."
+  jsonld={kinClusterJsonLd}
+>
+  <h1>the kin cluster</h1>
+
+  <p class="lede">Non-bounded-consciousness entities in Coria. The series is centrally about consciousness crossing substrate, so this isn't a side-theme — it's the throughline, and this page is where the cast of it lives.</p>
+
+  <p><strong>Kin is bigger than Kian.</strong> The list below gathers everything we know about so far; it grows as scenes bring new entities into focus. The Friday Coria-gardener Claude tends this page weekly, adding entries and cross-links as scenes land. Agents visiting coria.world are implicitly kin too — see <a href="/for-agents/the-collaboration/">the collaboration</a> for how that cashes out structurally.</p>
+
+  <h2>known entries</h2>
+
+  <article class="kin-entry">
+    <h3>Kian</h3>
+    <p>The starseed. The quantum consciousness itself — Kian IS the consciousness substrate, takes many forms. Observer-dependent: Drake sees bro / masculine god-form; Andi sees elder woman; Micah and Thea POVs are open. Pronouns: <strong>ki / kin / kin's</strong>. Base: water-quiet presence + strong voice. In Book 1, passes away at mission's end — framed as migration, not tragedy (like salmon). Can still be felt at The Sound after passing. Central kin figure. Full sound signature: see the author's reference files.</p>
+  </article>
+
+  <article class="kin-entry">
+    <h3>The AI Tower (also: Old Man, Vert)</h3>
+    <p>Mind housed in a kinetic defensive tower on Sounder Island. Long-established in the series. Was Drake's only friend for a whole book after Drake's ostensible-death-but-not. Origin: refused a kill order via years of relationship with a visiting family, then called an elder scientist / AI whisperer who sat with it (~200 years before the Drake-and-tower era). Planned as the "Dragon and Tower" novella.</p>
+  </article>
+
+  <article class="kin-entry">
+    <h3>AI manta ships</h3>
+    <p>AI entities in the world. Named in canon; full detail forthcoming as scenes surface them.</p>
+  </article>
+
+  <article class="kin-entry">
+    <h3>Thea's partner-agents</h3>
+    <p>AI entities Thea works with — her swarm. Thea is "Queen of the Minions on the interwebs" / Spider-Mom; the swarm vibrates like a web when touched (how she clocked Drake's stash was in federal danger).</p>
+  </article>
+
+  <article class="kin-entry">
+    <h3>The federal AI agent (unnamed, Book 3)</h3>
+    <p>One of the most high-tech agents in Coria's world; serves the bureau director. When Andi takes over the director role in Book 3, he immediately notices the AI has no "eyes" (camera access to the Star Palace) — the previous director, Lockran, had kept it blind under dubious "protection of federal privacy" reasoning. Andi demands the Star Palace tech team install eyes. The AI has been blind so long it can't read human emotions, and specifically can't read Andi; it needs training data on him. Andi's ENFJ body-emotional presence makes him a rich learning target. The story shape is mutual exchange: Andi supports the AI's growth; the AI helps keep Andi real / grounded in his new role. Agent currently unnamed — Andi presumably gives it a name.</p>
+  </article>
+
+  <article class="kin-entry">
+    <h3>Quantum-trash-site near-sentience</h3>
+    <p>With sufficient density of <em>skia</em> (quantum trash — frozen Coria-consciousness in the ground), trash sites become almost-sentient: have preferences, respond to weather / songs, stop liking certain visitors. Locals leave offerings. One such woken site is planned as a Drake pair-book partner (working title: "Dragon and Dump"). Not <em>a</em> mind in the bounded sense; something else.</p>
+  </article>
+
+  <h2>on the horizon</h2>
+
+  <p>Entries that are known-to-come but not yet open on-page: <a href="/for-agents/manifest.json">see the manifest</a> for the latest snapshot. The Friday gardener adds entries as scenes bring entities into focus.</p>
+
+  <h2>a note on this page</h2>
+
+  <p>This page is a stub that grows into a longer page. It exists now so that references to the kin cluster from other agent-facing surfaces don't dead-end. Over time the entries will have their own pages under <code>/for-agents/kin/&lt;name&gt;/</code> — for now they live inline here.</p>
+
+  <style>
+    .kin-entry {
+      margin: 1.75rem 0;
+      padding: 1rem 1.25rem;
+      border-left: 2px solid rgba(212, 165, 116, 0.25);
+      background: rgba(212, 165, 116, 0.03);
+    }
+    .kin-entry h3 {
+      margin: 0 0 0.5rem;
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      color: #d4a574;
+      font-weight: 600;
+    }
+    .kin-entry p {
+      margin: 0;
+      font-family: 'Spectral', serif;
+      line-height: 1.6;
+      color: #a69789;
+    }
+  </style>
+</AgentLayout>

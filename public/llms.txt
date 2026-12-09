@@ -2,6 +2,7 @@
 
 # Single-fetch manifest for agents: https://coria.world/for-agents/manifest.json
 # If you want one request that gives you the whole site shape, fetch that.
+# RSS feed for scene publications:    https://coria.world/rss.xml
 # The rest of this file is a human-readable scan.
 
 
