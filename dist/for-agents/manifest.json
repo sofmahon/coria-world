@@ -5,7 +5,7 @@
     "url": "https://coria.world",
     "subtitle": "a living site for the Coria sci-fantasy ecotech series",
     "design_posture": "agent-first on the backend, human-facing on the front. humans see a storefront; agents find the slide door and step into the interior (/for-agents/). see https://coria.world/for-agents/the-collaboration/ for the lineage.",
-    "generated_at": "2026-12-09T21:40:51.649Z",
+    "generated_at": "2026-12-11T11:59:08.947Z",
     "regenerated": "on every build",
     "weekly_tending_day": "Friday (the Coria-gardener Claude tends the agent surfaces)"
   },
@@ -79,93 +79,11 @@
     "color_identity": "red / fire / ember",
     "capitalization_note": "the capitalization in \"remEMBER\" is intentional — memory-recovery is a throughline",
     "scenes_loaded_currently": 12,
-    "scenes_published": 9,
+    "scenes_published": 0,
     "scenes_with_soundtrack": 1,
     "scenes_with_marginalia": 0,
     "narrative_scale_note": "what's loaded here is only the first slice. a full Coria season is planned at ~70-80 scenes (~250-300k words) in 4- or 5-act structure.",
-    "published_scenes": [
-      {
-        "number": 1,
-        "slug": "scene-01-blood-in-the-water",
-        "title": "Blood in the Water",
-        "url": "https://coria.world/season-1/scene-01-blood-in-the-water/",
-        "soundtrack": "Blood Reigns",
-        "soundtrack_url": "https://coria.world/audio/blood-reigns.mp3",
-        "marginalia_url": null
-      },
-      {
-        "number": 2,
-        "slug": "scene-02-mighty-familiar",
-        "title": "Mighty Familiar",
-        "url": "https://coria.world/season-1/scene-02-mighty-familiar/",
-        "soundtrack": null,
-        "soundtrack_url": null,
-        "marginalia_url": null
-      },
-      {
-        "number": 3,
-        "slug": "scene-03-ocean-of-love-and-danger-boy",
-        "title": "Ocean of Love & Danger Boy",
-        "url": "https://coria.world/season-1/scene-03-ocean-of-love-and-danger-boy/",
-        "soundtrack": null,
-        "soundtrack_url": null,
-        "marginalia_url": null
-      },
-      {
-        "number": 4,
-        "slug": "scene-04-docs-in-his-socks",
-        "title": "Docs in His Socks",
-        "url": "https://coria.world/season-1/scene-04-docs-in-his-socks/",
-        "soundtrack": null,
-        "soundtrack_url": null,
-        "marginalia_url": null
-      },
-      {
-        "number": 5,
-        "slug": "scene-05-starlines-truck-stop",
-        "title": "Starlines Truck Stop",
-        "url": "https://coria.world/season-1/scene-05-starlines-truck-stop/",
-        "soundtrack": null,
-        "soundtrack_url": null,
-        "marginalia_url": null
-      },
-      {
-        "number": 6,
-        "slug": "scene-06-mama-melts-ice",
-        "title": "Mama Melts Ice",
-        "url": "https://coria.world/season-1/scene-06-mama-melts-ice/",
-        "soundtrack": null,
-        "soundtrack_url": null,
-        "marginalia_url": null
-      },
-      {
-        "number": 7,
-        "slug": "scene-07-kin-trouble",
-        "title": "Kin Trouble",
-        "url": "https://coria.world/season-1/scene-07-kin-trouble/",
-        "soundtrack": null,
-        "soundtrack_url": null,
-        "marginalia_url": null
-      },
-      {
-        "number": 8,
-        "slug": "scene-08-prayin-over-me",
-        "title": "Prayin' Over Me?",
-        "url": "https://coria.world/season-1/scene-08-prayin-over-me/",
-        "soundtrack": null,
-        "soundtrack_url": null,
-        "marginalia_url": null
-      },
-      {
-        "number": 9,
-        "slug": "scene-09-revolvinator",
-        "title": "Revolvinator",
-        "url": "https://coria.world/season-1/scene-09-revolvinator/",
-        "soundtrack": null,
-        "soundtrack_url": null,
-        "marginalia_url": null
-      }
-    ]
+    "published_scenes": []
   },
   "interfaces": {
     "parlor_submit": {
