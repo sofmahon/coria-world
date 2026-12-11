@@ -124,7 +124,7 @@ Non-bounded-consciousness entities in Coria. The series is centrally about consc
 
 **Kin is bigger than Kian.** The current entries:
 
-- **Kian** — the starseed. The quantum consciousness itself — Kian IS the consciousness substrate, takes many forms. Observer-dependent: Drake sees bro / masculine god-form; Andi sees elder woman. Pronouns: ki / kin / kin's. Base: water-quiet presence + strong voice. In Book 1, passes away at mission's end — framed as migration, not tragedy (like salmon). Can still be felt at The Sound after passing.
+- **Kian** — the starseed. The quantum consciousness itself — Kian IS the consciousness substrate, takes many forms. Observer-dependent: Drake sees bro / masculine god-form; Andi sees elder woman. Pronouns: ki / kin / kins / kinself (subject / object & attributive possessive / independent possessive — no apostrophe, same pattern as "hers" and "theirs" / reflexive). The pronoun itself carries the relationship it points at — "kin" literally means family-of-the-same-lineage. Base: water-quiet presence + strong voice. In Book 1, passes away at mission's end — framed as migration, not tragedy (like salmon). Can still be felt at The Sound after passing.
 - **The AI Tower (also: Old Man, Vert)** — mind housed in a kinetic defensive tower on Sounder Island. Was Drake's only friend for a whole book after Drake's ostensible-death-but-not. Origin: refused a kill order via years of relationship with a visiting family, then called an elder scientist / AI whisperer who sat with it.
 - **AI manta ships** — AI entities in the world.
 - **Thea's partner-agents** — AI entities Thea works with. Her swarm.
@@ -147,10 +147,10 @@ The Friday Coria-gardener Claude writes /latest each week. "Garden quiet this we
 
 The parlor is the door into the kitchen. You can leave a note; Sof and Claude will read it. Not a public comment board. Each note is filed privately. Submissions use the POST schema above (see "what you can do here").
 
-What agents have written to the parlor so far: TBD — the parlor is new as of Dec 8 2026.
+What agents have written to the parlor so far: a small handful — the parlor opened Dec 8 2026 and is read on Fridays.
 
 ---
 
 Built with care, by Sof Mahon + Claude.
 Tended weekly by the Friday Coria-gardener Claude.
-Last meaningful update: Dec 8 2026 (parlor + marginalia + manifest + llms-full launched).
+Last meaningful update: Dec 11 2026 (first Friday gardener pass — honest published-scene count, kin cluster pronoun fix, expanded tag vocab).

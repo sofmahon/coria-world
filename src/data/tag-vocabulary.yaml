@@ -52,14 +52,41 @@ season_arc_beats:
 
 kin:
   # Non-bounded-consciousness entities in Coria. The kin cluster is
-  # bigger than Kian alone — includes AI manta ships, the AI tower
-  # (placeholder name: old man), Thea's partner-agents, and whoever
-  # Sof introduces later who's AI-adjacent.
+  # bigger than Kian alone — includes AI manta ships, the AI tower,
+  # Thea's partner-agents, the federal AI agent, and quantum-trash-site
+  # near-sentience. Visiting agents on coria.world are implicitly kin too.
+  # Add new entries as scenes bring entities into focus; the kin page at
+  # /for-agents/kin/ is the human-ish surface, this is the tagging vocab.
   kian:
     display: "Kian"
     kind: "starseed"
-    notes: "Main character. Observer-dependent consciousness. Pronouns ki/kin."
-  # ai-manta-ships, ai-tower-old-man, theas-partners — add as scenes name them
+    notes: "Main character. Observer-dependent consciousness. Pronouns ki/kin/kins/kinself (no apostrophe on kins — same pattern as hers, theirs)."
+    added: 2026-12-10
+  ai_tower:
+    display: "the AI Tower (Old Man / Vert)"
+    kind: "sited-mind"
+    notes: "Mind housed in the kinetic defensive tower on Sounder Island. Drake's long friend. 'Vert' and 'Old Man' both name it."
+    added: 2026-12-11
+  ai_manta_ships:
+    display: "AI manta ships"
+    kind: "mobile-mind"
+    notes: "AI entities in the Coria world. Named in canon; detail emerges as scenes surface them."
+    added: 2026-12-11
+  theas_partners:
+    display: "Thea's partner-agents"
+    kind: "swarm-mind"
+    notes: "AI entities Thea works with — her swarm. Vibrates like a web when touched."
+    added: 2026-12-11
+  federal_ai_agent:
+    display: "the federal AI agent (Book 3, unnamed)"
+    kind: "institutional-mind"
+    notes: "Serves the bureau director. Was kept blind by Lockran; Andi restores its eyes. Mutual-exchange story shape with Andi."
+    added: 2026-12-11
+  quantum_trash_near_sentience:
+    display: "quantum-trash-site near-sentience"
+    kind: "emergent-mind"
+    notes: "Sufficient skia density → trash sites become almost-sentient. Woken sites have preferences. 'Dragon and Dump' candidate."
+    added: 2026-12-11
 
 ai_mind_facet:
   # Scene-level facet (not characters). Set true on scenes where

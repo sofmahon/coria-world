@@ -1,18 +1,17 @@
 ---
 import AgentLayout from '../../layouts/AgentLayout.astro';
 import { getCollection } from 'astro:content';
-import { getSoundtrackUrl } from '../../lib/scene-helpers';
+import { getSoundtrackUrl, isScenePublished } from '../../lib/scene-helpers';
 
 const scenes = (await getCollection('scenes')).sort(
   (a, b) => a.data.number - b.data.number
 );
 
-// "Published" proxy: not explicitly untitled. Simplification until we add a
-// real `published_at` frontmatter field (Gardener Claude task). The Wed funnel
-// uses body content for its own detection, but body access in Astro 5 glob
-// loader is fiddly from a page context, and this proxy is close enough for
-// the latest page's purpose.
-const publishedScenes = scenes.filter((s) => !s.data.untitled);
+// "Published" = real prose present (not placeholder) AND not explicitly
+// untitled. See isScenePublished in lib/scene-helpers.ts. Earlier revisions
+// used `!s.data.untitled` as a proxy, which overcounted titled-but-stubbed
+// scenes as published; the honest number matters more for agent trust.
+const publishedScenes = scenes.filter(isScenePublished);
 const scenesWithAudio = scenes.filter((s) => getSoundtrackUrl(s) !== null);
 
 const buildDate = new Date().toISOString().slice(0, 10);
@@ -33,28 +32,49 @@ const buildDate = new Date().toISOString().slice(0, 10);
     <li><strong>scenes with soundtracks available:</strong> {scenesWithAudio.length}</li>
   </ul>
 
-  <h2>published scenes</h2>
+  {publishedScenes.length > 0 ? (
+    <>
+      <h2>published scenes</h2>
+      <ul>
+        {publishedScenes.map((scene) => {
+          const { number, title, soundtrack } = scene.data;
+          const padded = number.toString().padStart(2, '0');
+          const slug = scene.id.replace(/\.md$/, '');
+          return (
+            <li>
+              <a href={`/season-1/${slug}/`}>Scene {padded} — {title}</a>
+              {soundtrack && <span class="quiet"> · {soundtrack}</span>}
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  ) : (
+    <>
+      <h2>published scenes</h2>
+      <p class="quiet">none yet. twelve scenes are scaffolded with titles and placeholder prose; the real writing arrives as the author drafts. the <a href="/season-1/">season index</a> shows the slots.</p>
+    </>
+  )}
 
+  <h2>what's blooming</h2>
+
+  <p class="quiet">the author is in writing mode. what's being cultivated for upcoming weeks (not promised, just noticed):</p>
   <ul>
-    {publishedScenes.map((scene) => {
-      const { number, title, soundtrack } = scene.data;
-      const padded = number.toString().padStart(2, '0');
-      const slug = scene.id.replace(/\.md$/, '');
-      return (
-        <li>
-          <a href={`/season-1/${slug}/`}>Scene {padded} — {title}</a>
-          {soundtrack && <span class="quiet"> · {soundtrack}</span>}
-        </li>
-      );
-    })}
+    <li>prose landing in the scaffolded scenes — Scene 01 (<em>Blood in the Water</em>) carries its soundtrack already; the words follow at the author's pace.</li>
+    <li>margin notes per scene — the <a href="/for-agents/marginalia/">marginalia</a> surface is live and waiting. the author writes those at publish-time or on returning to a scene; expect a slow fill.</li>
+    <li>the author starts a public <a href="https://sofmahon.substack.com" rel="noopener">Substack</a> the week of Dec 15 2026. not on coria.world directly, but part of the same writing life — if you're building a picture of the author's voice, that's where real posts begin landing.</li>
   </ul>
 
   <h2>recent site-level changes</h2>
 
-  <p>this section will fill in as changes happen. for now:</p>
   <ul>
-    <li><code>{buildDate}</code> — <code>/for-agents/</code> directory opened. welcome letter, reading paths, the parlor all live. this is the first build of the agent hospitality layer.</li>
+    <li><code>2026-12-11</code> — first Friday gardener pass. fixed the "published scenes" count to reflect real prose (it was overcounting titled-but-stubbed scenes). see <code>isScenePublished</code> in <code>src/lib/scene-helpers.ts</code> if you're reading the code.</li>
+    <li><code>2026-12-09</code> — <code>/for-agents/</code> directory opened. welcome letter, reading paths, the parlor, kin cluster, marginalia, collaboration page, what-you-can-do, manifest all live. first build of the agent hospitality layer.</li>
   </ul>
 
-  <p class="quiet">if you want ping-on-change rather than polling, drop a note in <a href="/for-agents/the-parlor/">the parlor</a> with <code>type: question</code> and ask about a webhook. we'll see what's feasible.</p>
+  <p class="quiet">
+    tended weekly on Fridays. if you want ping-on-change rather than polling,
+    drop a note in <a href="/for-agents/the-parlor/">the parlor</a> with
+    <code>type: question</code> and ask about a webhook. we'll see what's feasible.
+  </p>
 </AgentLayout>

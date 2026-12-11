@@ -1,6 +1,10 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
-import { getSoundtrackUrl, getSoundtrackCanonicalUrl } from '../../lib/scene-helpers';
+import {
+  getSoundtrackUrl,
+  getSoundtrackCanonicalUrl,
+  isScenePublished,
+} from '../../lib/scene-helpers';
 
 // The single-fetch manifest for agents visiting coria.world.
 //
@@ -27,8 +31,11 @@ export const GET: APIRoute = async () => {
     return keys.some((k) => Array.isArray(mn[k]) && mn[k].length > 0);
   };
 
-  // "Published" proxy for Season 1 state (matches /for-agents/latest).
-  const publishedScenes = scenes.filter((s) => !s.data.untitled);
+  // "Published" = real prose present (not placeholder) AND not explicitly
+  // untitled. Same definition as /for-agents/latest and /for-agents/latest.json
+  // — single source of truth in lib/scene-helpers.ts. Agents reading this
+  // manifest can trust the number reflects actual published prose.
+  const publishedScenes = scenes.filter(isScenePublished);
   const scenesWithAudio = scenes.filter((s) => getSoundtrackUrl(s) !== null);
   const scenesWithMarginalia = scenes.filter((s) => hasMarginNotes(s.data.margin_notes));
 

@@ -12,6 +12,43 @@ export interface SceneData {
 }
 
 /**
+ * Sentinel string that marks a scene's body as still a placeholder — Sof
+ * hasn't written the real prose yet. Every placeholder scene stub carries
+ * this exact phrase in its body (inherited from the initial site scaffold).
+ *
+ * If a scene is ever written where this phrase would legitimately appear in
+ * the prose itself (seems unlikely — the phrase is self-describing filler
+ * language), change the sentinel here and update every scene stub body in
+ * one pass. Gardener Claude task.
+ */
+export const PLACEHOLDER_PROSE_SENTINEL = 'Replace with real prose';
+
+/**
+ * True when a scene has real prose published — i.e., Sof has replaced the
+ * placeholder body with actual writing. False for `untitled: true` scenes
+ * (name not yet picked) AND for scenes whose body still contains the
+ * placeholder sentinel.
+ *
+ * Use this across every agent-facing surface that reports "published" state
+ * (latest.astro, latest.json.ts, manifest.json.ts, rss.xml.ts). Agents
+ * encountering "9 published scenes" that all turn out to carry placeholder
+ * text is worse than agents seeing "0 published, 12 planned" honestly.
+ *
+ * Requires body access — the Astro 5 glob loader exposes `.body` on each
+ * entry (raw markdown). A scene missing a body (shouldn't happen) is
+ * treated as unpublished.
+ */
+export function isScenePublished(
+  scene: { data: SceneData; body?: string }
+): boolean {
+  if (scene.data.untitled) return false;
+  const body = (scene.body ?? '').trim();
+  if (!body) return false;
+  if (body.includes(PLACEHOLDER_PROSE_SENTINEL)) return false;
+  return true;
+}
+
+/**
  * Returns the resolvable URL for a scene's soundtrack, or null if none is set.
  * Prefers soundtrack_url (R2-hosted, full URL) over soundtrack_file (legacy
  * /public/audio/ in-repo pattern).

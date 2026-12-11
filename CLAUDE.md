@@ -176,6 +176,20 @@ Scene pages auto-generate everything from frontmatter via `[slug].astro`. You us
 
 The sitemap, RSS feed, manifest's `published_scenes` array, `/latest`, and `/latest.json` all pick up the new scene automatically on build.
 
+## What counts as "published" (scene body prose)
+
+Every agent-facing surface that reports a published-scene count (`/for-agents/latest`, `/for-agents/latest.json`, `/for-agents/manifest.json`, `/rss.xml`) uses one helper for this: `isScenePublished(scene)` in `src/lib/scene-helpers.ts`.
+
+A scene is published when BOTH:
+- `untitled` is not true in frontmatter (the title is set), AND
+- the body does NOT contain the placeholder sentinel `Replace with real prose`
+
+The sentinel is exported from `scene-helpers.ts` as `PLACEHOLDER_PROSE_SENTINEL`. Every scaffolded scene stub carries this exact phrase; replacing the stub prose with real writing is what flips the scene to published — no frontmatter update needed, no admin step required of Sof. The surfaces update themselves on next build.
+
+**If you're ever writing a scene that would legitimately use that exact phrase in the prose** (seems improbable — it's self-describing filler language), change the sentinel in one place (`scene-helpers.ts`) and update every scene stub body in one pass. Don't inline a different check in any of the four surfaces; always go through the helper.
+
+**If you're building a new agent-facing surface that reports scene state**, import `isScenePublished` from `src/lib/scene-helpers.ts`. Don't reinvent the check — it drifts.
+
 ## Audio storage (R2 for new scenes, in-repo files are legacy)
 
 **New scenes should host their audio in Cloudflare R2, not in the repo.** The R2 bucket is `coria-audio`, served at `https://audio.coria.world/<filename>`. Scene frontmatter uses `soundtrack_url` (full URL) going forward.

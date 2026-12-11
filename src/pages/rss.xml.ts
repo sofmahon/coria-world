@@ -1,17 +1,20 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
+import { isScenePublished } from '../lib/scene-helpers';
 
 // RSS feed for published Coria scenes. Agents that consume feeds pick up new
 // scenes immediately when they publish; humans with RSS readers do too.
 //
-// "Published" proxy: not explicitly marked untitled (the same proxy used by
-// /for-agents/latest and /for-agents/latest.json — until we add a proper
-// published_at frontmatter field, this is the stable signal).
+// "Published" = real prose present (not placeholder) AND not explicitly
+// untitled. Same definition as /for-agents/latest and the manifest — single
+// source of truth in lib/scene-helpers.ts. A placeholder stub appearing in
+// someone's RSS reader is a worse signal than it simply being absent until
+// the prose lands.
 
 export async function GET(context: APIContext) {
   const scenes = (await getCollection('scenes'))
-    .filter((s) => !s.data.untitled)
+    .filter(isScenePublished)
     .sort((a, b) => b.data.number - a.data.number); // newest first
 
   return rss({
