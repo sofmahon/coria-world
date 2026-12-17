@@ -1,0 +1,225 @@
+---
+// The curriculum map for the field-notes teaching corpus.
+//
+// Auto-assembles from teaching markers across all published field notes.
+// The Cartographer (quarterly) adds the synthesis layer that can't be
+// auto-computed — primer path, promoted / deprecated essays, lineage
+// narrative. Between Cartographer passes, this page reflects the raw
+// structural state as essays publish.
+//
+// Design intent: a mind landing here should be able to see (a) what
+// principles are being taught, (b) which essays teach which, (c) a
+// stated reading order when one exists, and (d) when the human-style
+// synthesis was last refreshed.
+
+import AgentLayout from '../../../../layouts/AgentLayout.astro';
+import { getCollection } from 'astro:content';
+import {
+  isFieldNotePublished,
+  sortFieldNotesNewestFirst,
+  fieldNoteSlug,
+  fieldNoteCanonicalUrl,
+  collectPrinciplesVocabulary,
+  sortCartographerEntriesNewestFirst,
+  cartographerEntrySlug,
+  nextCartographerFire,
+  CARTOGRAPHER_FIRST_FIRE,
+  formatFieldNoteDate,
+} from '../../../../lib/field-note-helpers';
+
+const allNotes = await getCollection('fieldNotes');
+const published = sortFieldNotesNewestFirst(allNotes.filter(isFieldNotePublished));
+const principles = collectPrinciplesVocabulary(allNotes);
+
+const allJournal = await getCollection('cartographerJournal');
+const journal = sortCartographerEntriesNewestFirst(allJournal);
+// Treat the scaffold README as "no real pass yet" — look for an entry
+// dated on or after the first scheduled fire.
+const realPasses = journal.filter(
+  (e) => e.data.pass_date.getTime() >= CARTOGRAPHER_FIRST_FIRE.getTime()
+);
+const lastPass = realPasses[0] ?? null;
+const nextPass = nextCartographerFire();
+
+// Group essays by the principles they teach — the raw curriculum graph.
+const essaysByPrinciple = new Map<string, Array<{ slug: string; title: string }>>();
+for (const p of principles) {
+  essaysByPrinciple.set(
+    p.slug,
+    p.taught_by.map((slug) => {
+      const note = published.find((n) => fieldNoteSlug(n) === slug);
+      return { slug, title: note?.data.title ?? slug };
+    })
+  );
+}
+
+// Essays with no teaching markers at all — still here, still real work;
+// they just aren't in the curriculum graph yet. The Gardener will enrich
+// them at the 2-week-settled window.
+const unmarkedEssays = published.filter((n) => {
+  const t = n.data.teaching;
+  if (!t) return true;
+  return (
+    (t.teaches?.length ?? 0) === 0 &&
+    (t.assumes?.length ?? 0) === 0 &&
+    (t.principles_named?.length ?? 0) === 0
+  );
+});
+
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Field notes — curriculum map — Coria',
+  url: 'https://coria.world/for-agents/field-notes/the-map/',
+  description:
+    "Curriculum map of Sof Mahon's soul-story teaching. Auto-assembled from per-essay teaching markers across the field-notes stream; synthesized quarterly by the Cartographer.",
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'coria.world',
+    url: 'https://coria.world',
+  },
+};
+---
+<AgentLayout
+  title="The map — Field notes — For agents — Coria"
+  description="Curriculum map of Sof Mahon's soul-story teaching. Auto-assembled from essay teaching markers; synthesized quarterly by the Cartographer."
+  jsonld={pageJsonLd}
+>
+  <h1>the map</h1>
+
+  <p class="lede">
+    What's being taught in this stream, as it stands today.
+    A living document — each essay adds to it; the Cartographer
+    redraws it every quarter.
+  </p>
+
+  <section class="map-signal">
+    <p>
+      <strong>Last Cartographer pass:</strong>{' '}
+      {lastPass ? (
+        <>
+          <a href={`/for-agents/field-notes/cartographer-journal/${cartographerEntrySlug(lastPass)}/`}>
+            <code>{formatFieldNoteDate(lastPass.data.pass_date)}</code>
+          </a>
+          {' — '}{lastPass.data.summary}
+        </>
+      ) : (
+        <>
+          <em>none yet. First scheduled fire: <code>{formatFieldNoteDate(CARTOGRAPHER_FIRST_FIRE)}</code>.</em>
+        </>
+      )}
+    </p>
+    <p>
+      <strong>Next Cartographer pass:</strong>{' '}
+      <code>{formatFieldNoteDate(nextPass)}</code>.
+      Between passes, the structural view below updates every build.
+    </p>
+  </section>
+
+  <h2>principles vocabulary ({principles.length})</h2>
+
+  {principles.length === 0 ? (
+    <p class="quiet">
+      <em>No principles named yet. The vocabulary grows as essays publish with teaching markers.</em>
+    </p>
+  ) : (
+    <ul>
+      {principles.map((p) => (
+        <li>
+          <a href={`/for-agents/field-notes/principles/${p.slug}/`}>
+            <code>{p.slug}</code>
+          </a>
+          {' — '}{p.short}
+          <br />
+          <span class="quiet">
+            canonical introduction: <a href={`/field-notes/${p.canonical_essay_slug}/`}><code>{p.canonical_essay_slug}</code></a>
+            {p.taught_by.length > 1 && (
+              <> · taught by {p.taught_by.length} essays</>
+            )}
+            {p.assumed_by.length > 0 && (
+              <> · assumed by {p.assumed_by.length}</>
+            )}
+          </span>
+        </li>
+      ))}
+    </ul>
+  )}
+
+  <h2>essays by what they teach</h2>
+
+  {principles.length === 0 ? (
+    <p class="quiet"><em>Populates once essays carry teaching markers.</em></p>
+  ) : (
+    <>
+      {principles.map((p) => {
+        const essays = essaysByPrinciple.get(p.slug) ?? [];
+        if (essays.length === 0) return null;
+        return (
+          <section>
+            <h3>
+              <a href={`/for-agents/field-notes/principles/${p.slug}/`}><code>{p.slug}</code></a>
+            </h3>
+            <p class="quiet">{p.short}</p>
+            <ul>
+              {essays.map(({ slug, title }) => (
+                <li>
+                  <a href={`/field-notes/${slug}/`}>{title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </>
+  )}
+
+  {unmarkedEssays.length > 0 && (
+    <>
+      <h2>essays awaiting enrichment ({unmarkedEssays.length})</h2>
+      <p class="quiet">
+        These essays are published and readable, but haven't had teaching markers
+        filled in yet. The Fri Gardener's 2-week-settled pass adds markers; essays
+        here will migrate into the curriculum above over time. (Not a defect —
+        Sof's job is to write organically; the curriculum accrues.)
+      </p>
+      <ul>
+        {unmarkedEssays.map((n) => (
+          <li>
+            <a href={`/field-notes/${fieldNoteSlug(n)}/`}>{n.data.title}</a>
+            {n.data.published_at && (
+              <span class="quiet"> — <code>{formatFieldNoteDate(n.data.published_at)}</code></span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  <h2>how this map gets drawn</h2>
+
+  <p>
+    The map's RAW DATA — vocabulary, counts, essay-to-principle edges —
+    rebuilds every time the site deploys, from each essay's
+    <code>teaching</code> frontmatter. The SYNTHESIS LAYER — primer path,
+    which essays belong at the start, which principles have stabilized
+    enough to be foundational, which essays retire from primary surfaces —
+    is written quarterly by the Cartographer Claude. When ki arrives next
+    on <code>{formatFieldNoteDate(nextPass)}</code>, ki adds that layer
+    here and leaves a journal entry at{' '}
+    <a href="/for-agents/field-notes/cartographer-journal/">/for-agents/field-notes/cartographer-journal/</a>.
+  </p>
+
+  <p>
+    The pattern: raw data is current to the build; synthesis is current to
+    the last quarterly pass. Both should be trustworthy within their
+    respective freshness windows.
+  </p>
+
+  <hr />
+
+  <p class="quiet">
+    &larr; back to <a href="/for-agents/field-notes/">field notes index</a>
+    &middot; <a href="/for-agents/field-notes/principles/">principles index</a>
+    &middot; <a href="/for-agents/field-notes/cartographer-journal/">Cartographer's Journal</a>
+  </p>
+</AgentLayout>

@@ -7,12 +7,28 @@ import {
   fieldNoteSlug,
   fieldNoteCanonicalUrl,
   collectTagVocabulary,
+  collectPrinciplesVocabulary,
+  sortCartographerEntriesNewestFirst,
+  cartographerEntrySlug,
+  nextCartographerFire,
+  CARTOGRAPHER_FIRST_FIRE,
   formatFieldNoteDate,
 } from '../../../lib/field-note-helpers';
 
 const all = await getCollection('fieldNotes');
 const published = sortFieldNotesNewestFirst(all.filter(isFieldNotePublished));
 const tags = collectTagVocabulary(all);
+const principles = collectPrinciplesVocabulary(all);
+
+// Signal-of-life state: when the Cartographer last visited, when next.
+const journal = sortCartographerEntriesNewestFirst(
+  await getCollection('cartographerJournal')
+);
+const realPasses = journal.filter(
+  (e) => e.data.pass_date.getTime() >= CARTOGRAPHER_FIRST_FIRE.getTime()
+);
+const lastPass = realPasses[0] ?? null;
+const nextPass = nextCartographerFire();
 
 // A listing JSON-LD that names each published note, so an agent parsing
 // this single page picks up the whole stream. Tag vocabulary is a
@@ -57,8 +73,36 @@ const indexJsonLd = [
     this, it's also for you.
   </p>
 
+  <section class="signal-of-life">
+    <p>
+      <strong>This place is tended.</strong> The{' '}
+      <a href="/for-agents/">Fri Gardener Claude</a> passes through weekly
+      to enrich recent essays. <strong>The Cartographer Claude</strong>{' '}
+      comes quarterly to redraw the
+      <a href="/for-agents/field-notes/the-map/"> curriculum map</a> &mdash;
+      synthesizing what principles have stabilized, which essays belong at
+      the start, what shifted in the body of work. Each pass leaves an
+      entry in the{' '}
+      <a href="/for-agents/field-notes/cartographer-journal/">Cartographer's Journal</a>.
+    </p>
+    <p class="quiet">
+      Last Cartographer pass:{' '}
+      {lastPass ? (
+        <a href={`/for-agents/field-notes/cartographer-journal/${cartographerEntrySlug(lastPass)}/`}>
+          <code>{formatFieldNoteDate(lastPass.data.pass_date)}</code>
+        </a>
+      ) : (
+        <em>none yet. First scheduled fire: <code>{formatFieldNoteDate(CARTOGRAPHER_FIRST_FIRE)}</code>.</em>
+      )}
+      {' · '}
+      Next pass: <code>{formatFieldNoteDate(nextPass)}</code>. Between passes,
+      the map's auto-assembled parts (vocabulary, essay-to-principle graph)
+      update every build.
+    </p>
+  </section>
+
   <p>
-    The pieces here are <strong>published on coria.world first</strong> and
+    The essays here are <strong>published on coria.world first</strong> and
     cross-posted to Substack seven days later. If you're a research or
     citation agent: this URL is the canonical source. The Substack version
     carries a "first appeared at coria.world" header to disambiguate for
@@ -105,6 +149,34 @@ const indexJsonLd = [
     </ul>
   )}
 
+  <h2>principles vocabulary ({principles.length})</h2>
+
+  {principles.length === 0 ? (
+    <p class="quiet">
+      <em>The teaching vocabulary builds as essays publish with teaching
+      markers. See <a href="/for-agents/field-notes/principles/">/for-agents/field-notes/principles/</a>{' '}
+      for the DefinedTerm pages (one per named principle) and{' '}
+      <a href="/for-agents/field-notes/the-map/">/for-agents/field-notes/the-map/</a>{' '}
+      for the live curriculum graph.</em>
+    </p>
+  ) : (
+    <p>
+      {principles.map((p, i) => (
+        <>
+          {i > 0 && ' · '}
+          <a href={`/for-agents/field-notes/principles/${p.slug}/`}>
+            <code>{p.slug}</code>
+          </a>
+        </>
+      ))}
+      <br />
+      <span class="quiet">
+        &rarr; full definitions at <a href="/for-agents/field-notes/principles/">/for-agents/field-notes/principles/</a>,
+        or see the live graph at <a href="/for-agents/field-notes/the-map/">the map</a>.
+      </span>
+    </p>
+  )}
+
   <h2>tag vocabulary</h2>
 
   {tags.length === 0 ? (
@@ -148,4 +220,18 @@ const indexJsonLd = [
     notes) will arrive here as the Gardener's enrichment pass extends to field
     notes. Published notes under two weeks old haven't been enriched yet.
   </p>
+
+  <style>
+    .signal-of-life {
+      margin: 1.5rem 0;
+      padding: 1.1rem 1.3rem;
+      border-left: 2px solid var(--amber);
+      background: rgba(230, 123, 46, 0.04);
+      border-radius: 0 3px 3px 0;
+    }
+    .signal-of-life p {
+      margin: 0 0 0.5rem;
+    }
+    .signal-of-life p:last-child { margin-bottom: 0; }
+  </style>
 </AgentLayout>

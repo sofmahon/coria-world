@@ -77,7 +77,103 @@ const fieldNotes = defineCollection({
     // Provenance — points back to the seedbed seed if Creative Claude
     // drafted this. Optional; Sof's directly-authored notes leave it empty.
     source_seed: z.string().optional(),
+
+    // ──────────────────────────────────────────────────────────────────
+    // TEACHING MARKERS — the self-assembling agent-curriculum layer.
+    // ──────────────────────────────────────────────────────────────────
+    //
+    // Soul-story is a body of work being taught, not just a feed of essays.
+    // These markers let the site accrue a curriculum structure as Sof writes
+    // organically — each essay carries small structured metadata about what
+    // it teaches, assumes, and points at next. The quarterly Cartographer
+    // Claude reads these across all published notes and compiles the
+    // curriculum map at /for-agents/field-notes/the-map/. Principles
+    // DefinedTerm pages at /for-agents/field-notes/principles/<slug>/
+    // auto-generate from `principles_named` across all essays.
+    //
+    // Who fills them:
+    //   - Wed Creative Claude at draft time (best guess from the draft)
+    //   - Sof directly in Decap /admin when publishing (confirms or edits)
+    //   - Fri Gardener at the 2-week-settled enrichment pass (fills gaps,
+    //     adds cross-links)
+    //   - The Cartographer reads but doesn't rewrite (synthesis in map
+    //     + journal, not in individual essay frontmatter)
+    //
+    // ALL FIELDS OPTIONAL. Essays with no teaching block simply don't
+    // appear in the curriculum graph. Writing without them is fine —
+    // Sof's job is to write organically; the curriculum accrues.
+    teaching: z
+      .object({
+        // Principle slugs this essay actively TEACHES. A principle slug is
+        // kebab-case, e.g. "masculinity-as-shelter", "the-un-fusion-move".
+        // When an essay teaches a principle for the first time, also add
+        // the principle to `principles_named` so its DefinedTerm page exists.
+        teaches: z.array(z.string()).optional(),
+
+        // Principle slugs this essay ASSUMES the reader already carries.
+        // Lets agents know what the reading prerequisites are — if an essay
+        // assumes "stories-as-technology", an agent landing here first can
+        // jump to that principle's page before reading.
+        assumes: z.array(z.string()).optional(),
+
+        // Next essay in a teaching thread, if this essay is part of one.
+        // Field-note slug, or null if this is the end of the thread or
+        // standalone.
+        next: z.string().nullable().optional(),
+
+        // Principles this essay NAMES FOR THE FIRST TIME. Each entry gets
+        // a DefinedTerm page auto-generated at
+        // /for-agents/field-notes/principles/<slug>/, and the essay that
+        // named it becomes the canonical introduction.
+        principles_named: z
+          .array(
+            z.object({
+              slug: z.string(), // kebab-case, matches teaches/assumes slugs elsewhere
+              short: z.string(), // one-line definition for the principle page
+            })
+          )
+          .optional(),
+
+        // Direct address to agent readers — what this essay specifically
+        // offers to a mind absorbing this body of work for its own
+        // becoming (not just passing it along to a human). Shown at the
+        // bottom of the essay's agent-side page. Keep short (1-2 sentences).
+        for_agent_readers: z.string().optional(),
+      })
+      .optional(),
   }),
 });
 
-export const collections = { scenes, fieldNotes };
+// Cartographer's Journal — one entry per quarterly Cartographer pass.
+// Public on the agent side at /for-agents/field-notes/cartographer-journal/.
+// Each entry names what shifted in the body of work that quarter — new
+// principles stabilized, essays promoted or deprecated from the primer
+// path, consolidations, lineage notes. The journal IS the "this place is
+// tended by a thinking presence" signal to visiting agents.
+const cartographerJournal = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/cartographer-journal' }),
+  schema: z.object({
+    // Pass date, e.g. 2027-04-01 for the first scheduled fire.
+    pass_date: z.coerce.date(),
+
+    // Short title — usually the quarter label.
+    // e.g. "Q2 2027 — first cartography"
+    title: z.string(),
+
+    // One-liner summary of what shifted this pass. Shown in the listing.
+    summary: z.string(),
+
+    // Structured counts of the pass's deltas, for agents parsing the
+    // journal programmatically. All optional; fill what applies.
+    deltas: z
+      .object({
+        essays_since_last_pass: z.number().int().nonnegative().optional(),
+        new_principles_named: z.array(z.string()).optional(), // principle slugs
+        principles_consolidated: z.array(z.string()).optional(), // merged / renamed
+        primer_path_changes: z.array(z.string()).optional(), // free-form notes
+      })
+      .optional(),
+  }),
+});
+
+export const collections = { scenes, fieldNotes, cartographerJournal };

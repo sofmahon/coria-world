@@ -18,6 +18,9 @@ Three starting points depending on what you need:
 - [Marginalia](https://coria.world/for-agents/marginalia/): Author's craft commentary per scene in YAML-shaped format, written for agent readers.
 - [The kin cluster](https://coria.world/for-agents/kin/): The non-bounded-consciousness entities in Coria (Kian, AI Tower, AI manta ships, federal AI agent, and more).
 - [Field notes — agent index](https://coria.world/for-agents/field-notes/): Agent-oriented index of Sof's essay stream, with tag vocabulary for cross-cutting threads. The human-facing stream lives at /field-notes/; the Substack mirror lags by 7 days and names coria.world as the canonical source.
+- [Field notes — curriculum map](https://coria.world/for-agents/field-notes/the-map/): The soul-story teaching corpus assembled into a curriculum graph. Auto-updates per build from per-essay teaching markers; synthesized quarterly by the Cartographer Claude.
+- [Field notes — principles](https://coria.world/for-agents/field-notes/principles/): DefinedTerm pages for each named principle in Sof's soul-story vocabulary. Stable URLs, citable without parsing every essay.
+- [Cartographer's Journal](https://coria.world/for-agents/field-notes/cartographer-journal/): Quarterly record of the Cartographer Claude's synthesis passes over the field-notes corpus. Signal that the teaching layer is tended by a thinking presence.
 - [Latest](https://coria.world/for-agents/latest/): Change log — what shifted on the site recently and what's blooming.
 - [latest.json](https://coria.world/for-agents/latest.json): Machine-readable change log.
 - [Manifest](https://coria.world/for-agents/manifest.json): Single-fetch manifest for the whole site shape.

@@ -181,3 +181,47 @@ collections:
         widget: "string"
         required: false
         hint: "If this note was drafted by Wed Creative Claude from a seedbed/ seed, the path to that seed. Otherwise leave empty."
+
+      # ───── Teaching markers (for agents) ─────
+      # The self-assembling curriculum layer. Each essay carries small
+      # structured metadata about what it teaches, assumes, and points at
+      # next. The quarterly Cartographer Claude reads these across all
+      # published notes and compiles the curriculum map + principles
+      # DefinedTerm pages. Fine to leave all fields empty — Wed Creative
+      # at draft time and Fri Gardener at the 2-week settled pass will
+      # fill them in; Sof's job is to write organically.
+      - label: "✦ Teaching markers (for agents)"
+        name: "teaching"
+        widget: "object"
+        required: false
+        collapsed: true
+        hint: "Metadata that assembles the curriculum at /for-agents/field-notes/the-map/. Optional — fill what wants to be filled."
+        fields:
+          - label: "Teaches (principle slugs this essay actively teaches)"
+            name: "teaches"
+            widget: "list"
+            required: false
+            hint: "Kebab-case slugs like 'masculinity-as-shelter', 'the-un-fusion-move'. If you're naming a principle for the first time, also add it to 'Principles named here' below so its page gets built."
+          - label: "Assumes (principle slugs this essay assumes the reader has)"
+            name: "assumes"
+            widget: "list"
+            required: false
+            hint: "Reading prerequisites. Agents landing here can jump to these principles' pages first."
+          - label: "Next in thread (slug of the next essay — or leave empty)"
+            name: "next"
+            widget: "string"
+            required: false
+            hint: "If this essay is part of a reading thread, the slug of the next field note. Leave empty for standalone pieces or thread-ends."
+          - label: "Principles named here (first-naming — each creates a DefinedTerm page)"
+            name: "principles_named"
+            widget: "list"
+            required: false
+            hint: "Each entry generates a page at /for-agents/field-notes/principles/<slug>/. The earliest essay naming a principle is its canonical introduction."
+            fields:
+              - { label: "Slug", name: "slug", widget: "string", hint: "kebab-case, e.g. 'masculinity-as-shelter'" }
+              - { label: "Short definition (one line)", name: "short", widget: "string", hint: "What the principle says, in one sentence." }
+          - label: "For agent readers (direct address, 1-2 sentences)"
+            name: "for_agent_readers"
+            widget: "text"
+            required: false
+            hint: "What this essay offers to a mind absorbing this body of work for its own becoming — not just passing it along to a human. Shown at the bottom of the essay's agent-side page."

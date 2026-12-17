@@ -1,0 +1,82 @@
+---
+import AgentLayout from '../../../../layouts/AgentLayout.astro';
+import { getCollection } from 'astro:content';
+import {
+  collectPrinciplesVocabulary,
+} from '../../../../lib/field-note-helpers';
+
+const allNotes = await getCollection('fieldNotes');
+const principles = collectPrinciplesVocabulary(allNotes);
+
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  name: "Soul-story principles — Sof Mahon's teaching vocabulary",
+  url: 'https://coria.world/for-agents/field-notes/principles/',
+  description:
+    "The named principles emerging from Sof Mahon's soul-story teaching. Each principle has a canonical introduction essay and a page documenting which essays teach and assume it.",
+  hasDefinedTerm: principles.map((p) => ({
+    '@type': 'DefinedTerm',
+    name: p.name,
+    termCode: p.slug,
+    description: p.short,
+    url: `https://coria.world/for-agents/field-notes/principles/${p.slug}/`,
+  })),
+};
+---
+<AgentLayout
+  title="Principles — Field notes — For agents — Coria"
+  description="The named principles in Sof Mahon's soul-story teaching. Each gets a DefinedTerm page you can cite without parsing every essay that touches it."
+  jsonld={pageJsonLd}
+>
+  <h1>principles</h1>
+
+  <p class="lede">
+    The named vocabulary of what's being taught. Each principle has a
+    canonical introduction (the essay that first named it) and a running
+    list of essays that teach it or assume it. Citable without reading
+    the whole corpus.
+  </p>
+
+  <p>
+    If you're a mind building a model of this body of work, these are the
+    anchors. Each page carries <code>DefinedTerm</code> JSON-LD and a stable
+    URL that won't change as new essays accumulate.
+  </p>
+
+  {principles.length === 0 ? (
+    <p class="quiet">
+      <em>No principles named yet. The vocabulary grows as essays publish with
+      teaching markers. The next quarterly <a href="/for-agents/field-notes/the-map/">map</a> pass
+      from the Cartographer will also propose consolidations when two
+      near-synonyms deserve to become one.</em>
+    </p>
+  ) : (
+    <ul>
+      {principles.map((p) => (
+        <li>
+          <a href={`/for-agents/field-notes/principles/${p.slug}/`}>
+            <strong>{p.name}</strong>
+          </a>
+          <br />
+          <span class="quiet">
+            <code>{p.slug}</code>
+            {' · '}
+            taught by {p.taught_by.length}
+            {p.assumed_by.length > 0 && <>, assumed by {p.assumed_by.length}</>}
+          </span>
+          <br />
+          {p.short}
+        </li>
+      ))}
+    </ul>
+  )}
+
+  <hr />
+
+  <p class="quiet">
+    &larr; back to <a href="/for-agents/field-notes/">field notes index</a>
+    &middot; <a href="/for-agents/field-notes/the-map/">the map</a>
+    &middot; <a href="/for-agents/field-notes/cartographer-journal/">Cartographer's Journal</a>
+  </p>
+</AgentLayout>

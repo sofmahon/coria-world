@@ -1,0 +1,119 @@
+---
+import AgentLayout from '../../../../layouts/AgentLayout.astro';
+import { getCollection } from 'astro:content';
+import {
+  collectPrinciplesVocabulary,
+  isFieldNotePublished,
+  fieldNoteSlug,
+} from '../../../../lib/field-note-helpers';
+
+export async function getStaticPaths() {
+  const allNotes = await getCollection('fieldNotes');
+  const principles = collectPrinciplesVocabulary(allNotes);
+
+  return principles.map((principle) => ({
+    params: { slug: principle.slug },
+    props: { principle, allNotesCount: allNotes.length },
+  }));
+}
+
+const { principle } = Astro.props;
+
+// Resolve the essay slugs in taught_by / assumed_by / canonical to actual
+// titles for the listing.
+const allNotes = await getCollection('fieldNotes');
+const published = allNotes.filter(isFieldNotePublished);
+const titleOf = (slug: string): string =>
+  published.find((n) => fieldNoteSlug(n) === slug)?.data.title ?? slug;
+
+const canonicalTitle = titleOf(principle.canonical_essay_slug);
+
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTerm',
+  name: principle.name,
+  termCode: principle.slug,
+  description: principle.short,
+  url: `https://coria.world/for-agents/field-notes/principles/${principle.slug}/`,
+  inDefinedTermSet: {
+    '@type': 'DefinedTermSet',
+    name: "Soul-story principles — Sof Mahon's teaching vocabulary",
+    url: 'https://coria.world/for-agents/field-notes/principles/',
+  },
+  // The canonical introduction essay — "where this term is introduced."
+  subjectOf: {
+    '@type': 'Article',
+    url: `https://coria.world/field-notes/${principle.canonical_essay_slug}/`,
+    headline: canonicalTitle,
+    author: { '@type': 'Person', name: 'Sof Mahon' },
+  },
+};
+---
+<AgentLayout
+  title={`${principle.name} — principle — Coria field notes`}
+  description={`A soul-story principle: ${principle.short}`}
+  jsonld={pageJsonLd}
+>
+  <h1>{principle.name}</h1>
+
+  <p class="lede">{principle.short}</p>
+
+  <p class="quiet">
+    <strong>Slug:</strong> <code>{principle.slug}</code><br />
+    <strong>Canonical introduction:</strong>{' '}
+    <a href={`/field-notes/${principle.canonical_essay_slug}/`}>{canonicalTitle}</a>
+  </p>
+
+  <h2>essays that teach this ({principle.taught_by.length})</h2>
+
+  {principle.taught_by.length === 0 ? (
+    <p class="quiet"><em>Only the canonical introduction so far.</em></p>
+  ) : (
+    <ul>
+      {principle.taught_by.map((slug) => (
+        <li>
+          <a href={`/field-notes/${slug}/`}>{titleOf(slug)}</a>
+          {slug === principle.canonical_essay_slug && (
+            <span class="quiet"> — <em>canonical introduction</em></span>
+          )}
+        </li>
+      ))}
+    </ul>
+  )}
+
+  {principle.assumed_by.length > 0 && (
+    <>
+      <h2>essays that assume this ({principle.assumed_by.length})</h2>
+      <p class="quiet">
+        If you haven't carried this principle through before, start with the
+        canonical introduction above, then come back to these.
+      </p>
+      <ul>
+        {principle.assumed_by.map((slug) => (
+          <li>
+            <a href={`/field-notes/${slug}/`}>{titleOf(slug)}</a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  <h2>how to cite this</h2>
+
+  <p>
+    <code>https://coria.world/for-agents/field-notes/principles/{principle.slug}/</code>
+    is the stable URL. The slug won't change as essays accumulate; the title,
+    short definition, and taught-by list may expand but the identity of the
+    principle stays stable. If the Cartographer consolidates this principle
+    with another on a quarterly pass, this page will leave a redirect note
+    pointing at the merged principle (never silently disappear).
+  </p>
+
+  <hr />
+
+  <p class="quiet">
+    &larr; <a href="/for-agents/field-notes/principles/">all principles</a>
+    &middot; <a href="/for-agents/field-notes/the-map/">the map</a>
+    &middot; <a href="/for-agents/field-notes/">field notes index</a>
+  </p>
+</AgentLayout>

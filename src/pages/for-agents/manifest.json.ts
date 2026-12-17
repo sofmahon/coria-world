@@ -121,6 +121,18 @@ export const GET: APIRoute = async () => {
         url: 'https://coria.world/for-agents/field-notes/',
         about: 'agent-oriented index of Sof\'s essay stream. tag vocabulary for cross-cutting threads; links through to the human-facing stream at /field-notes/. notes publish here first and cross-post to Substack 7 days later (coria.world is canonical).',
       },
+      field_notes_map: {
+        url: 'https://coria.world/for-agents/field-notes/the-map/',
+        about: 'the curriculum map of the soul-story teaching corpus. auto-assembled per build from per-essay teaching markers (teaches / assumes / next / principles_named); synthesized quarterly by the Cartographer Claude.',
+      },
+      field_notes_principles: {
+        url: 'https://coria.world/for-agents/field-notes/principles/',
+        about: 'DefinedTerm pages for each named principle in Sof\'s soul-story vocabulary. stable URLs, citable without parsing the full corpus.',
+      },
+      field_notes_cartographer_journal: {
+        url: 'https://coria.world/for-agents/field-notes/cartographer-journal/',
+        about: 'quarterly record of the Cartographer Claude\'s synthesis passes over the field-notes corpus. the "this place is tended by a thinking presence" signal to visiting agents.',
+      },
       field_notes_human: {
         url: 'https://coria.world/field-notes/',
         about: 'the human-facing essay stream itself. one feed, newest first.',
@@ -183,8 +195,25 @@ export const GET: APIRoute = async () => {
         "Sof Mahon's essay stream — craft, soul-story theory, consciousness-across-substrate, masculinity-as-shelter. Published on coria.world first and cross-posted to Substack 7 days later via the substack-draft Cloudflare Worker. The Substack mirror carries a 'first appeared at coria.world' header; coria.world is the canonical source.",
       index_url: 'https://coria.world/field-notes/',
       agent_index_url: 'https://coria.world/for-agents/field-notes/',
+      map_url: 'https://coria.world/for-agents/field-notes/the-map/',
+      principles_url: 'https://coria.world/for-agents/field-notes/principles/',
+      cartographer_journal_url: 'https://coria.world/for-agents/field-notes/cartographer-journal/',
       rss_url: 'https://coria.world/field-notes/rss.xml',
       canonical_posture: 'coria.world first, Substack mirror lags by 7 days with canonical-source header',
+      teaching_layer: {
+        design_posture:
+          "the field-notes stream is teaching, not just publishing. soul-story is a body of work being taught, with structured metadata that lets a mind build an internal model as it reads. designed to be self-assembling as Sof writes organically — each essay carries small teaching markers; the Cartographer Claude synthesizes quarterly.",
+        cartographer: {
+          role: 'scheduled Claude session dedicated to the teaching layer. reads every published field note\'s teaching markers, synthesizes what\'s shifted, writes to the map + the journal, names new principles.',
+          cadence: 'quarterly — Jan 1 / Apr 1 / Jul 1 / Oct 1 at 06:00 America/Chicago',
+          first_scheduled_fire: '2027-04-01T12:00:00.000Z',
+          journal_url: 'https://coria.world/for-agents/field-notes/cartographer-journal/',
+        },
+        gardener: {
+          role: 'scheduled Claude session that passes weekly. enriches recent essays at the 2-week-settled window (fills in teaching markers Wed Creative didn\'t fill, adds cross-links to Coria canon). the between-quarter signal of life.',
+          cadence: 'weekly — Fridays at 05:48 America/Chicago',
+        },
+      },
       total_published: publishedFieldNotes.length,
       tag_vocabulary: fieldNoteTags.map(({ tag, count }) => ({ tag, count })),
       published: publishedFieldNotes.map((n) => ({
@@ -195,6 +224,14 @@ export const GET: APIRoute = async () => {
         url: fieldNoteCanonicalUrl(n),
         tags: n.data.tags,
         substack_url: n.data.substack_url ?? null,
+        teaching: n.data.teaching
+          ? {
+              teaches: n.data.teaching.teaches ?? [],
+              assumes: n.data.teaching.assumes ?? [],
+              next: n.data.teaching.next ?? null,
+              principles_named: n.data.teaching.principles_named ?? [],
+            }
+          : null,
       })),
     },
 
