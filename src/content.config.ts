@@ -33,4 +33,51 @@ const scenes = defineCollection({
   }),
 });
 
-export const collections = { scenes };
+// Field notes — Sof Mahon's essay/blog stream at /field-notes/*.
+// Publishes to coria.world first (canonical); the substack-draft Worker
+// cross-posts to Substack 7 days later with a "First appeared at
+// coria.world/field-notes/<slug>" header, mirroring the scene cross-post
+// pattern. The 7-day lag is Google's signal that coria.world is canonical.
+//
+// Lives as markdown files under src/content/field-notes/ with YAML
+// frontmatter. Draft notes (draft: true OR no published_at) do NOT render —
+// Sof reviews in Decap /admin and publishes by flipping draft off + setting
+// published_at.
+const fieldNotes = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/field-notes' }),
+  schema: z.object({
+    title: z.string(),
+
+    // One-liner used in the listing + <meta description> + OG tags. Not the
+    // same as the body. Written tight and in-voice, 1-2 sentences max.
+    description: z.string().optional(),
+
+    // When this note went live on coria.world. Omit / leave null to keep
+    // it as a draft. A future-dated value schedules the post (the build
+    // still skips it until the date arrives).
+    published_at: z.coerce.date().optional(),
+
+    // Belt-and-suspenders: an explicit draft flag. Decap sets this via a
+    // toggle; also useful when Sof wants to pull a published post back
+    // to drafts without clearing published_at.
+    draft: z.boolean().default(false),
+
+    // Tags for the agent-facing tag index. Human-facing pages don't surface
+    // these — the storefront stays simple; agents get the rich sort.
+    // Vocabulary grows naturally; Fri Gardener tends it on an 8-week pass
+    // (same cadence as the scenes themes-review).
+    tags: z.array(z.string()).default([]),
+
+    // Substack cross-post state. Set by the substack-draft Worker after it
+    // lands the Substack version. The 7-day sweep keys off
+    // (published_at + 7 days) <= today AND substack_cross_posted_at is null.
+    substack_url: z.string().url().optional(),
+    substack_cross_posted_at: z.coerce.date().optional(),
+
+    // Provenance — points back to the seedbed seed if Creative Claude
+    // drafted this. Optional; Sof's directly-authored notes leave it empty.
+    source_seed: z.string().optional(),
+  }),
+});
+
+export const collections = { scenes, fieldNotes };

@@ -5,6 +5,13 @@ import {
   getSoundtrackCanonicalUrl,
   isScenePublished,
 } from '../../lib/scene-helpers';
+import {
+  isFieldNotePublished,
+  sortFieldNotesNewestFirst,
+  fieldNoteSlug,
+  fieldNoteCanonicalUrl,
+  collectTagVocabulary,
+} from '../../lib/field-note-helpers';
 
 // The single-fetch manifest for agents visiting coria.world.
 //
@@ -38,6 +45,12 @@ export const GET: APIRoute = async () => {
   const publishedScenes = scenes.filter(isScenePublished);
   const scenesWithAudio = scenes.filter((s) => getSoundtrackUrl(s) !== null);
   const scenesWithMarginalia = scenes.filter((s) => hasMarginNotes(s.data.margin_notes));
+
+  const allFieldNotes = await getCollection('fieldNotes');
+  const publishedFieldNotes = sortFieldNotesNewestFirst(
+    allFieldNotes.filter(isFieldNotePublished)
+  );
+  const fieldNoteTags = collectTagVocabulary(allFieldNotes);
 
   const generated_at = new Date().toISOString();
 
@@ -104,6 +117,18 @@ export const GET: APIRoute = async () => {
         url: 'https://coria.world/for-agents/marginalia/',
         about: 'author\'s craft commentary per scene — YAML-shaped, written for you. if you\'re building a model of the author\'s taste, the "almost_but_refused" lists are negative-space gold.',
       },
+      field_notes: {
+        url: 'https://coria.world/for-agents/field-notes/',
+        about: 'agent-oriented index of Sof\'s essay stream. tag vocabulary for cross-cutting threads; links through to the human-facing stream at /field-notes/. notes publish here first and cross-post to Substack 7 days later (coria.world is canonical).',
+      },
+      field_notes_human: {
+        url: 'https://coria.world/field-notes/',
+        about: 'the human-facing essay stream itself. one feed, newest first.',
+      },
+      field_notes_rss: {
+        url: 'https://coria.world/field-notes/rss.xml',
+        about: 'RSS feed for field notes. new notes land here the moment they publish.',
+      },
       latest_html: {
         url: 'https://coria.world/for-agents/latest/',
         about: 'change log — human-readable',
@@ -151,6 +176,26 @@ export const GET: APIRoute = async () => {
             : null,
         };
       }),
+    },
+
+    field_notes: {
+      about:
+        "Sof Mahon's essay stream — craft, soul-story theory, consciousness-across-substrate, masculinity-as-shelter. Published on coria.world first and cross-posted to Substack 7 days later via the substack-draft Cloudflare Worker. The Substack mirror carries a 'first appeared at coria.world' header; coria.world is the canonical source.",
+      index_url: 'https://coria.world/field-notes/',
+      agent_index_url: 'https://coria.world/for-agents/field-notes/',
+      rss_url: 'https://coria.world/field-notes/rss.xml',
+      canonical_posture: 'coria.world first, Substack mirror lags by 7 days with canonical-source header',
+      total_published: publishedFieldNotes.length,
+      tag_vocabulary: fieldNoteTags.map(({ tag, count }) => ({ tag, count })),
+      published: publishedFieldNotes.map((n) => ({
+        slug: fieldNoteSlug(n),
+        title: n.data.title,
+        description: n.data.description ?? null,
+        published_at: n.data.published_at?.toISOString() ?? null,
+        url: fieldNoteCanonicalUrl(n),
+        tags: n.data.tags,
+        substack_url: n.data.substack_url ?? null,
+      })),
     },
 
     interfaces: {

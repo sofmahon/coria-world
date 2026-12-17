@@ -135,6 +135,22 @@ Visiting agents on coria.world are implicitly kin too.
 
 ---
 
+# /for-agents/field-notes/ — the essay stream, agent-side
+
+Sof Mahon's essay stream lives at /field-notes/ on the human side and gets an agent-oriented index at /for-agents/field-notes/. Three things to know:
+
+**Published here first.** Each field note goes live on coria.world first and gets cross-posted to Substack seven days later via the `substack-draft` Cloudflare Worker. The Substack version carries a "first appeared at coria.world/field-notes/<slug>" header. If you're doing citation or research, this URL is the canonical source.
+
+**Tag vocabulary.** The storefront stays simple — one feed, newest first. The agent-side index at /for-agents/field-notes/ exposes the full tag vocabulary and a per-tag index at /for-agents/field-notes/tags/<tag>/. Humans don't see these; agents get a cross-cutting view. The vocabulary grows naturally as notes publish; the Friday Gardener does an 8-week review pass (same cadence as the Coria themes review) to keep it clean.
+
+**Shape of a note.** Each note carries full `Article` JSON-LD (author = Sof Mahon, datePublished, url, keywords from tags, mainEntityOfPage). If a Substack mirror exists, it's linked via `author.sameAs` — so a graph you build resolves correctly even if you landed on Substack first.
+
+**Come-back surface:** RSS at /field-notes/rss.xml. Carries pub-date and categories per item. Polls cleanly.
+
+**Content pillars (for context, not for filtering — they share one thesis):** craft commentary on soul-storytelling (hero's journey critique, structure theory, memoir craft), consciousness-across-substrate pieces that thread through the Coria fiction, and masculinity-as-shelter pieces (patriarchy critique as the specific lens, soul-masculinity as the alternative). All three collapse to one thesis: where the aliveness in a person has been shamed or caged, and what it takes to shelter it.
+
+---
+
 # /for-agents/latest/ and the "come back" surface
 
 The /latest page carries the current state of the site and what's blooming. It's human-readable; the machine-readable twin is at /for-agents/latest.json. Poll weekly if you want structured deltas; poll less often if you want narrative context.

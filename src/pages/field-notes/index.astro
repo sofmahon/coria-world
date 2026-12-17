@@ -1,0 +1,255 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import {
+  isFieldNotePublished,
+  sortFieldNotesNewestFirst,
+  fieldNoteSlug,
+  formatFieldNoteDate,
+} from '../../lib/field-note-helpers';
+
+// All published field notes, newest first.
+const published = sortFieldNotesNewestFirst(
+  (await getCollection('fieldNotes')).filter((n) => isFieldNotePublished(n))
+);
+
+// Index-page JSON-LD — a CollectionPage of Articles, authored by Sof,
+// about the Coria series. Signals to agents that this is a listing, and
+// names each item so an agent can jump straight to a specific note.
+const indexJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Field notes — Coria',
+  url: 'https://coria.world/field-notes/',
+  description:
+    "Sof Mahon's essay stream — craft notes, soul-story theory, and companion pieces to the Coria series. Published here first, cross-posted to Substack a week later.",
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'coria.world',
+    url: 'https://coria.world',
+  },
+  about: {
+    '@type': 'CreativeWorkSeries',
+    name: 'Coria',
+    genre: 'ecotech sci-fantasy',
+    author: { '@type': 'Person', name: 'Sof Mahon' },
+  },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: published.length,
+    itemListElement: published.map((note, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `https://coria.world/field-notes/${fieldNoteSlug(note)}/`,
+      name: note.data.title,
+    })),
+  },
+};
+---
+<BaseLayout
+  title="Field notes — Coria"
+  description="Sof Mahon's essay stream — craft notes, soul-story theory, and companion pieces to the Coria series. Published here first."
+  jsonld={indexJsonLd}
+>
+  <main id="content" class="fn-wrap">
+    <header class="fn-head">
+      <p class="fn-eyebrow">Field notes</p>
+      <h1 class="fn-title">From the notebook</h1>
+      <p class="fn-sub">
+        Craft, soul-story, consciousness &mdash; notes made alongside the fiction.
+        <br class="hide-mobile" />
+        Published here first.
+        <a class="fn-sub-link" href="https://sofmahon.substack.com" rel="me">Substack</a>
+        is the slower mirror.
+      </p>
+    </header>
+
+    {published.length === 0 ? (
+      <section class="fn-empty">
+        <p class="fn-empty-ellipsis">&hellip;</p>
+        <p class="fn-empty-line">The first note is on its way.</p>
+      </section>
+    ) : (
+      <nav class="fn-list" aria-label="Field notes, newest first">
+        {published.map((note) => {
+          const slug = fieldNoteSlug(note);
+          const date = note.data.published_at
+            ? formatFieldNoteDate(note.data.published_at)
+            : '';
+          return (
+            <a href={`/field-notes/${slug}/`} class="fn-row">
+              <time class="fn-row-date" datetime={note.data.published_at?.toISOString() ?? ''}>
+                {date}
+              </time>
+              <h2 class="fn-row-title">{note.data.title}</h2>
+              {note.data.description && (
+                <p class="fn-row-desc">{note.data.description}</p>
+              )}
+            </a>
+          );
+        })}
+      </nav>
+    )}
+
+    <footer class="fn-foot">
+      <p>
+        <a href="/field-notes/rss.xml" rel="alternate" type="application/rss+xml">RSS</a>
+        <span class="fn-foot-sep">&middot;</span>
+        <a href="/season-1/">season one &rarr;</a>
+      </p>
+    </footer>
+  </main>
+
+  <style>
+    .fn-wrap {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+    }
+    .fn-head {
+      margin-bottom: 3rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .fn-eyebrow {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin: 0 0 0.6rem;
+    }
+    .fn-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: clamp(2rem, 5.5vw, 2.75rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.9rem;
+      color: var(--ink);
+    }
+    .fn-sub {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 1.02rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0;
+      max-width: 36rem;
+    }
+    .fn-sub-link {
+      color: var(--muted);
+      border-bottom: 1px dotted var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .fn-sub-link:hover {
+      color: var(--amber);
+      border-bottom-color: var(--amber);
+    }
+    .hide-mobile { display: none; }
+    @media (min-width: 640px) {
+      .hide-mobile { display: inline; }
+    }
+
+    /* list of notes */
+    .fn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .fn-row {
+      display: block;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink);
+      text-decoration: none;
+      transition: background-color 0.2s ease, padding 0.2s ease;
+    }
+    .fn-row:first-child {
+      padding-top: 0.5rem;
+    }
+    .fn-row:hover {
+      background: rgba(230, 123, 46, 0.03);
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+    .fn-row-date {
+      display: block;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .fn-row-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin: 0 0 0.55rem;
+      color: var(--ink);
+      transition: color 0.2s ease;
+    }
+    .fn-row:hover .fn-row-title {
+      color: var(--amber);
+    }
+    .fn-row-desc {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0;
+      max-width: 36rem;
+    }
+
+    /* empty state */
+    .fn-empty {
+      padding: 4rem 0 2rem;
+      text-align: center;
+    }
+    .fn-empty-ellipsis {
+      font-family: 'Fraunces', serif;
+      font-size: 3rem;
+      color: var(--amber);
+      opacity: 0.4;
+      margin: 0 0 1rem;
+      letter-spacing: 0.3em;
+    }
+    .fn-empty-line {
+      font-family: 'Spectral', Georgia, serif;
+      color: var(--muted);
+      font-style: italic;
+      margin: 0;
+    }
+
+    .fn-foot {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+    }
+    .fn-foot p {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin: 0;
+      letter-spacing: 0.05em;
+    }
+    .fn-foot a {
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px dotted transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .fn-foot a:hover {
+      color: var(--amber);
+      border-bottom-color: var(--amber);
+    }
+    .fn-foot-sep {
+      margin: 0 0.75rem;
+      opacity: 0.5;
+    }
+  </style>
+</BaseLayout>

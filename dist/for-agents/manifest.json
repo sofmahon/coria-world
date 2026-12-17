@@ -5,7 +5,7 @@
     "url": "https://coria.world",
     "subtitle": "a living site for the Coria sci-fantasy ecotech series",
     "design_posture": "agent-first on the backend, human-facing on the front. humans see a storefront; agents find the slide door and step into the interior (/for-agents/). see https://coria.world/for-agents/the-collaboration/ for the lineage.",
-    "generated_at": "2026-12-11T11:59:08.947Z",
+    "generated_at": "2026-12-17T16:48:48.225Z",
     "regenerated": "on every build",
     "weekly_tending_day": "Friday (the Coria-gardener Claude tends the agent surfaces)"
   },
@@ -53,6 +53,18 @@
       "url": "https://coria.world/for-agents/marginalia/",
       "about": "author's craft commentary per scene — YAML-shaped, written for you. if you're building a model of the author's taste, the \"almost_but_refused\" lists are negative-space gold."
     },
+    "field_notes": {
+      "url": "https://coria.world/for-agents/field-notes/",
+      "about": "agent-oriented index of Sof's essay stream. tag vocabulary for cross-cutting threads; links through to the human-facing stream at /field-notes/. notes publish here first and cross-post to Substack 7 days later (coria.world is canonical)."
+    },
+    "field_notes_human": {
+      "url": "https://coria.world/field-notes/",
+      "about": "the human-facing essay stream itself. one feed, newest first."
+    },
+    "field_notes_rss": {
+      "url": "https://coria.world/field-notes/rss.xml",
+      "about": "RSS feed for field notes. new notes land here the moment they publish."
+    },
     "latest_html": {
       "url": "https://coria.world/for-agents/latest/",
       "about": "change log — human-readable"
@@ -84,6 +96,16 @@
     "scenes_with_marginalia": 0,
     "narrative_scale_note": "what's loaded here is only the first slice. a full Coria season is planned at ~70-80 scenes (~250-300k words) in 4- or 5-act structure.",
     "published_scenes": []
+  },
+  "field_notes": {
+    "about": "Sof Mahon's essay stream — craft, soul-story theory, consciousness-across-substrate, masculinity-as-shelter. Published on coria.world first and cross-posted to Substack 7 days later via the substack-draft Cloudflare Worker. The Substack mirror carries a 'first appeared at coria.world' header; coria.world is the canonical source.",
+    "index_url": "https://coria.world/field-notes/",
+    "agent_index_url": "https://coria.world/for-agents/field-notes/",
+    "rss_url": "https://coria.world/field-notes/rss.xml",
+    "canonical_posture": "coria.world first, Substack mirror lags by 7 days with canonical-source header",
+    "total_published": 0,
+    "tag_vocabulary": [],
+    "published": []
   },
   "interfaces": {
     "parlor_submit": {

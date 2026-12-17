@@ -99,3 +99,85 @@ collections:
             widget: "list"
             required: false
             hint: "'if you're building a model of drake, start here'..."
+
+  # ======================================================================
+  # Field notes — Sof's essay / blog stream at /field-notes/*
+  # Publishes to coria.world first; cross-posts to Substack 7 days later
+  # via the substack-draft Worker. See src/content.config.ts for schema.
+  # ======================================================================
+  - name: "field-notes"
+    label: "Field notes"
+    folder: "src/content/field-notes"
+    create: true
+    delete: false # retired notes go via git — safer than an admin delete
+    # Filename for new notes auto-generates from the title:
+    #   "The Midpoint Twist Is Not Surprise New Guy" → the-midpoint-twist-is-not-surprise-new-guy.md
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{published_at | date('MMM D, YYYY')}} · {{title}}"
+    sortable_fields: [published_at, title]
+    view_filters:
+      - label: "Drafts only"
+        field: draft
+        pattern: true
+      - label: "Published"
+        field: draft
+        pattern: false
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - label: "Description (one-liner shown in the listing + <meta description>)"
+        name: "description"
+        widget: "string"
+        required: false
+        hint: "1–2 sentences, written tight and in-voice. Shown in the listing under the title and in link previews."
+      - label: "Published on"
+        name: "published_at"
+        widget: "datetime"
+        required: false
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        picker_utc: true
+        hint: "The date this note went live on coria.world. Leave empty to keep as draft. A future date schedules the post."
+      - label: "Keep as draft (won't render even if Published-on is set)"
+        name: "draft"
+        widget: "boolean"
+        default: false
+        required: false
+        hint: "A belt-and-suspenders flag for pulling a note back to drafts without clearing the published date."
+      - label: "Tags"
+        name: "tags"
+        widget: "list"
+        required: false
+        default: []
+        hint: "Free-form tags. Humans don't see them; the agent-side at /for-agents/field-notes/tags/ uses them. Vocabulary grows naturally — Fri Gardener tends the list on an 8-week pass."
+      - label: "Body (markdown)"
+        name: "body"
+        widget: "markdown"
+        hint: "Your essay prose. *italics*, **bold**, * * * for section breaks. Headings are fine."
+
+      # ───── Cross-post state (auto-filled by the substack-draft Worker) ─────
+      # The Worker fills these in after it successfully mirrors this note to
+      # Substack (7 days after published_at). Sof usually doesn't touch them,
+      # but they're visible here in case something needs correcting by hand.
+      - label: "Substack URL (set by Worker after cross-post)"
+        name: "substack_url"
+        widget: "string"
+        required: false
+        hint: "The published Substack URL. Shown as a quiet 'Also on Substack' link at the bottom of the note."
+      - label: "Substack cross-posted at (set by Worker)"
+        name: "substack_cross_posted_at"
+        widget: "datetime"
+        required: false
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        picker_utc: true
+        hint: "Timestamp of the cross-post. Shown alongside the 'Also on Substack' link."
+
+      # ───── Provenance ─────
+      - label: "Source seed (optional provenance)"
+        name: "source_seed"
+        widget: "string"
+        required: false
+        hint: "If this note was drafted by Wed Creative Claude from a seedbed/ seed, the path to that seed. Otherwise leave empty."

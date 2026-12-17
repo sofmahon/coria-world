@@ -1,0 +1,92 @@
+---
+import AgentLayout from '../../../../layouts/AgentLayout.astro';
+import { getCollection } from 'astro:content';
+import {
+  isFieldNotePublished,
+  sortFieldNotesNewestFirst,
+  fieldNoteSlug,
+  fieldNoteCanonicalUrl,
+  collectTagVocabulary,
+  tagSlug,
+  formatFieldNoteDate,
+} from '../../../../lib/field-note-helpers';
+
+export async function getStaticPaths() {
+  const published = (await getCollection('fieldNotes')).filter(isFieldNotePublished);
+  const vocab = collectTagVocabulary(published);
+
+  return vocab.map(({ tag, count }) => ({
+    params: { tag: tagSlug(tag) },
+    props: { tag, count },
+  }));
+}
+
+const { tag, count } = Astro.props;
+
+// All notes carrying this tag (matched by normalized tag slug).
+const matching = sortFieldNotesNewestFirst(
+  (await getCollection('fieldNotes'))
+    .filter(isFieldNotePublished)
+    .filter((n) => n.data.tags.some((t) => tagSlug(t) === tagSlug(tag)))
+);
+
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `Field notes tagged "${tag}" — Coria`,
+  url: `https://coria.world/for-agents/field-notes/tags/${tagSlug(tag)}/`,
+  description: `Agent-side index of Sof Mahon's field notes carrying the "${tag}" tag. ${count} notes.`,
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'coria.world',
+    url: 'https://coria.world',
+  },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: matching.length,
+    itemListElement: matching.map((note, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: fieldNoteCanonicalUrl(note),
+      name: note.data.title,
+    })),
+  },
+};
+---
+<AgentLayout
+  title={`"${tag}" — Field notes — For agents — Coria`}
+  description={`Field notes carrying the "${tag}" tag. Agent-side cross-cutting view.`}
+  jsonld={pageJsonLd}
+>
+  <h1>tag: <code>{tag}</code></h1>
+
+  <p class="lede">
+    {count === 1 ? '1 field note' : `${count} field notes`} carrying this tag,
+    newest first.
+  </p>
+
+  <ul>
+    {matching.map((note) => {
+      const slug = fieldNoteSlug(note);
+      const date = note.data.published_at
+        ? formatFieldNoteDate(note.data.published_at)
+        : '';
+      return (
+        <li>
+          <a href={`/field-notes/${slug}/`}><strong>{note.data.title}</strong></a>
+          {date && <span class="quiet"> &mdash; <code>{date}</code></span>}
+          {note.data.description && (
+            <><br /><span class="quiet">{note.data.description}</span></>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+
+  <hr />
+
+  <p class="quiet">
+    &larr; back to <a href="/for-agents/field-notes/">field notes index</a>
+    &middot; see other tags there.
+  </p>
+</AgentLayout>

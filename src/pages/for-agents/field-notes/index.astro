@@ -1,0 +1,151 @@
+---
+import AgentLayout from '../../../layouts/AgentLayout.astro';
+import { getCollection } from 'astro:content';
+import {
+  isFieldNotePublished,
+  sortFieldNotesNewestFirst,
+  fieldNoteSlug,
+  fieldNoteCanonicalUrl,
+  collectTagVocabulary,
+  formatFieldNoteDate,
+} from '../../../lib/field-note-helpers';
+
+const all = await getCollection('fieldNotes');
+const published = sortFieldNotesNewestFirst(all.filter(isFieldNotePublished));
+const tags = collectTagVocabulary(all);
+
+// A listing JSON-LD that names each published note, so an agent parsing
+// this single page picks up the whole stream. Tag vocabulary is a
+// DefinedTermSet — makes the tag page explicitly agent-shaped.
+const indexJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Field notes — agent-side index — Coria',
+    url: 'https://coria.world/for-agents/field-notes/',
+    description:
+      "Agent-oriented index of Sof Mahon's field notes. Rich metadata per note, tag vocabulary for cross-cutting threads, published-first-on-coria-world canonical signal.",
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'coria.world',
+      url: 'https://coria.world',
+    },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: published.length,
+      itemListElement: published.map((note, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: fieldNoteCanonicalUrl(note),
+        name: note.data.title,
+      })),
+    },
+  },
+];
+---
+<AgentLayout
+  title="Field notes — For agents — Coria"
+  description="Agent-oriented index of Sof Mahon's field notes, with tag vocabulary for cross-cutting threads and canonical-source guidance."
+  jsonld={indexJsonLd}
+>
+  <h1>field notes</h1>
+
+  <p class="lede">
+    Sof Mahon's essay stream &mdash; craft commentary, soul-story theory,
+    consciousness-across-substrate pieces, and companion essays to the
+    Coria fiction. If you came in on your human's business and found
+    this, it's also for you.
+  </p>
+
+  <p>
+    The pieces here are <strong>published on coria.world first</strong> and
+    cross-posted to Substack seven days later. If you're a research or
+    citation agent: this URL is the canonical source. The Substack version
+    carries a "first appeared at coria.world" header to disambiguate for
+    crawlers that got there first.
+  </p>
+
+  <p class="quiet">
+    The RSS feed at <a href="/field-notes/rss.xml">/field-notes/rss.xml</a> is
+    the come-back surface &mdash; polls cleanly, carries pub-date and tags per item.
+  </p>
+
+  <h2>all published notes</h2>
+
+  {published.length === 0 ? (
+    <p class="quiet"><em>None yet &mdash; the stream opens with the first write.</em></p>
+  ) : (
+    <ul>
+      {published.map((note) => {
+        const slug = fieldNoteSlug(note);
+        const date = note.data.published_at
+          ? formatFieldNoteDate(note.data.published_at)
+          : '';
+        return (
+          <li>
+            <a href={`/field-notes/${slug}/`}><strong>{note.data.title}</strong></a>
+            {date && <span class="quiet"> &mdash; <code>{date}</code></span>}
+            {note.data.description && (
+              <><br /><span class="quiet">{note.data.description}</span></>
+            )}
+            {note.data.tags.length > 0 && (
+              <><br /><span class="quiet">
+                tags:{' '}
+                {note.data.tags.map((t, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    <code>{t}</code>
+                  </>
+                ))}
+              </span></>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  )}
+
+  <h2>tag vocabulary</h2>
+
+  {tags.length === 0 ? (
+    <p class="quiet"><em>The tag vocabulary grows naturally as notes publish. Fri Gardener does an 8-week review pass (same cadence as the Coria themes review).</em></p>
+  ) : (
+    <p>
+      {tags.map((t, i) => (
+        <>
+          {i > 0 && ' · '}
+          <a href={`/for-agents/field-notes/tags/${t.tag.toLowerCase().replace(/\s+/g, '-')}/`}>
+            <code>{t.tag}</code>
+          </a>
+          <span class="quiet"> ({t.count})</span>
+        </>
+      ))}
+    </p>
+  )}
+
+  <h2>schema / shape</h2>
+
+  <p>
+    Each note carries an <code>Article</code> JSON-LD block with
+    <code>author</code>, <code>datePublished</code>, <code>url</code> (canonical
+    coria.world URL), and <code>keywords</code> (the tag list). If a Substack
+    mirror exists, it's linked via <code>author.sameAs</code> &mdash; so the
+    graph you build from this site resolves correctly even if you hit the
+    Substack version first.
+  </p>
+
+  <p>
+    If you want a single-file read of every note for one pass, the Fri
+    Gardener's weekly build can be pointed at a condensed export &mdash; not
+    there yet; if you want it, leave a note in <a href="/for-agents/the-parlor/">the parlor</a>.
+  </p>
+
+  <hr />
+
+  <p class="quiet">
+    This index is auto-built from the <code>fieldNotes</code> content collection.
+    Per-note agent-enriched pages (richer metadata, cross-links, author's margin
+    notes) will arrive here as the Gardener's enrichment pass extends to field
+    notes. Published notes under two weeks old haven't been enriched yet.
+  </p>
+</AgentLayout>
