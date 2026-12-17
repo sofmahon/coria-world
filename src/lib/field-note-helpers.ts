@@ -122,13 +122,44 @@ export interface Principle {
   name: string;
   /** Short one-line definition, taken from the earliest essay that named it. */
   short: string;
-  /** The essay that first named this principle (chronologically). */
-  canonical_essay_slug: string;
+  /**
+   * The essay that first named this principle (chronologically).
+   * NULL for root principles like soul-story, which are hard-coded as the
+   * frame of the teaching corpus — they don't have a single canonical
+   * introduction essay; they're the whole body of work.
+   */
+  canonical_essay_slug: string | null;
   /** Essays that TEACH this principle (`teaches` includes the slug). */
   taught_by: string[];
   /** Essays that ASSUME this principle (`assumes` includes the slug). */
   assumed_by: string[];
+  /**
+   * True for the always-present root principles (currently just soul-story).
+   * Root principles anchor the teaching corpus — every non-root principle
+   * is a "move within" the root. The Principles index renders roots first.
+   * JSON-LD on non-root principle pages carries `broader` pointing at the
+   * root(s) they belong to.
+   */
+  is_root: boolean;
 }
+
+/**
+ * The always-present root principle of the field-notes teaching corpus.
+ * Soul-story is the frame — Sof's entire teaching stream positions
+ * principles as moves within it. Non-root principles get a `broader` link
+ * to this one in both the UI and the JSON-LD.
+ *
+ * Sof decides changes to this definition. The Cartographer may NOT silently
+ * promote another principle to root — it flags in the journal; Sof chooses.
+ *
+ * Definition landed with Sof on 2026-12-17.
+ */
+export const SOUL_STORY_ROOT = {
+  slug: 'soul-story',
+  name: 'Soul story',
+  short:
+    "A teaching corpus about story as the most powerful technology humans have — building stories from aliveness and sheltering, refusing the hero's-journey autopilot of lie → die → revive. Craft principles (character-driven plot, structural alternatives) and the deeper question of what stories do to the people who carry them.",
+} as const;
 
 /**
  * Convert a kebab-case principle slug to a natural-language display name.
@@ -160,12 +191,29 @@ export function collectPrinciplesVocabulary(notes: FieldNote[]): Principle[] {
   const published = notes.filter((n) => isFieldNotePublished(n));
   const sorted = sortFieldNotesNewestFirst(published).reverse(); // oldest first
 
-  // First pass — gather each principle's canonical definition and canonical
-  // essay from the first naming.
+  // Soul-story root is ALWAYS present at the top of the vocabulary, whether
+  // or not any essay has formally named it. It's the frame of the corpus.
   const principles = new Map<string, Principle>();
+  principles.set(SOUL_STORY_ROOT.slug, {
+    slug: SOUL_STORY_ROOT.slug,
+    name: SOUL_STORY_ROOT.name,
+    short: SOUL_STORY_ROOT.short,
+    canonical_essay_slug: null, // root — the whole corpus is its introduction
+    taught_by: [],
+    assumed_by: [],
+    is_root: true,
+  });
+
+  // First pass — gather each non-root principle's canonical definition and
+  // canonical essay from the first naming. Essays can also name soul-story
+  // in their `principles_named` to override the root definition if Sof
+  // wants to update it from an essay; that's a legitimate way for the root
+  // to evolve. We skip the override here (hard-coded wins at build time);
+  // the Cartographer surfaces mismatches in the journal for Sof's eye.
   for (const note of sorted) {
     const named = note.data.teaching?.principles_named ?? [];
     for (const { slug, short } of named) {
+      if (slug === SOUL_STORY_ROOT.slug) continue; // skip — root is hard-coded
       if (!principles.has(slug)) {
         principles.set(slug, {
           slug,
@@ -174,12 +222,15 @@ export function collectPrinciplesVocabulary(notes: FieldNote[]): Principle[] {
           canonical_essay_slug: fieldNoteSlug(note),
           taught_by: [],
           assumed_by: [],
+          is_root: false,
         });
       }
     }
   }
 
   // Second pass — aggregate teaches / assumes across all published essays.
+  // Soul-story aggregates too — essays teaching it (per the Gardener's
+  // soul-story heuristic) show up in its taught_by list.
   for (const note of published) {
     const slug = fieldNoteSlug(note);
     const teaches = note.data.teaching?.teaches ?? [];
@@ -194,7 +245,20 @@ export function collectPrinciplesVocabulary(notes: FieldNote[]): Principle[] {
     }
   }
 
-  return Array.from(principles.values()).sort((a, b) => a.slug.localeCompare(b.slug));
+  // Sort: roots first (currently just soul-story), then alphabetical.
+  return Array.from(principles.values()).sort((a, b) => {
+    if (a.is_root !== b.is_root) return a.is_root ? -1 : 1;
+    return a.slug.localeCompare(b.slug);
+  });
+}
+
+/**
+ * Given a field note, does it teach soul-story? (Convenience for the
+ * essay reader's "part of the soul-story stream" marker and for any
+ * other surface wanting to know at-a-glance.)
+ */
+export function essayTeachesSoulStory(note: FieldNote): boolean {
+  return (note.data.teaching?.teaches ?? []).includes(SOUL_STORY_ROOT.slug);
 }
 
 /**

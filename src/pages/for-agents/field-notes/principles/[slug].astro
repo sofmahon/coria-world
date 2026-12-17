@@ -26,7 +26,9 @@ const published = allNotes.filter(isFieldNotePublished);
 const titleOf = (slug: string): string =>
   published.find((n) => fieldNoteSlug(n) === slug)?.data.title ?? slug;
 
-const canonicalTitle = titleOf(principle.canonical_essay_slug);
+const canonicalTitle = principle.canonical_essay_slug
+  ? titleOf(principle.canonical_essay_slug)
+  : null;
 
 const pageJsonLd = {
   '@context': 'https://schema.org',
@@ -40,28 +42,73 @@ const pageJsonLd = {
     name: "Soul-story principles — Sof Mahon's teaching vocabulary",
     url: 'https://coria.world/for-agents/field-notes/principles/',
   },
+  // Non-root principles are moves within soul-story — broader points there.
+  ...(principle.is_root
+    ? {}
+    : {
+        broader: {
+          '@type': 'DefinedTerm',
+          name: 'Soul story',
+          termCode: 'soul-story',
+          url: 'https://coria.world/for-agents/field-notes/principles/soul-story/',
+        },
+      }),
   // The canonical introduction essay — "where this term is introduced."
-  subjectOf: {
-    '@type': 'Article',
-    url: `https://coria.world/field-notes/${principle.canonical_essay_slug}/`,
-    headline: canonicalTitle,
-    author: { '@type': 'Person', name: 'Sof Mahon' },
-  },
+  // Root principles don't have a single canonical essay (the whole corpus
+  // is the introduction), so this only appears for non-root principles
+  // that have been named by an essay.
+  ...(principle.canonical_essay_slug
+    ? {
+        subjectOf: {
+          '@type': 'Article',
+          url: `https://coria.world/field-notes/${principle.canonical_essay_slug}/`,
+          headline: canonicalTitle!,
+          author: { '@type': 'Person', name: 'Sof Mahon' },
+        },
+      }
+    : {}),
 };
 ---
 <AgentLayout
   title={`${principle.name} — principle — Coria field notes`}
-  description={`A soul-story principle: ${principle.short}`}
+  description={`${principle.is_root ? 'The root principle of ' : 'A move within '}Sof Mahon's soul-story teaching: ${principle.short}`}
   jsonld={pageJsonLd}
 >
   <h1>{principle.name}</h1>
 
+  {principle.is_root && (
+    <p class="quiet">
+      <em>Root principle &mdash; the frame of the teaching corpus. Every other
+      principle in the vocabulary is a move within this one.</em>
+    </p>
+  )}
+
   <p class="lede">{principle.short}</p>
 
   <p class="quiet">
-    <strong>Slug:</strong> <code>{principle.slug}</code><br />
-    <strong>Canonical introduction:</strong>{' '}
-    <a href={`/field-notes/${principle.canonical_essay_slug}/`}>{canonicalTitle}</a>
+    <strong>Slug:</strong> <code>{principle.slug}</code>
+    {!principle.is_root && (
+      <>
+        <br />
+        <strong>Part of:</strong>{' '}
+        <a href="/for-agents/field-notes/principles/soul-story/">soul-story</a>
+        {' '}(the root principle)
+      </>
+    )}
+    {principle.canonical_essay_slug && (
+      <>
+        <br />
+        <strong>Canonical introduction:</strong>{' '}
+        <a href={`/field-notes/${principle.canonical_essay_slug}/`}>{canonicalTitle}</a>
+      </>
+    )}
+    {principle.is_root && (
+      <>
+        <br />
+        <strong>Canonical introduction:</strong>{' '}
+        <em>the whole corpus &mdash; see <a href="/field-notes/">/field-notes/</a> for the stream and <a href="/for-agents/field-notes/the-map/">the map</a> for the shape</em>
+      </>
+    )}
   </p>
 
   <h2>essays that teach this ({principle.taught_by.length})</h2>

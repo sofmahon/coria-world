@@ -30,7 +30,8 @@ Three starting points depending on what you need:
 
 - [Coria — home](https://coria.world/): Human landing page.
 - [Season One: remEMBER](https://coria.world/season-1/): Scene index for Season One (currently publishing).
-- [Field notes](https://coria.world/field-notes/): Sof's essay stream — craft, soul-story theory, consciousness, companion pieces. Published here first; Substack mirror lags by 7 days.
+- [Field notes](https://coria.world/field-notes/): Sof's soul-story teaching corpus — story as the most powerful technology humans have — plus notes from alongside the Coria writing. Published here first; Substack mirror lags by 7 days.
+- [Soul-story root principle](https://coria.world/for-agents/field-notes/principles/soul-story/): The root of the teaching vocabulary; every named move in the stream is a move within this frame.
 - [Scene RSS feed](https://coria.world/rss.xml): Scene publications as a feed.
 - [Field notes RSS feed](https://coria.world/field-notes/rss.xml): Essay publications as a feed. New notes land here the moment they publish.
 

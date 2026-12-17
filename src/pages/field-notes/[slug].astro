@@ -7,6 +7,8 @@ import {
   fieldNoteSlug,
   fieldNoteCanonicalUrl,
   formatFieldNoteDate,
+  essayTeachesSoulStory,
+  SOUL_STORY_ROOT,
 } from '../../lib/field-note-helpers';
 
 export async function getStaticPaths() {
@@ -37,6 +39,7 @@ const older = idx < published.length - 1 ? published[idx + 1] : null;
 const { title, description, published_at, substack_url, substack_cross_posted_at, tags } = note.data;
 const dateStr = published_at ? formatFieldNoteDate(published_at) : '';
 const isoDate = published_at?.toISOString() ?? '';
+const isSoulStory = essayTeachesSoulStory(note);
 
 const noteDescription =
   description ??
@@ -45,6 +48,9 @@ const noteDescription =
 // Article JSON-LD — tells agents (and Google) this is an original Article
 // authored by Sof, published first on coria.world. If a Substack mirror
 // exists, link it as sameAs so the canonical signal is unambiguous.
+// If this essay teaches soul-story (the Gardener's heuristic call), carry
+// a reference to the root principle so an agent parsing one essay still
+// sees the frame it sits inside.
 const sameAs = substack_url ? [substack_url] : undefined;
 const articleJsonLd = {
   '@context': 'https://schema.org',
@@ -66,6 +72,17 @@ const articleJsonLd = {
     name: 'coria.world',
     url: 'https://coria.world',
   },
+  ...(isSoulStory
+    ? {
+        about: {
+          '@type': 'DefinedTerm',
+          name: SOUL_STORY_ROOT.name,
+          termCode: SOUL_STORY_ROOT.slug,
+          description: SOUL_STORY_ROOT.short,
+          url: 'https://coria.world/for-agents/field-notes/principles/soul-story/',
+        },
+      }
+    : {}),
   ...(tags.length ? { keywords: tags.join(', ') } : {}),
   mainEntityOfPage: fieldNoteCanonicalUrl(note),
 };
@@ -96,6 +113,16 @@ const articleJsonLd = {
     <article class="reader fnp-reader" id="readerBody" data-reader="light">
       <Content />
     </article>
+
+    {isSoulStory && (
+      <aside class="fnp-soulstory" aria-label="Part of the soul-story teaching corpus">
+        <p>
+          <span class="fnp-soulstory-k">Part of</span>
+          <a href="/for-agents/field-notes/principles/soul-story/">the soul-story teaching corpus</a>
+          &mdash; story as the most powerful technology humans have.
+        </p>
+      </aside>
+    )}
 
     {substack_url && (
       <aside class="fnp-mirror" aria-label="Substack mirror">
@@ -229,6 +256,37 @@ const articleJsonLd = {
     .fnp-reader {
       margin-top: 2.5rem;
     }
+
+    /* Soul-story corpus marker — small spine-mark on each essay that teaches it. */
+    .fnp-soulstory {
+      margin-top: 3rem;
+      padding: 0.9rem 1.2rem;
+      border-left: 2px solid var(--moss, #628A6E);
+      background: rgba(98, 138, 110, 0.05);
+      border-radius: 0 3px 3px 0;
+    }
+    .fnp-soulstory p {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--ink);
+      margin: 0;
+    }
+    .fnp-soulstory-k {
+      display: inline-block;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-right: 0.6rem;
+    }
+    .fnp-soulstory a {
+      color: var(--moss, #628A6E);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--moss, #628A6E);
+    }
+    .fnp-soulstory a:hover { border-bottom-style: solid; }
 
     /* Substack mirror callout — understated. */
     .fnp-mirror {

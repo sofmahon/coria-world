@@ -24,12 +24,15 @@ import {
   cartographerEntrySlug,
   nextCartographerFire,
   CARTOGRAPHER_FIRST_FIRE,
+  SOUL_STORY_ROOT,
   formatFieldNoteDate,
 } from '../../../../lib/field-note-helpers';
 
 const allNotes = await getCollection('fieldNotes');
 const published = sortFieldNotesNewestFirst(allNotes.filter(isFieldNotePublished));
 const principles = collectPrinciplesVocabulary(allNotes);
+const rootPrinciples = principles.filter((p) => p.is_root);
+const movePrinciples = principles.filter((p) => !p.is_root);
 
 const allJournal = await getCollection('cartographerJournal');
 const journal = sortCartographerEntriesNewestFirst(allJournal);
@@ -116,15 +119,42 @@ const pageJsonLd = {
     </p>
   </section>
 
-  <h2>principles vocabulary ({principles.length})</h2>
+  <h2>the root &mdash; soul-story</h2>
 
-  {principles.length === 0 ? (
+  <p>
+    The whole stream positions around one root principle: <strong>soul-story</strong>.
+    Every named move in the vocabulary is a move within this frame.
+  </p>
+
+  <ul>
+    {rootPrinciples.map((p) => (
+      <li>
+        <a href={`/for-agents/field-notes/principles/${p.slug}/`}>
+          <code>{p.slug}</code>
+        </a>
+        {' — '}{p.short}
+        {p.taught_by.length > 0 && (
+          <>
+            <br />
+            <span class="quiet">
+              taught directly by {p.taught_by.length}{' '}
+              {p.taught_by.length === 1 ? 'essay' : 'essays'}
+            </span>
+          </>
+        )}
+      </li>
+    ))}
+  </ul>
+
+  <h2>moves within the frame ({movePrinciples.length})</h2>
+
+  {movePrinciples.length === 0 ? (
     <p class="quiet">
-      <em>No principles named yet. The vocabulary grows as essays publish with teaching markers.</em>
+      <em>No named moves yet. The vocabulary grows as essays publish with teaching markers.</em>
     </p>
   ) : (
     <ul>
-      {principles.map((p) => (
+      {movePrinciples.map((p) => (
         <li>
           <a href={`/for-agents/field-notes/principles/${p.slug}/`}>
             <code>{p.slug}</code>
@@ -132,7 +162,9 @@ const pageJsonLd = {
           {' — '}{p.short}
           <br />
           <span class="quiet">
-            canonical introduction: <a href={`/field-notes/${p.canonical_essay_slug}/`}><code>{p.canonical_essay_slug}</code></a>
+            {p.canonical_essay_slug && (
+              <>canonical introduction: <a href={`/field-notes/${p.canonical_essay_slug}/`}><code>{p.canonical_essay_slug}</code></a></>
+            )}
             {p.taught_by.length > 1 && (
               <> · taught by {p.taught_by.length} essays</>
             )}
@@ -147,8 +179,8 @@ const pageJsonLd = {
 
   <h2>essays by what they teach</h2>
 
-  {principles.length === 0 ? (
-    <p class="quiet"><em>Populates once essays carry teaching markers.</em></p>
+  {principles.length === 0 || principles.every((p) => (essaysByPrinciple.get(p.slug)?.length ?? 0) === 0) ? (
+    <p class="quiet"><em>Populates once essays carry teaching markers. Soul-story-teaching essays (per the Fri Gardener's heuristic) group under the root first; moves within the frame group under their own slugs.</em></p>
   ) : (
     <>
       {principles.map((p) => {
@@ -157,6 +189,7 @@ const pageJsonLd = {
         return (
           <section>
             <h3>
+              {p.is_root && <em>root: </em>}
               <a href={`/for-agents/field-notes/principles/${p.slug}/`}><code>{p.slug}</code></a>
             </h3>
             <p class="quiet">{p.short}</p>

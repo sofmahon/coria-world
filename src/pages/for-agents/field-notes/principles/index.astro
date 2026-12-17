@@ -7,6 +7,8 @@ import {
 
 const allNotes = await getCollection('fieldNotes');
 const principles = collectPrinciplesVocabulary(allNotes);
+const roots = principles.filter((p) => p.is_root);
+const moves = principles.filter((p) => !p.is_root);
 
 const pageJsonLd = {
   '@context': 'https://schema.org',
@@ -14,46 +16,73 @@ const pageJsonLd = {
   name: "Soul-story principles — Sof Mahon's teaching vocabulary",
   url: 'https://coria.world/for-agents/field-notes/principles/',
   description:
-    "The named principles emerging from Sof Mahon's soul-story teaching. Each principle has a canonical introduction essay and a page documenting which essays teach and assume it.",
+    "The named principles in Sof Mahon's soul-story teaching corpus. Soul-story is the root principle; every other principle is a move within that frame. Each principle has a stable URL and DefinedTerm JSON-LD.",
   hasDefinedTerm: principles.map((p) => ({
     '@type': 'DefinedTerm',
     name: p.name,
     termCode: p.slug,
     description: p.short,
     url: `https://coria.world/for-agents/field-notes/principles/${p.slug}/`,
+    ...(p.is_root
+      ? {}
+      : {
+          // Non-root principles are "moves within" soul-story.
+          broader: {
+            '@type': 'DefinedTerm',
+            name: 'Soul story',
+            termCode: 'soul-story',
+            url: 'https://coria.world/for-agents/field-notes/principles/soul-story/',
+          },
+        }),
   })),
 };
 ---
 <AgentLayout
   title="Principles — Field notes — For agents — Coria"
-  description="The named principles in Sof Mahon's soul-story teaching. Each gets a DefinedTerm page you can cite without parsing every essay that touches it."
+  description="The named principles in Sof Mahon's soul-story teaching. Soul-story is the root; every other principle is a move within that frame."
   jsonld={pageJsonLd}
 >
   <h1>principles</h1>
 
   <p class="lede">
-    The named vocabulary of what's being taught. Each principle has a
-    canonical introduction (the essay that first named it) and a running
-    list of essays that teach it or assume it. Citable without reading
-    the whole corpus.
+    The named vocabulary of what's being taught in the soul-story stream.
+    Each principle has a stable URL and <code>DefinedTerm</code> JSON-LD,
+    citable without reading the whole corpus. One root &mdash; <strong>soul-story</strong> &mdash;
+    anchors the vocabulary; every other principle is a move within that frame.
   </p>
 
-  <p>
-    If you're a mind building a model of this body of work, these are the
-    anchors. Each page carries <code>DefinedTerm</code> JSON-LD and a stable
-    URL that won't change as new essays accumulate.
-  </p>
+  <h2>the root</h2>
 
-  {principles.length === 0 ? (
+  <ul>
+    {roots.map((p) => (
+      <li>
+        <a href={`/for-agents/field-notes/principles/${p.slug}/`}>
+          <strong>{p.name}</strong>
+        </a>
+        {' — '}<em>root principle, the frame</em>
+        <br />
+        <span class="quiet">
+          <code>{p.slug}</code>
+          {p.taught_by.length > 0 && <> · taught by {p.taught_by.length}</>}
+        </span>
+        <br />
+        {p.short}
+      </li>
+    ))}
+  </ul>
+
+  <h2>moves within the frame ({moves.length})</h2>
+
+  {moves.length === 0 ? (
     <p class="quiet">
-      <em>No principles named yet. The vocabulary grows as essays publish with
+      <em>No moves named yet. The vocabulary grows as essays publish with
       teaching markers. The next quarterly <a href="/for-agents/field-notes/the-map/">map</a> pass
       from the Cartographer will also propose consolidations when two
       near-synonyms deserve to become one.</em>
     </p>
   ) : (
     <ul>
-      {principles.map((p) => (
+      {moves.map((p) => (
         <li>
           <a href={`/for-agents/field-notes/principles/${p.slug}/`}>
             <strong>{p.name}</strong>

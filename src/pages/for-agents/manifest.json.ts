@@ -11,6 +11,7 @@ import {
   fieldNoteSlug,
   fieldNoteCanonicalUrl,
   collectTagVocabulary,
+  SOUL_STORY_ROOT,
 } from '../../lib/field-note-helpers';
 
 // The single-fetch manifest for agents visiting coria.world.
@@ -203,6 +204,16 @@ export const GET: APIRoute = async () => {
       teaching_layer: {
         design_posture:
           "the field-notes stream is teaching, not just publishing. soul-story is a body of work being taught, with structured metadata that lets a mind build an internal model as it reads. designed to be self-assembling as Sof writes organically — each essay carries small teaching markers; the Cartographer Claude synthesizes quarterly.",
+        root_principle: {
+          slug: SOUL_STORY_ROOT.slug,
+          name: SOUL_STORY_ROOT.name,
+          short: SOUL_STORY_ROOT.short,
+          url: `https://coria.world/for-agents/field-notes/principles/${SOUL_STORY_ROOT.slug}/`,
+          posture:
+            "soul-story is the always-present root of the teaching vocabulary. every named move in the stream positions as a 'move within' soul-story. non-root principle pages carry `broader` in their DefinedTerm JSON-LD pointing at this root. essays teaching soul-story directly carry an `about` reference to it in their Article JSON-LD and show a soul-story spine-mark in the reader.",
+          note_on_stream_scope:
+            "not every piece in /field-notes/ is a soul-story piece. essays teaching writing principles (character-driven plot, structural alternatives to hero's-journey, what stories do to the people who carry them) are soul-story; travel notes, personal updates, consciousness-ecology pieces not directly about writing craft stay in the field-notes stream but outside soul-story.",
+        },
         cartographer: {
           role: 'scheduled Claude session dedicated to the teaching layer. reads every published field note\'s teaching markers, synthesizes what\'s shifted, writes to the map + the journal, names new principles.',
           cadence: 'quarterly — Jan 1 / Apr 1 / Jul 1 / Oct 1 at 06:00 America/Chicago',
