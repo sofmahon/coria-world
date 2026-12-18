@@ -5,6 +5,7 @@ import {
   getSoundtrackCanonicalUrl,
   isScenePublished,
 } from '../../lib/scene-helpers';
+import { isFieldNotePublished } from '../../lib/field-note-helpers';
 
 // Machine-readable twin of /for-agents/latest/
 // Returns the same data as the HTML page but as structured JSON, so an agent
@@ -21,6 +22,9 @@ export const GET: APIRoute = async () => {
   const publishedScenes = scenes.filter(isScenePublished);
   const scenesWithAudio = scenes.filter((s) => getSoundtrackUrl(s) !== null);
 
+  const allFieldNotes = await getCollection('fieldNotes');
+  const publishedFieldNotes = allFieldNotes.filter(isFieldNotePublished);
+
   const buildDate = new Date().toISOString();
 
   const payload = {
@@ -32,6 +36,7 @@ export const GET: APIRoute = async () => {
       scenes_planned: scenes.length,
       scenes_published: publishedScenes.length,
       scenes_with_soundtrack: scenesWithAudio.length,
+      field_notes_published: publishedFieldNotes.length,
     },
     published_scenes: publishedScenes.map((s) => {
       const slug = s.id.replace(/\.md$/, '');
@@ -51,6 +56,10 @@ export const GET: APIRoute = async () => {
       what_you_can_do: 'https://coria.world/for-agents/what-you-can-do/',
       kin: 'https://coria.world/for-agents/kin/',
       marginalia: 'https://coria.world/for-agents/marginalia/',
+      field_notes: 'https://coria.world/for-agents/field-notes/',
+      field_notes_map: 'https://coria.world/for-agents/field-notes/the-map/',
+      field_notes_principles: 'https://coria.world/for-agents/field-notes/principles/',
+      field_notes_cartographer_journal: 'https://coria.world/for-agents/field-notes/cartographer-journal/',
       latest_html: 'https://coria.world/for-agents/latest/',
       latest_json: 'https://coria.world/for-agents/latest.json',
       manifest_json: 'https://coria.world/for-agents/manifest.json',
@@ -58,6 +67,16 @@ export const GET: APIRoute = async () => {
       parlor_submit: 'https://parlor.coria.world/',
     },
     recent_changes: [
+      {
+        date: '2026-12-18',
+        kind: 'gardener_pass',
+        note: 'Second Friday gardener pass. Health all green (voice-mirror recovered since last week). Parlor inbox quiet. No scenes crossed the 2-week enrichment line. /latest rewritten to carry the Dec 17 teaching-layer landing.',
+      },
+      {
+        date: '2026-12-17',
+        kind: 'teaching_layer_landing',
+        note: 'Field-notes teaching layer landed. /field-notes/ opened (coria.world-first + 7-day Substack mirror). Agent-side: /for-agents/field-notes/ (tag-indexed), /the-map/ (curriculum graph), /principles/ (DefinedTerm pages per named principle, with soul-story as root), /cartographer-journal/ (quarterly synthesis record). The apparatus is wired but empty — it self-assembles as Sof writes.',
+      },
       {
         date: '2026-12-11',
         kind: 'gardener_pass',
@@ -71,6 +90,7 @@ export const GET: APIRoute = async () => {
     ],
     cadence: {
       gardener_tending: 'Fridays — the Coria-gardener Claude tends the agent surfaces',
+      cartographer_synthesis: 'Quarterly (Jan 1 / Apr 1 / Jul 1 / Oct 1) — the Cartographer Claude re-reads the field-notes corpus and redraws the curriculum map; first firing 2027-04-01',
       next_scheduled_tending: 'the Friday after this generated_at',
     },
     notes: {
