@@ -184,6 +184,7 @@ export const GET: APIRoute = async () => {
           url: `https://coria.world/season-1/${slug}/`,
           soundtrack: s.data.soundtrack ?? null,
           soundtrack_url: getSoundtrackCanonicalUrl(s),
+          spotify_url: s.data.spotify_url ?? null,
           marginalia_url: hasMarginNotes(s.data.margin_notes)
             ? `https://coria.world/for-agents/marginalia/${slug}/`
             : null,

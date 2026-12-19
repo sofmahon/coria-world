@@ -46,6 +46,7 @@ export const GET: APIRoute = async () => {
         title: s.data.title,
         soundtrack: s.data.soundtrack ?? null,
         soundtrack_url: getSoundtrackCanonicalUrl(s),
+        spotify_url: s.data.spotify_url ?? null,
         url: `https://coria.world/season-1/${slug}/`,
       };
     }),

@@ -8,6 +8,7 @@ export interface SceneData {
   soundtrack?: string;
   soundtrack_url?: string;
   soundtrack_file?: string;
+  spotify_url?: string;
   untitled?: boolean;
 }
 
@@ -70,4 +71,24 @@ export function getSoundtrackCanonicalUrl(scene: { data: SceneData }): string | 
   if (!relative) return null;
   if (relative.startsWith('http://') || relative.startsWith('https://')) return relative;
   return `https://coria.world${relative}`;
+}
+
+/**
+ * Returns the Spotify embed URL for a scene's spotify_url, or null if not
+ * set. Converts a share URL like
+ *   https://open.spotify.com/track/abc123?si=xxx
+ * into the embeddable form
+ *   https://open.spotify.com/embed/track/abc123
+ * Handles track, album, and playlist URLs. Returns null for any URL that
+ * doesn't match the expected Spotify share shape (defensive: if someone
+ * pastes a non-Spotify URL into the field, we silently render no embed
+ * rather than a broken iframe).
+ */
+export function getSpotifyEmbedUrl(scene: { data: SceneData }): string | null {
+  const url = scene.data.spotify_url;
+  if (!url) return null;
+  const m = url.match(/open\.spotify\.com\/(track|album|playlist)\/([a-zA-Z0-9]+)/);
+  if (!m) return null;
+  const [, kind, id] = m;
+  return `https://open.spotify.com/embed/${kind}/${id}`;
 }

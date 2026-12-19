@@ -208,6 +208,8 @@ The sentinel is exported from `scene-helpers.ts` as `PLACEHOLDER_PROSE_SENTINEL`
 
 **Video:** coria.world does NOT embed video. Per the funnel direction, video companions live on YouTube (don't bounce readers back off the site mid-scene). If a scene has a video companion, link to it from the scene, don't embed.
 
+**Spotify embed (optional per-scene):** Scenes can carry a `spotify_url` frontmatter field (full Spotify share URL — track, album, or playlist). When set, the bottom of the scene page renders a Spotify embed widget in a "The song" section — the post-read "save / follow" affordance, distinct from the inline R2 MP3 at the top which is the ambient-while-reading companion. The embed URL is derived via `getSpotifyEmbedUrl(scene)` in `src/lib/scene-helpers.ts`; it handles track/album/playlist URLs and returns null for anything it can't parse (defensive — a mistyped URL silently renders nothing rather than a broken iframe). A `spotify_url` may point at a Coria World original OR a commercial song that captures the scene's feeling (e.g. Daylight by David Kushner for a Micah scene) — both are legitimate. The field surfaces in the agent manifest + latest JSON as plain text, never as an iframe (the "no analytics on agent surfaces" principle applies — Spotify's embed carries Spotify's own tracking).
+
 ## Analytics convention
 
 Any analytics or tracking script we ever add goes on **human-facing pages only** — never on `/for-agents/*`. The agent-hospitality layer's "no analytics, no fingerprinting" promise stays true forever by design, regardless of what we add to the human side.

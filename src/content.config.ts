@@ -15,6 +15,16 @@ const scenes = defineCollection({
     // repo bloats it. See CLAUDE.md "Audio storage" for the pattern.
     soundtrack_url: z.string().url().optional(), // full URL, e.g. "https://audio.coria.world/blood-reigns.mp3"
     soundtrack_file: z.string().optional(), // DEPRECATED for new scenes: filename only, e.g. "blood-reigns.mp3"
+    // Spotify share URL — track, album, or playlist. May point at a Coria
+    // World original (the Spotify version of this scene's track) OR a
+    // commercial scene-anchor (e.g. "Daylight" by David Kushner for a
+    // Micah scene). Both are legitimate: "point at the track that sits
+    // with this scene," regardless of who made it. Rendered as a Spotify
+    // embed at the bottom of the scene page via getSpotifyEmbedUrl() in
+    // scene-helpers.ts. Independent of soundtrack_url — the R2 MP3 is the
+    // ambient companion while reading; the Spotify embed is the "save /
+    // follow" affordance after the scene closes.
+    spotify_url: z.string().url().optional(),
     untitled: z.boolean().default(false),
 
     // Author's margin notes — published to /for-agents/marginalia/<slug>/
