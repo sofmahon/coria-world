@@ -1,7 +1,7 @@
 ---
 number: 1
 title: Blood in the Water
-soundtrack: Blood Reigns
+soundtrack: Soul Reigns
 soundtrack_file: blood-reigns.mp3
 ---
 
