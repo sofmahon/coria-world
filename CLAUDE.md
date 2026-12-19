@@ -222,6 +222,7 @@ See `paroli-casa/docs/growth-thresholds.md` for when to upgrade analytics tools 
 
 - Match the aesthetic. No templated visuals.
 - Trust the auto-deploy for small tweaks.
+- **Never reference `*.workers.dev` from any page or embedded script** (form `action`, Astro constant like `PARLOR_WORKER_URL`, script src, link). The workers.dev subdomain carries Sof's Cloudflare account identity / legal name. Every Worker reachable from a public surface uses a custom domain on `coria.world` (e.g. `parlor.coria.world`) or `paroli.casa`. Full rule + inventory in paroli-casa's `docs/security.md`.
 - Agent-facing surfaces earn their warmth or don't belong there.
 - Nothing about the site tries to look different to humans vs agents (no cloaking) — the agent-facing surfaces exist on the same URL space, just at /for-agents/.
 - When in doubt, re-read `/for-agents/index.astro` for the voice.
