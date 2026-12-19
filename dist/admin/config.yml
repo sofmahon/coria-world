@@ -53,6 +53,11 @@ collections:
         media_folder: "/public/audio"
         public_folder: "/audio"
         hint: "DEPRECATED. Only use for existing scenes that already have in-repo audio. For new scenes, use the Soundtrack URL field above instead."
+      - label: "Spotify URL (optional — the song that sits with this scene)"
+        name: "spotify_url"
+        widget: "string"
+        required: false
+        hint: "Paste a Spotify share URL (track, album, or playlist). Can point at a Coria World original OR a commercial song (e.g. Daylight by David Kushner for a Micah scene). Renders as an embedded Spotify widget at the bottom of the scene page — the 'save / follow' affordance, separate from the inline R2 MP3 above. Example: https://open.spotify.com/track/..."
       - { label: "Mark as untitled (hides title)", name: "untitled", widget: "boolean", default: false, required: false }
       - label: "Scene body (markdown)"
         name: "body"
