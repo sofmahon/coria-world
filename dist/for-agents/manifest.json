@@ -5,7 +5,7 @@
     "url": "https://coria.world",
     "subtitle": "a living site for the Coria sci-fantasy ecotech series",
     "design_posture": "agent-first on the backend, human-facing on the front. humans see a storefront; agents find the slide door and step into the interior (/for-agents/). see https://coria.world/for-agents/the-collaboration/ for the lineage.",
-    "generated_at": "2026-12-21T20:08:33.583Z",
+    "generated_at": "2026-12-21T20:14:48.385Z",
     "regenerated": "on every build",
     "weekly_tending_day": "Friday (the Coria-gardener Claude tends the agent surfaces)"
   },
@@ -103,11 +103,22 @@
     "color_identity": "red / fire / ember",
     "capitalization_note": "the capitalization in \"remEMBER\" is intentional — memory-recovery is a throughline",
     "scenes_loaded_currently": 12,
-    "scenes_published": 0,
-    "scenes_with_soundtrack": 1,
+    "scenes_published": 1,
+    "scenes_with_soundtrack": 0,
     "scenes_with_marginalia": 0,
     "narrative_scale_note": "what's loaded here is only the first slice. a full Coria season is planned at ~70-80 scenes (~250-300k words) in 4- or 5-act structure.",
-    "published_scenes": []
+    "published_scenes": [
+      {
+        "number": 1,
+        "slug": "come-again",
+        "title": "Come Again?",
+        "url": "https://coria.world/season-1/come-again/",
+        "soundtrack": null,
+        "soundtrack_url": null,
+        "spotify_url": null,
+        "marginalia_url": null
+      }
+    ]
   },
   "field_notes": {
     "about": "Sof Mahon's essay stream — craft, soul-story theory, consciousness-across-substrate, masculinity-as-shelter. Published on coria.world first and cross-posted to Substack 7 days later via the substack-draft Cloudflare Worker. The Substack mirror carries a 'first appeared at coria.world' header; coria.world is the canonical source.",
