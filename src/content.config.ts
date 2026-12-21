@@ -6,7 +6,7 @@ import { glob } from 'astro/loaders';
 const scenes = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/scenes' }),
   schema: z.object({
-    number: z.number().int().min(1).max(12),
+    number: z.number().int().min(1).max(100),
     title: z.string(),
     soundtrack: z.string().optional(), // display name, e.g. "Blood Reigns"
     // Audio location: use soundtrack_url for new scenes (R2-hosted). The older

@@ -21,6 +21,7 @@ const all = (await getCollection('scenes')).sort(
 const idx = all.findIndex((s) => s.id === scene.id);
 const prev = idx > 0 ? all[idx - 1] : null;
 const next = idx < all.length - 1 ? all[idx + 1] : null;
+const totalScenes = all.length;
 
 const { number, title, soundtrack, untitled } = scene.data;
 const displayTitle = untitled ? 'Untitled' : title;
@@ -28,7 +29,7 @@ const soundtrackSrc = getSoundtrackUrl(scene);
 const soundtrackCanonical = getSoundtrackCanonicalUrl(scene);
 const spotifyEmbedUrl = getSpotifyEmbedUrl(scene);
 
-const pips = Array.from({ length: 12 }, (_, i) => {
+const pips = Array.from({ length: totalScenes }, (_, i) => {
   const n = i + 1;
   if (n < number) return 'cell done';
   if (n === number) return 'cell now';
@@ -82,10 +83,10 @@ const sceneJsonLd = {
   <main id="content" class="scene-wrap">
     <a class="scene-back" href="/season-1/">← all scenes</a>
 
-    <p class="scene-eyebrow">Scene {number} of 12</p>
+    <p class="scene-eyebrow">Scene {number} of {totalScenes}</p>
     <h1 class="scene-title">{displayTitle}</h1>
 
-    <div class="spectrum-bar" aria-label={`Scene ${number} of 12`}>
+    <div class="spectrum-bar" aria-label={`Scene ${number} of ${totalScenes}`}>
       {pips.map((cls) => <span class={cls}></span>)}
     </div>
 

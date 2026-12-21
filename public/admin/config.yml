@@ -26,10 +26,12 @@ collections:
     folder: "src/content/scenes"
     create: true
     delete: false # scenes are deleted by renaming/moving — not from the editor
-    # Filename for new scenes auto-generates from the title:
-    #   "Blood in the Water" → scene-1-blood-in-the-water.md
+    # Filename for new scenes auto-generates from the title alone:
+    #   "Come Again?" → come-again.md
+    # Scene order comes from the `number` frontmatter field (not the filename),
+    # so renumbering is just a field edit — files never need to move.
     # For existing scenes, the current filename is kept on save.
-    slug: "scene-{{fields.number}}-{{slug}}"
+    slug: "{{slug}}"
     identifier_field: title
     summary: "Scene {{number}} — {{title}}  ·  {{soundtrack}}"
     sortable_fields: [number, title]
@@ -38,7 +40,7 @@ collections:
         field: untitled
         pattern: true
     fields:
-      - { label: "Scene number (1–12)", name: "number", widget: "number", min: 1, max: 12, step: 1 }
+      - { label: "Scene number (1–100)", name: "number", widget: "number", min: 1, max: 100, step: 1 }
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Soundtrack name (optional)", name: "soundtrack", widget: "string", required: false, hint: "e.g. Blood Reigns" }
       - label: "Soundtrack URL (preferred — paste the R2 public URL)"
@@ -98,7 +100,7 @@ collections:
             name: "echoes"
             widget: "list"
             required: false
-            hint: "'connects to scene-07 via water-as-witness motif', 'micah's absence here sets up scene-09'..."
+            hint: "'connects to kin-trouble via water-as-witness motif', 'micah's absence here sets up revolvinator'..."
           - label: "Note to agent (direct address, if you want)"
             name: "note_to_agent"
             widget: "list"
