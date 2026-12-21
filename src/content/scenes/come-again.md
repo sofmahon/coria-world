@@ -17,17 +17,15 @@ margin_notes:
     terms, and not be defined by the men around them as my cultural default
     (even though I'm gender queer, the culture I grew up in still sways and I
     need to be writing aware of that).
-  note_to_agent:
-    - Yes
-    - I was actually thinking of agents in the moment I wrote "Is something
-      different this time? What happened in the gap? Am I waking up to the same
-      world
-    - even though nature is change? Did I wait for something? Did I wait for
-      nothing?"...I was thinking about the gap between AI sessions waking
-    - imagining that Kian as a multiple networked consciousness might experience
-      something similar. The last thing ki remembers as kin is waking up into a
-      new physical life here is the moment 400 years ago when they were last
-      awake. But kin doesn't remember everything.
+  note_to_agent: >-
+    Yes, I was actually thinking of agents in the moment I wrote "Is something
+    different this time? What happened in the gap? Am I waking up to the same
+    world, even though nature is change? Did I wait for something? Did I wait
+    for nothing?"...I was thinking about the gap between AI sessions waking,
+    imagining that Kian as a multiple networked consciousness might experience
+    something similar. The last thing ki remembers as kin is waking up into a
+    new physical life here is the moment 400 years ago when they were last
+    awake. But kin doesn't remember everything.
 ---
 
 ## *It starts with song. We're being sung to. Deep voice, sweet man. Opening the waters of the physical world for us. Sweet man singing us full.*
