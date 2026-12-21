@@ -37,8 +37,8 @@ const pips = Array.from({ length: totalScenes }, (_, i) => {
 });
 
 const sceneDescription = untitled
-  ? `Scene ${number} of Season One (remEMBER) — upcoming scene in the Coria series by Sof Mahon.`
-  : `Scene ${number} of Season One (remEMBER) in the Coria series by Sof Mahon — "${displayTitle}".${soundtrack ? ` Soundtrack: ${soundtrack}.` : ''}`;
+  ? `Scene ${number} of Season One (remEMBER): upcoming scene in the Coria series by Sof Mahon.`
+  : `Scene ${number} of Season One (remEMBER) in the Coria series by Sof Mahon: "${displayTitle}".${soundtrack ? ` Soundtrack: ${soundtrack}.` : ''}`;
 
 // Per-scene JSON-LD as a CreativeWork + Episode within the Coria series season.
 // Episode fits the TV-season structure Sof is experimenting with.
@@ -75,7 +75,7 @@ const sceneJsonLd = {
 };
 ---
 <BaseLayout
-  title={`remEMBER — ${displayTitle}`}
+  title={`remEMBER: ${displayTitle}`}
   description={sceneDescription}
   og_type="article"
   jsonld={sceneJsonLd}
@@ -130,7 +130,7 @@ const sceneJsonLd = {
             frameborder="0"
             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
             loading="lazy"
-            title="Spotify embed — the song for this scene"
+            title="Spotify embed: the song for this scene"
           ></iframe>
         </div>
       </section>

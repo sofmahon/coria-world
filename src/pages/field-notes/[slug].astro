@@ -43,7 +43,7 @@ const isSoulStory = essayTeachesSoulStory(note);
 
 const noteDescription =
   description ??
-  `A field note from Sof Mahon's Coria stream — "${title}". Published on coria.world.`;
+  `A field note from Sof Mahon's Coria stream: "${title}". Published on coria.world.`;
 
 // Article JSON-LD — tells agents (and Google) this is an original Article
 // authored by Sof, published first on coria.world. If a Substack mirror
@@ -88,7 +88,7 @@ const articleJsonLd = {
 };
 ---
 <BaseLayout
-  title={`${title} — Field notes — Coria`}
+  title={`${title}: Field notes: Coria`}
   description={noteDescription}
   og_type="article"
   jsonld={articleJsonLd}
