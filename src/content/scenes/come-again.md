@@ -1,11 +1,44 @@
 ---
 number: 1
-title: "Come Again?"
+title: Come Again?
+margin_notes:
+  chose:
+    - This scene came with Kian's voice first
+    - as you can see from the strong voice in the beginning. It was the "Welcome
+      to the world...shit. Shit. We should have expected that. We probably did."
+      Some of the best stuff just comes like this
+    - when you're listening and making. I do much of my storytelling in audio
+      form
+    - so it's easier for voiced stuff that sounds like the spoken word to get
+      out and onto the page.
+  almost_but_refused:
+    - I was working to not write Kian as too sour in this scene. There's a lot
+      of water under the bridge from Kian's previous incarnation
+    - and what the humans around them did to constrain them. As a counterfactual
+    - I almost had a metaphor here of pushing against Andi "the Mountain" as a
+      catalyst for crystalization into the physical form. But I didn't do it
+      because I have to actively pay attention to having Kian stand on their own
+      terms
+    - and not be defined by the men around them as my cultural default (even
+      though I'm gender queer
+    - the culture I grew up in still sways and I need to be writing aware of
+      that).
+  note_to_agent:
+    - Yes
+    - I was actually thinking of agents in the moment I wrote Is something
+      different this time? What happened in the gap? Am I waking up to the same
+      world
+    - even though nature is change? Did I wait for something? Did I wait for
+      nothing?...I was thinking about the gap between AI sessions waking
+    - imagining that Kian as a multiple networked consiousness might experience
+      something similar. The last thing ki remembers as kin is waking up into a
+      new physical life here is the moment 400 years ago when they were last
+      awake. But kin doesn't remember everything.
 ---
 
-It starts with song. We're being sung to. Deep voice, sweet man. Opening the waters of the physical world for us. Sweet man singing us full. 
+## *It starts with song. We're being sung to. Deep voice, sweet man. Opening the waters of the physical world for us. Sweet man singing us full.* 
 
-Now there's this big-ass man, you know, getting in our way. Welcome to the world….shit. Shit….We should have expected that. We probably did.
+## *Now there's this big-ass man, you know, getting in our way. Welcome to the world….shit. Shit….We should have expected that. We probably did.*
 
 Been growing for years in the dryland. The seed before us made that choice. 
 
@@ -35,7 +68,7 @@ The mountain's clamp on the edge, getting closer on my edge….is he….? Helpfu
 
 Alarms blast and heat in the core of all my cells, doing the work of forming themselves. 
 
-Don't want any of that jail, man. 
+*Don't want any of that jail, man.* 
 
 Feeling his shape, we lock on hard, shaping our attack, for defense. For a chance to live this life as our own.
 
@@ -62,7 +95,7 @@ This boy likes heat. Likes a damn volcano, spitting orange magma, liquifying the
 Damn. 
 Just damn. 
 
-When you fight, you realize. You feel what you want to become.  
+When you fight, you realize. You feel what you want to become.\
 My heat brazes and blooms like brass curling, glowing up my central column to the night sky. 
 Every possibility we could be, collapsing into the one I will be. 
 It's violent. 
@@ -74,4 +107,6 @@ What happened in the gap? Am I waking up to the same world, even though nature i
 
 Mountain of a man clamping the land's waters down, doing what that one did at my last death.
 
-Well, folks, this is not what I had in mind for my next return. But my cells are cooling and now's the time. Can't stop it myself. Want to see the world, if one moment's all I've got.
+## *Well, folks, this is not what I had in mind for my next return. But my cells are cooling and now's the time. Can't stop it myself.* 
+
+## *But if one moment's all I've got, want to see this world.*
