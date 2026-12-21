@@ -5,9 +5,66 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Coria · Edit</title>
 <link rel="icon" href="data:,">
+<style>
+  /* Give text widgets (margin notes + any other paragraph fields) more room
+     so you can see a whole paragraph while writing. Decap's default height
+     is small; this lifts every textarea, which is fine — most are prose. */
+  textarea {
+    min-height: 220px !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    padding: 14px 16px !important;
+  }
+  @media (max-width: 640px) {
+    textarea { min-height: 180px !important; }
+  }
+</style>
 </head>
 <body>
 <!-- Decap CMS loads itself from CDN; config.yml next to this file defines the content model -->
 <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+<script>
+  /**
+   * Emphasis (big/small) — custom editor component for the scene body editor.
+   *
+   * Adds a toolbar button to the markdown widget that inserts a sized-text
+   * block. Click button → dialog pops up with size dropdown (large/small) +
+   * text field → inserts a span with .emph-large or .emph-small class.
+   * The scene page CSS has matching styles, so the text renders at that
+   * size on the live site. Editor preview also shows the sized text so
+   * Sof sees it while writing.
+   *
+   * For prose that wants a bigger or smaller register than regular paragraph
+   * — e.g. an opening line in Kian's voice, a whispered aside — without
+   * resorting to H1/H2 which are semantically for headings.
+   */
+  CMS.registerEditorComponent({
+    id: 'emphasis',
+    label: 'Bigger/smaller text',
+    fields: [
+      {
+        name: 'size',
+        label: 'Size',
+        widget: 'select',
+        options: ['large', 'small'],
+        default: 'large',
+        hint: 'large = ~1.4x normal; small = ~0.85x normal',
+      },
+      {
+        name: 'text',
+        label: 'Text',
+        widget: 'string',
+        hint: 'The passage you want bigger or smaller.',
+      },
+    ],
+    pattern: /^<span class="emph-(large|small)">(.+?)<\/span>$/,
+    fromBlock: (match) => ({ size: match[1], text: match[2] }),
+    toBlock: ({ size, text }) => `<span class="emph-${size}">${text}</span>`,
+    toPreview: ({ size, text }) => {
+      const scale = size === 'large' ? '1.4em' : '0.85em';
+      return `<span style="font-size: ${scale}; font-family: Spectral, serif;">${text}</span>`;
+    },
+  });
+</script>
 </body>
 </html>
