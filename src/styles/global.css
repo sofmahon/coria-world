@@ -592,6 +592,21 @@ body::before {
 .reader em { font-style: italic; }
 .reader strong { font-weight: 600; }
 
+/* Inline text-size emphasis — for prose that needs a bigger or smaller
+   register than regular paragraph. Set via the "Bigger/smaller text"
+   button in the Decap scene editor, which inserts the matching span.
+   Font inherits (Spectral); only size changes. Stays inside the reader
+   theme so dark-mode and paper-mode both look right. */
+.reader .emph-large {
+  font-size: 1.4em;
+  line-height: 1.4;
+}
+.reader .emph-small {
+  font-size: 0.85em;
+  line-height: 1.7;
+  color: var(--r-muted);
+}
+
 /* "The song" — Spotify embed at the bottom of scene pages.
    The R2 MP3 player at the top (.cassette) handles ambient-while-reading.
    This section is the post-read affordance: save the track, follow the
