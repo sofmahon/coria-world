@@ -658,6 +658,23 @@ body::before {
 }
 .scene-foot a.next { text-align: right; }
 .scene-foot a.disabled { opacity: 0.35; pointer-events: none; }
+
+/* Living-text colophon — quiet italic note at the bottom of scene pages +
+   season index. Names that coria.world is a living story that grows and
+   changes. Sits above the fixed reader-controls as a natural end-of-scene
+   close. Muted color, small size, centered. */
+.living-note {
+  font-family: 'Spectral', Georgia, serif;
+  font-style: italic;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.9rem;
+  margin: 2.5rem auto 1rem;
+  padding: 0 1rem;
+  max-width: 44ch;
+  opacity: 0.85;
+  letter-spacing: 0.01em;
+}
 @media (max-width: 500px) {
   .scene-foot { grid-template-columns: 1fr; }
   .scene-foot a.next { text-align: left; }
