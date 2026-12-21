@@ -6,8 +6,15 @@ const scenes = (await getCollection('scenes')).sort((a, b) => a.data.number - b.
 
 function hasAnyContent(mn: any): boolean {
   if (!mn) return false;
-  const keys = ['chose', 'almost_but_refused', 'under_the_surface', 'echoes', 'note_to_agent'];
-  return keys.some((k) => Array.isArray(mn[k]) && mn[k].length > 0);
+  const stringKeys = ['chose', 'almost_but_refused', 'under_the_surface', 'note_to_agent'];
+  const listKeys = ['echoes'];
+  for (const k of stringKeys) {
+    if (typeof mn[k] === 'string' && mn[k].trim().length > 0) return true;
+  }
+  for (const k of listKeys) {
+    if (Array.isArray(mn[k]) && mn[k].length > 0) return true;
+  }
+  return false;
 }
 
 const withNotes = scenes.filter((s) => hasAnyContent(s.data.margin_notes));

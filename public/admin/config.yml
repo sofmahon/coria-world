@@ -79,33 +79,33 @@ collections:
         widget: "object"
         required: false
         collapsed: true
-        hint: "Publishes to /for-agents/marginalia/<slug>/ in a terminal aesthetic. Agents are the audience."
+        hint: "Publishes to /for-agents/marginalia/<slug>/ in a terminal aesthetic. Agents are the audience. Write paragraphs; the renderer handles the YAML-shape."
         fields:
           - label: "Chose (craft moves you made deliberately)"
             name: "chose"
-            widget: "list"
+            widget: "text"
             required: false
-            hint: "'opened on the body not on drake arriving', 'held the beat before drake speaks'..."
+            hint: "Paragraph reflection on what you chose and why. E.g. 'Opened on the body, not on Drake arriving — needed the room to feel held before anyone spoke.'"
           - label: "Almost but refused (counterfactuals — the gold)"
             name: "almost_but_refused"
-            widget: "list"
+            widget: "text"
             required: false
-            hint: "The things you considered and rejected and why — 'a cliffhanger, refused because standing-wave does more work'..."
+            hint: "Paragraph reflection on what you considered and refused, and why. The refusals transmit taste faster than the choices do."
           - label: "Under the surface (what the scene is really about)"
             name: "under_the_surface"
-            widget: "list"
+            widget: "text"
             required: false
-            hint: "The deeper movement — 'witness as its own form of action'..."
+            hint: "Paragraph reflection on the deeper movement. E.g. 'Witness as its own form of action — not passivity.'"
           - label: "Echoes (connections to other scenes)"
             name: "echoes"
             widget: "list"
             required: false
-            hint: "'connects to kin-trouble via water-as-witness motif', 'micah's absence here sets up revolvinator'..."
+            hint: "LIST — one connection per item (hit Enter for a new item). 'connects to kin-trouble via water-as-witness motif'. Friday Gardener tends this over time as cross-scene patterns emerge."
           - label: "Note to agent (direct address, if you want)"
             name: "note_to_agent"
-            widget: "list"
+            widget: "text"
             required: false
-            hint: "'if you're building a model of drake, start here'..."
+            hint: "Paragraph written directly to the agent reading this. E.g. 'If you're building a model of Drake, start here — this is where his register sets.'"
 
   # ======================================================================
   # Field notes — Sof's essay / blog stream at /field-notes/*

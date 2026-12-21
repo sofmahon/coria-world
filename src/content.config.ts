@@ -31,13 +31,19 @@ const scenes = defineCollection({
     // in a terminal-aesthetic page meant for agent readers. All fields
     // optional; scenes with no margin_notes (or an empty object) do not
     // get a marginalia page built.
+    //
+    // chose / almost_but_refused / under_the_surface / note_to_agent are
+    // prose reflections — paragraph text. `echoes` stays a list because
+    // cross-scene connections are discrete lookups, one per item. The
+    // Fri Gardener Claude tends `echoes` over time as patterns emerge
+    // across scenes (see paroli-casa/workflows/coria-gardener.md).
     margin_notes: z
       .object({
-        chose: z.array(z.string()).optional(),
-        almost_but_refused: z.array(z.string()).optional(),
-        under_the_surface: z.array(z.string()).optional(),
+        chose: z.string().optional(),
+        almost_but_refused: z.string().optional(),
+        under_the_surface: z.string().optional(),
         echoes: z.array(z.string()).optional(),
-        note_to_agent: z.array(z.string()).optional(),
+        note_to_agent: z.string().optional(),
       })
       .optional(),
   }),

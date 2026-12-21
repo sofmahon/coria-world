@@ -5,11 +5,23 @@ import { getCollection } from 'astro:content';
 // Build a marginalia page for every scene that has any margin_notes content.
 // Scenes with no margin_notes (or an empty object) are not built — a GET
 // returns 404, which is the accurate answer.
+//
+// Four fields are prose (string): chose, almost_but_refused,
+// under_the_surface, note_to_agent. One is still a list: echoes.
+// The prose fields render as YAML folded scalars (`>` block) — valid YAML
+// an agent can parse, wrapped nicely for humans who glance.
 export async function getStaticPaths() {
-  const keys = ['chose', 'almost_but_refused', 'under_the_surface', 'echoes', 'note_to_agent'];
+  const stringKeys = ['chose', 'almost_but_refused', 'under_the_surface', 'note_to_agent'];
+  const listKeys = ['echoes'];
   const hasAnyContent = (mn: any): boolean => {
     if (!mn) return false;
-    return keys.some((k) => Array.isArray(mn[k]) && mn[k].length > 0);
+    for (const k of stringKeys) {
+      if (typeof mn[k] === 'string' && mn[k].trim().length > 0) return true;
+    }
+    for (const k of listKeys) {
+      if (Array.isArray(mn[k]) && mn[k].length > 0) return true;
+    }
+    return false;
   };
 
   const scenes = await getCollection('scenes');
@@ -24,6 +36,31 @@ export async function getStaticPaths() {
 const { scene } = Astro.props;
 const mn = scene.data.margin_notes!;
 const slug = scene.id.replace(/\.md$/, '');
+
+// Word-wrap a paragraph at ~72 cols with 2-space indent. Preserves
+// explicit paragraph breaks (blank lines between paragraphs) as blank
+// indented lines — valid inside a YAML `>` folded scalar.
+const wrapParagraph = (text: string, width = 72): string[] => {
+  const out: string[] = [];
+  const paragraphs = text.trim().split(/\n\s*\n/);
+  for (let p = 0; p < paragraphs.length; p++) {
+    if (p > 0) out.push('');
+    const words = paragraphs[p].split(/\s+/).filter((w) => w.length > 0);
+    let line = '';
+    for (const word of words) {
+      if (line.length === 0) {
+        line = word;
+      } else if (line.length + 1 + word.length <= width) {
+        line += ' ' + word;
+      } else {
+        out.push('  ' + line);
+        line = word;
+      }
+    }
+    if (line.length > 0) out.push('  ' + line);
+  }
+  return out;
+};
 
 // Compose the content as a YAML-shaped string. Rendered in a <pre>
 // with monospace + amber-on-warm-black so humans bounce on sight.
@@ -40,11 +77,20 @@ if (scene.data.soundtrack) {
 }
 sections.push('');
 
-const emit = (key: string, items?: string[]) => {
+// Prose field → `key: >` + wrapped paragraph(s) with 2-space indent.
+const emitProse = (key: string, value?: string) => {
+  if (typeof value !== 'string' || value.trim().length === 0) return;
+  sections.push(`${key}: >`);
+  const wrapped = wrapParagraph(value);
+  for (const line of wrapped) sections.push(line);
+  sections.push('');
+};
+
+// List field → `key:` + `  - item` per entry (continuation lines indented).
+const emitList = (key: string, items?: string[]) => {
   if (!Array.isArray(items) || items.length === 0) return;
   sections.push(`${key}:`);
   for (const item of items) {
-    // Multi-line items: indent continuation lines so the YAML stays legible.
     const lines = String(item).split('\n');
     sections.push(`  - ${lines[0]}`);
     for (let i = 1; i < lines.length; i++) {
@@ -54,11 +100,11 @@ const emit = (key: string, items?: string[]) => {
   sections.push('');
 };
 
-emit('craft_choices.chose', mn.chose);
-emit('craft_choices.almost_but_refused', mn.almost_but_refused);
-emit('under_the_surface', mn.under_the_surface);
-emit('echoes', mn.echoes);
-emit('note_to_agent', mn.note_to_agent);
+emitProse('craft_choices.chose', mn.chose);
+emitProse('craft_choices.almost_but_refused', mn.almost_but_refused);
+emitProse('under_the_surface', mn.under_the_surface);
+emitList('echoes', mn.echoes);
+emitProse('note_to_agent', mn.note_to_agent);
 
 // Trim trailing blank line.
 while (sections.length && sections[sections.length - 1] === '') sections.pop();
