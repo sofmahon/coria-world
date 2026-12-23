@@ -177,16 +177,27 @@ Scene pages auto-generate everything from frontmatter via `[slug].astro`. You us
 
 The sitemap, RSS feed, manifest's `published_scenes` array, `/latest`, and `/latest.json` all pick up the new scene automatically on build.
 
-## Publish-date gate on scenes (Sof's 2-week pipeline)
+## Publish-date gate on scenes (The Hopper)
+
+The ~2-week window between a chapter hitting the repo (with a future `published_at`) and its public gate opening is **The Hopper** — named because the chapter literally hops between Sof and multiple Claudes during that window, each working it from their own angle:
+
+- **Day 0, Sun (Sof)** — writes the chapter, pushes to repo; Decap preSave hook defaults `published_at` to today + 14 days
+- **Day 3, Wed (Creative Claude)** — Coria funnel work: lyrics, Seedance prompts, audio companion
+- **Day 8, Mon (editor-buddy Claude)** — per-chapter craft pass; reply lands in the Claude UI, Sof can chat about flags
+- **Day 8–13 (Sof)** — reviews editor-buddy's pass; applies edits in Decap, usually during Sat AM paroli tending
+- **Day 14, public** — gate opens; daily rebuild cron (5am CT) picks up the change; chapter goes live with production assets ready
+
+Fri Gardener Claude's per-scene agent enrichment happens AFTER The Hopper closes (2 weeks settled post-public, per git-first-prose-commit signal) — distinct cadence.
+
+### How the gate itself works
 
 Scenes have two optional frontmatter fields that let Sof schedule public release:
 - `published_at`: date the scene goes live on human-facing surfaces (/season-1/ index + dynamic route)
 - `draft`: belt-and-suspenders explicit override (can pull a scheduled scene back to drafts without clearing `published_at`)
 
 **Sof's typical workflow:** write the chapter → set `published_at: <today + 2 weeks>` in Decap → push to repo. The scene file ships to `src/content/scenes/` immediately, which means:
-- **Wednesday Creative Claude** (the Coria funnel — lyrics, clip prompts) sees the chapter as soon as it's pushed.
-- **Friday Gardener Claude** sees it (and will tend it at the 2-week-settled mark per the git-first-prose-commit signal).
-- **Saturday editor-buddy Claude** (per-chapter craft pass; see `cross-pass` memory doc / Andy Cross-Examination) reads from the repo.
+- **Wednesday Creative Claude** sees the chapter for funnel work the first Wednesday it exists.
+- **Monday editor-buddy Claude** reads from the repo (per-chapter craft pass; see `cross-pass` memory doc / Andy Cross-Examination).
 - Agent-facing surfaces (`/for-agents/latest`, `manifest.json`, RSS) also show the scene — matches the Kyoto-machiya metaphor's "interior visitors see what's in prep."
 
 But the human-facing URL (`/season-1/<slug>/`) stays **404 until the gate opens**, and the Season One index doesn't list it either. On the day `published_at` arrives, the next build publishes it.
