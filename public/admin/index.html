@@ -70,13 +70,13 @@
    * Scenes publish-date default — fill `published_at` with today + 14 days
    * on save, if the field is empty.
    *
-   * Sof's 2-week pipeline: write chapter → save in Decap. If no explicit
-   * publish date is set, this hook schedules the public release 2 weeks
-   * out automatically. The scene file hits the repo immediately (so Wed
-   * Creative Claude, Fri Gardener, Sat editor-buddy all see it); the
-   * human-facing URL goes live when the gate opens. If Sof wants a
-   * different date, set it in the picker before saving — the hook only
-   * fills empties.
+   * The Hopper (Sof's 2-week pre-public window): write chapter → save
+   * in Decap. If no explicit publish date is set, this hook schedules
+   * the public release 14 days out automatically. The scene file hits
+   * the repo immediately (so Wed Creative Claude + Mon editor-buddy
+   * can both see it inside The Hopper); the human-facing URL goes live
+   * when the gate opens. If Sof wants a different date, set it in the
+   * picker before saving — the hook only fills empties.
    *
    * Decap's YAML config can't do dynamic defaults ("{{now}} + 14 days"
    * isn't a supported token), so we hook save instead. See the Publish-
