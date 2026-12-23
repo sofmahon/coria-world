@@ -65,6 +65,34 @@
       return `<span style="font-size: ${scale}; font-family: Spectral, serif;">${text}</span>`;
     },
   });
+
+  /**
+   * Scenes publish-date default — fill `published_at` with today + 14 days
+   * on save, if the field is empty.
+   *
+   * Sof's 2-week pipeline: write chapter → save in Decap. If no explicit
+   * publish date is set, this hook schedules the public release 2 weeks
+   * out automatically. The scene file hits the repo immediately (so Wed
+   * Creative Claude, Fri Gardener, Sat editor-buddy all see it); the
+   * human-facing URL goes live when the gate opens. If Sof wants a
+   * different date, set it in the picker before saving — the hook only
+   * fills empties.
+   *
+   * Decap's YAML config can't do dynamic defaults ("{{now}} + 14 days"
+   * isn't a supported token), so we hook save instead. See the Publish-
+   * date gate section of CLAUDE.md for the overall architecture.
+   */
+  CMS.registerEventListener({
+    name: 'preSave',
+    handler: ({ entry }) => {
+      const data = entry.get('data');
+      if (entry.get('collection') !== 'scenes') return data;
+      if (data.get('published_at')) return data;
+      const d = new Date();
+      d.setDate(d.getDate() + 14);
+      return data.set('published_at', d.toISOString().slice(0, 10));
+    },
+  });
 </script>
 </body>
 </html>
