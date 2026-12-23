@@ -5,6 +5,16 @@ on:
     paths-ignore:
       - 'dist/**'
   workflow_dispatch: {}
+  # Daily rebuild so scheduled scenes (future-dated `published_at` in
+  # src/content/scenes/*.md) automatically go live when their gate opens,
+  # without needing a push. Fires at 11:00 UTC = 5:00 CT — early enough
+  # that a scene scheduled for "today" is live before anyone in Sof's
+  # timezone starts the day, and before the Fri Gardener Claude fires at
+  # 5:48 CT (so Gardener sees the new public state).
+  #
+  # See `isScenePublic()` in src/lib/scene-helpers.ts for the gate logic.
+  schedule:
+    - cron: '0 11 * * *'
 
 jobs:
   build:

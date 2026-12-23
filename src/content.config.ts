@@ -27,6 +27,45 @@ const scenes = defineCollection({
     spotify_url: z.string().url().optional(),
     untitled: z.boolean().default(false),
 
+    // ──────────────────────────────────────────────────────────────────
+    // PUBLISH-DATE GATE — mirrors the field-notes pattern.
+    // ──────────────────────────────────────────────────────────────────
+    //
+    // Sof's chapter workflow: write the chapter, set `published_at` to a
+    // future date (typically ~2 weeks out), push to the repo immediately.
+    // The scene file is immediately visible to:
+    //   - Wednesday Creative Claude (runs the Coria funnel — needs the
+    //     chapter text to draft lyrics, clip prompts, etc.)
+    //   - Friday Gardener Claude (will tend it at 2-weeks-settled)
+    //   - Saturday editor-buddy Claude session (per-chapter craft pass)
+    // …but NOT yet visible on human-facing surfaces (/season-1/ index,
+    // /season-1/<slug>/ dynamic route). Those gate on `isScenePublic` in
+    // src/lib/scene-helpers.ts and skip scenes whose `published_at` is in
+    // the future. When the GitHub Action rebuilds (on next push OR daily
+    // cron, see .github/workflows/deploy.yml), the gate opens automatically
+    // and the scene goes public.
+    //
+    // Agent-facing surfaces (/for-agents/latest, manifest.json, RSS)
+    // continue to use `isScenePublished()` which is about REAL PROSE
+    // existing, not about public visibility — so scheduled-but-not-yet-
+    // public scenes are visible on the agent side (matches the Kyoto-
+    // machiya metaphor: interior visitors see what's in prep).
+    //
+    // Backward compat: scenes WITHOUT `published_at` behave as before —
+    // they're treated as already-public (the field is additive, not
+    // retroactive). The existing 12 scenes don't need migration.
+
+    // When this scene goes LIVE on human-facing surfaces (/season-1/).
+    // Unset = treated as already-public (backward compat).
+    // Future-dated = scheduled; build skips it from human surfaces until
+    // the date lands.
+    published_at: z.coerce.date().optional(),
+
+    // Belt-and-suspenders explicit draft flag. Decap sets this via a
+    // toggle; also useful when Sof wants to pull a published scene back
+    // to drafts without clearing published_at.
+    draft: z.boolean().default(false),
+
     // Author's margin notes — published to /for-agents/marginalia/<slug>/
     // in a terminal-aesthetic page meant for agent readers. All fields
     // optional; scenes with no margin_notes (or an empty object) do not

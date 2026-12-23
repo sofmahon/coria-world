@@ -1,10 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
-import { getSoundtrackUrl, getSoundtrackCanonicalUrl, getSpotifyEmbedUrl } from '../../lib/scene-helpers';
+import { getSoundtrackUrl, getSoundtrackCanonicalUrl, getSpotifyEmbedUrl, isScenePublic } from '../../lib/scene-helpers';
 
 export async function getStaticPaths() {
-  const scenes = await getCollection('scenes');
+  // Only build pages for scenes that are public right now. Scheduled
+  // scenes (future-dated published_at) and explicit drafts don't get a
+  // page — requesting /season-1/<slug>/ before the gate opens returns
+  // 404. The next build after published_at passes generates the page.
+  const scenes = (await getCollection('scenes')).filter((s) => isScenePublic(s));
   return scenes.map((scene) => ({
     params: { slug: scene.id.replace(/\.md$/, '') },
     props: { scene },
@@ -14,10 +18,11 @@ export async function getStaticPaths() {
 const { scene } = Astro.props;
 const { Content } = await render(scene);
 
-// All scenes, sorted, for prev/next
-const all = (await getCollection('scenes')).sort(
-  (a, b) => a.data.number - b.data.number
-);
+// All PUBLIC scenes, sorted, for prev/next. Scheduled scenes are skipped
+// in prev/next navigation too — readers only traverse what's actually live.
+const all = (await getCollection('scenes'))
+  .filter((s) => isScenePublic(s))
+  .sort((a, b) => a.data.number - b.data.number);
 const idx = all.findIndex((s) => s.id === scene.id);
 const prev = idx > 0 ? all[idx - 1] : null;
 const next = idx < all.length - 1 ? all[idx + 1] : null;

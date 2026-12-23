@@ -39,6 +39,9 @@ collections:
       - label: "Untitled only"
         field: untitled
         pattern: true
+      - label: "Drafts only"
+        field: draft
+        pattern: true
     fields:
       - { label: "Scene number (1–100)", name: "number", widget: "number", min: 1, max: 100, step: 1 }
       - { label: "Title", name: "title", widget: "string" }
@@ -61,6 +64,36 @@ collections:
         required: false
         hint: "Paste a Spotify share URL (track, album, or playlist). Can point at a Coria World original OR a commercial song (e.g. Daylight by David Kushner for a Micah scene). Renders as an embedded Spotify widget at the bottom of the scene page — the 'save / follow' affordance, separate from the inline R2 MP3 above. Example: https://open.spotify.com/track/..."
       - { label: "Mark as untitled (hides title)", name: "untitled", widget: "boolean", default: false, required: false }
+
+      # ───── Publish-date gate (mirrors field-notes pattern) ─────
+      # The scene FILE goes to the repo immediately on save; what this
+      # date controls is when the public URL (/season-1/<slug>/) and
+      # the public index listing go live. Wed Creative Claude, Fri
+      # Gardener Claude, and Sat editor-buddy Claude all read from the
+      # repo — they see the scene as soon as it's saved, even before
+      # the public gate opens. Agent-facing surfaces (/for-agents/latest,
+      # manifest, RSS) also see it right away.
+      #
+      # The typical workflow: write chapter → set Publish-on to ~2 weeks
+      # out → save. The 2-week window becomes production-pipeline time
+      # (Creative draws funnel assets, editor-buddy does the craft pass).
+      # When the date arrives, the next build publishes it automatically.
+      - label: "Publish on"
+        name: "published_at"
+        widget: "datetime"
+        required: false
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        picker_utc: true
+        hint: "The date this scene goes LIVE on the public /season-1/ pages. Leave empty to publish immediately (backward compat for existing scenes). A future date schedules the public release — the scene file is in the repo right away so Wed Creative Claude + Sat editor-buddy Claude can read it, but the human-facing URL stays dark until the date arrives."
+      - label: "Keep as draft (won't render even if Publish-on is set)"
+        name: "draft"
+        widget: "boolean"
+        default: false
+        required: false
+        hint: "Belt-and-suspenders flag for pulling a scene back to drafts without clearing the Publish-on date."
+
       - label: "Scene body (markdown)"
         name: "body"
         widget: "markdown"

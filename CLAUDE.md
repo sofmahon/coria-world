@@ -172,9 +172,38 @@ The sitemap updates automatically (any built page is picked up with priority 0.9
 Scene pages auto-generate everything from frontmatter via `[slug].astro`. You usually only need to:
 1. Create the markdown file in `src/content/scenes/` (via /admin editor is cleanest — Decap handles filenames + frontmatter)
 2. If adding margin_notes, fill the `margin_notes` block; the marginalia page builds automatically
-3. Push
+3. Set `published_at` if you want the publish-date gate (see below). Leave empty for immediate publish.
+4. Push
 
 The sitemap, RSS feed, manifest's `published_scenes` array, `/latest`, and `/latest.json` all pick up the new scene automatically on build.
+
+## Publish-date gate on scenes (Sof's 2-week pipeline)
+
+Scenes have two optional frontmatter fields that let Sof schedule public release:
+- `published_at`: date the scene goes live on human-facing surfaces (/season-1/ index + dynamic route)
+- `draft`: belt-and-suspenders explicit override (can pull a scheduled scene back to drafts without clearing `published_at`)
+
+**Sof's typical workflow:** write the chapter → set `published_at: <today + 2 weeks>` in Decap → push to repo. The scene file ships to `src/content/scenes/` immediately, which means:
+- **Wednesday Creative Claude** (the Coria funnel — lyrics, clip prompts) sees the chapter as soon as it's pushed.
+- **Friday Gardener Claude** sees it (and will tend it at the 2-week-settled mark per the git-first-prose-commit signal).
+- **Saturday editor-buddy Claude** (per-chapter craft pass; see `cross-pass` memory doc / Andy Cross-Examination) reads from the repo.
+- Agent-facing surfaces (`/for-agents/latest`, `manifest.json`, RSS) also show the scene — matches the Kyoto-machiya metaphor's "interior visitors see what's in prep."
+
+But the human-facing URL (`/season-1/<slug>/`) stays **404 until the gate opens**, and the Season One index doesn't list it either. On the day `published_at` arrives, the next build publishes it.
+
+**Two gates, two helpers in `src/lib/scene-helpers.ts`:**
+- `isScenePublic(scene, now)` — governs HUMAN-facing surfaces. True when `draft` isn't true AND (`published_at` is unset OR has arrived).
+- `isScenePublished(scene)` — governs AGENT-facing surfaces (/for-agents/latest, manifest, RSS). True when real prose has been written (sentinel check) AND not draft.
+
+**Backward compat:** scenes without `published_at` are treated as already-public by `isScenePublic`. The 12 existing scenes don't need migration.
+
+**Automatic activation at the gate:** the deploy workflow (`.github/workflows/deploy.yml`) has a daily cron at 11:00 UTC / 5:00 CT so scheduled scenes go live without needing a push. If a scene is scheduled for "today" at midnight local, it'll be live by morning.
+
+**If you're adding a new agent-facing surface** that lists scenes, think about which gate applies:
+- "Everything with real prose, including scheduled" → `isScenePublished` (what agents see)
+- "Only what's live to humans right now" → `isScenePublic` (what the public sees)
+
+Most agent surfaces want `isScenePublished`. Most human-facing listings want `isScenePublic`.
 
 ## What counts as "published" (scene body prose)
 

@@ -1,11 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
-import { getSoundtrackUrl } from '../../lib/scene-helpers';
+import { getSoundtrackUrl, isScenePublic } from '../../lib/scene-helpers';
 
-const scenes = (await getCollection('scenes')).sort(
-  (a, b) => a.data.number - b.data.number
-);
+// Human-facing index: filter out scheduled scenes whose published_at
+// hasn't arrived yet, and explicit drafts. Scenes without a published_at
+// field (the 12 existing scenes) are treated as already-public by
+// isScenePublic (backward compat).
+const scenes = (await getCollection('scenes'))
+  .filter((scene) => isScenePublic(scene))
+  .sort((a, b) => a.data.number - b.data.number);
 ---
 <BaseLayout
   title="remEMBER: Season One"

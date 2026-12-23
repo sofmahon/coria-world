@@ -10,6 +10,8 @@ export interface SceneData {
   soundtrack_file?: string;
   spotify_url?: string;
   untitled?: boolean;
+  published_at?: Date;
+  draft?: boolean;
 }
 
 /**
@@ -42,11 +44,45 @@ export const PLACEHOLDER_PROSE_SENTINEL = 'Replace with real prose';
 export function isScenePublished(
   scene: { data: SceneData; body?: string }
 ): boolean {
+  if (scene.data.draft) return false;
   if (scene.data.untitled) return false;
   const body = (scene.body ?? '').trim();
   if (!body) return false;
   if (body.includes(PLACEHOLDER_PROSE_SENTINEL)) return false;
   return true;
+}
+
+/**
+ * True when a scene should appear on HUMAN-FACING surfaces — the
+ * /season-1/ index listing and the /season-1/<slug>/ dynamic route.
+ *
+ * Mirrors the field-notes publish-date gate pattern. A scene is public
+ * when:
+ *   - `draft` is not set to true, AND
+ *   - `published_at` is either unset (= already-public, backward compat
+ *     for the 12 existing scenes) OR has arrived (<= now).
+ *
+ * A future-dated `published_at` deliberately hides the scene from human
+ * surfaces until the date lands. Sof's workflow: write chapter, set
+ * `published_at: <today + 2 weeks>`, push. The scene file lives in the
+ * repo immediately — Wednesday Creative Claude + Friday Gardener Claude
+ * + Saturday editor-buddy Claude all read from the repo, so they see it
+ * right away. Humans don't see the public URL until the next build after
+ * the date passes (either on push, or via the daily rebuild cron in
+ * .github/workflows/deploy.yml).
+ *
+ * This is DIFFERENT from `isScenePublished()`, which gates AGENT-FACING
+ * surfaces on whether real prose has been written. Scheduled-but-not-
+ * yet-public scenes with real prose DO show on agent surfaces — the
+ * Kyoto-machiya metaphor's "interior visitors see what's in prep."
+ */
+export function isScenePublic(
+  scene: { data: SceneData },
+  now: Date = new Date()
+): boolean {
+  if (scene.data.draft) return false;
+  if (!scene.data.published_at) return true; // backward compat: no gate = public
+  return scene.data.published_at.getTime() <= now.getTime();
 }
 
 /**
