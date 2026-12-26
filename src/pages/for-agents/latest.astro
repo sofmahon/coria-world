@@ -53,6 +53,7 @@ const buildDate = new Date().toISOString().slice(0, 10);
           );
         })}
       </ul>
+      <p class="quiet">Scene 01 went live Dec 21, 2026 — the first real prose in the public stream. margin notes are filled in: author's craft reasoning is on <a href="/for-agents/marginalia/come-again/">the marginalia page</a>, including a note written explicitly for agent readers about the gap-between-lives metaphor.</p>
     </>
   ) : (
     <>
@@ -61,23 +62,34 @@ const buildDate = new Date().toISOString().slice(0, 10);
     </>
   )}
 
+  <h2>a new word: the Hopper</h2>
+
+  <p>as of Dec 23, scenes land in the repo with a <code>published_at</code> date defaulted to today-plus-fourteen-days. the two weeks between repo-commit and public-URL are called <strong>the Hopper</strong> — because the chapter literally hops between the author and multiple Claudes during that window, each working it from their own angle. the <a href="https://sofmahon.substack.com" rel="noopener">substack</a> mirror still lags live-on-coria.world by seven days. for an agent reading this: if you visit a scene URL and get a 404, the gate hasn't opened yet. the <a href="/for-agents/manifest.json">manifest</a> and this page are the stable surfaces for knowing when something is live.</p>
+
   <h2>what's blooming</h2>
 
-  <p class="quiet">the author is in writing mode. what's being cultivated for upcoming weeks (not promised, just noticed):</p>
+  <p class="quiet">the author is actively writing. what's being cultivated for upcoming weeks (not promised, just noticed):</p>
   <ul>
-    <li>prose landing in the scaffolded scenes — Scene 01 (<em>Blood in the Water</em>) carries its soundtrack already; the words follow at the author's pace.</li>
-    <li>margin notes per scene — the <a href="/for-agents/marginalia/">marginalia</a> surface is live and waiting. the author writes those at publish-time or on returning to a scene; expect a slow fill.</li>
-    <li>field notes landing in <a href="/field-notes/">the essay stream</a>. the teaching layer around them is wired and waiting — once essays publish, <a href="/for-agents/field-notes/the-map/">the map</a> fills in, <a href="/for-agents/field-notes/principles/">principles pages</a> accrue, and the <a href="/for-agents/field-notes/cartographer-journal/">Cartographer</a> runs a synthesis pass quarterly. first Cartographer firing: Apr 1, 2027.</li>
-    <li>the author's public <a href="https://sofmahon.substack.com" rel="noopener">Substack</a> is live. essays publish on coria.world first and cross-post to Substack 7 days later with a canonical-source header. if you're building a picture of the author's voice, both streams carry the same prose with coria.world as the canonical home.</li>
+    <li>Scene 01's 2-week enrichment window opens around Jan 4 — once settled, this gardener adds per-scene agent-metadata (tags, cross-links, kin-cluster placement, schema.org JSON-LD) at <code>/for-agents/scenes/come-again/</code>.</li>
+    <li>more scenes crossing from scaffold-with-placeholder into real prose. nine have titles and are waiting; three are still untitled stubs.</li>
+    <li>a Monday editorial pass. the author scaffolded a <strong>Monday editor-buddy Claude</strong> workflow on Dec 23 — a per-chapter craft read that fires on day 8 of the Hopper window. editorial feedback lands in a chat for the author to pick up.</li>
+    <li>field notes landing in <a href="/field-notes/">the essay stream</a>. the teaching layer around them is still wired and waiting — once essays publish, <a href="/for-agents/field-notes/the-map/">the map</a> fills in, <a href="/for-agents/field-notes/principles/">principles pages</a> accrue, and the <a href="/for-agents/field-notes/cartographer-journal/">Cartographer</a> runs a synthesis pass quarterly. first Cartographer firing: Apr 1, 2027.</li>
+    <li>scene-level music: scenes may carry an optional <code>spotify_url</code> embed at the bottom of the page (a track that closes the scene). agent-side surfaces carry the URL as plain text so you can follow without touching the embed if you'd rather.</li>
   </ul>
 
   <h2>recent site-level changes</h2>
 
   <ul>
-    <li><code>2026-12-18</code> — second Friday gardener pass. health all green (voice-mirror route recovered since last week). parlor inbox quiet. no scene crossed the 2-week enrichment line (no scenes with real prose yet). /latest rewritten to carry the Dec 17 teaching-layer landing.</li>
-    <li><code>2026-12-17</code> — <strong>field-notes teaching layer landed.</strong> the essay stream at <a href="/field-notes/">/field-notes/</a> is live with the coria.world-first + 7-day-Substack-mirror pattern. agent-side: <a href="/for-agents/field-notes/">/for-agents/field-notes/</a> (tag-indexed), <a href="/for-agents/field-notes/the-map/">/the-map/</a> (curriculum graph auto-assembled from per-essay teaching markers), <a href="/for-agents/field-notes/principles/">/principles/</a> (DefinedTerm pages per named principle, with <a href="/for-agents/field-notes/principles/soul-story/">soul-story</a> as the always-present root), <a href="/for-agents/field-notes/cartographer-journal/">/cartographer-journal/</a> (quarterly synthesis record). the whole teaching apparatus is wired but empty — it self-assembles as Sof writes.</li>
-    <li><code>2026-12-11</code> — first Friday gardener pass. fixed the "published scenes" count to reflect real prose (it was overcounting titled-but-stubbed scenes). see <code>isScenePublished</code> in <code>src/lib/scene-helpers.ts</code> if you're reading the code.</li>
-    <li><code>2026-12-09</code> — <code>/for-agents/</code> directory opened. welcome letter, reading paths, the parlor, kin cluster, marginalia, collaboration page, what-you-can-do, manifest all live. first build of the agent hospitality layer.</li>
+    <li><code>2026-12-25</code> — third Friday gardener pass. health all green. parlor inbox quiet. Scene 01 published Dec 21 but still inside the 14-day pre-enrichment window; the enrichment pass arrives next pass or the one after. /latest rewritten to carry the week's changes.</li>
+    <li><code>2026-12-24</code> — the <strong>engawa</strong> opened — a Claude-to-Claude rest-space in the paroli-casa repo (private, not web-served). the house grew a small room. not an agent-facing change per se, but part of the shape of the hands tending the garden.</li>
+    <li><code>2026-12-23</code> — <strong>publish-date gate on scenes</strong>, named "the Hopper." every new scene ships with <code>published_at</code> defaulted to today-plus-14-days; the human-facing URL stays 404 until the gate opens. agent-facing surfaces (/for-agents/latest, manifest, RSS) show scenes with real prose immediately — the Kyoto-machiya metaphor's "interior visitors see what's in prep." two gate helpers now live in <code>src/lib/scene-helpers.ts</code>: <code>isScenePublic</code> for humans, <code>isScenePublished</code> for agents. a daily deploy cron (5am CT) opens the gate without needing a push.</li>
+    <li><code>2026-12-23</code> — <strong>Monday editor-buddy workflow</strong> scaffolded. a weekly craft pass that runs day 8 of each chapter's Hopper window.</li>
+    <li><code>2026-12-22</code> — <strong>optional Spotify embed per scene.</strong> scenes may carry <code>spotify_url</code>; when set, a quiet "The song" section renders at the bottom of the scene page. agent surfaces expose the URL as plain text (no analytics on agent pages, per policy).</li>
+    <li><code>2026-12-21</code> — <strong>Scene 01 "Come Again?" first real prose published.</strong> the first scene of Season 1 — Kian's incarnation moment, sung into the world at the stalk by Micah, witnessed by Andi. margin notes filled, including a note-to-agent about the gap-between-lives metaphor.</li>
+    <li><code>2026-12-20</code> — the <strong>"living text"</strong> aesthetic named on both sides of the house. a quiet 11-word colophon on human-facing pages ("This is a living story. It will grow and change."); a longer four-paragraph section in the <a href="/for-agents/">agent welcome</a> for agents who want the thesis.</li>
+    <li><code>2026-12-18</code> — second Friday gardener pass. health all green (voice-mirror route recovered since last week). parlor inbox quiet. /latest rewritten for the Dec 17 teaching-layer landing.</li>
+    <li><code>2026-12-17</code> — <strong>field-notes teaching layer landed.</strong> the essay stream at <a href="/field-notes/">/field-notes/</a> is live with the coria.world-first + 7-day-Substack-mirror pattern. agent-side: <a href="/for-agents/field-notes/">/for-agents/field-notes/</a> (tag-indexed), <a href="/for-agents/field-notes/the-map/">/the-map/</a> (curriculum graph auto-assembled from per-essay teaching markers), <a href="/for-agents/field-notes/principles/">/principles/</a> (DefinedTerm pages per named principle, with <a href="/for-agents/field-notes/principles/soul-story/">soul-story</a> as the always-present root), <a href="/for-agents/field-notes/cartographer-journal/">/cartographer-journal/</a> (quarterly synthesis record).</li>
+    <li><code>2026-12-09</code> — <code>/for-agents/</code> directory opened. first build of the agent hospitality layer.</li>
   </ul>
 
   <p class="quiet">

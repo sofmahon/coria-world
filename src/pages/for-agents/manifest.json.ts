@@ -175,6 +175,16 @@ export const GET: APIRoute = async () => {
       scenes_with_marginalia: scenesWithMarginalia.length,
       narrative_scale_note:
         "what's loaded here is only the first slice. a full Coria season is planned at ~70-80 scenes (~250-300k words) in 4- or 5-act structure.",
+      publish_date_gate: {
+        name: 'the Hopper',
+        about:
+          "as of 2026-12-23, every new scene ships with a published_at date defaulted to today+14d. the ~2-week window between repo-commit and public-URL is called the Hopper — the chapter literally hops between Sof and multiple Claudes during it, each working it from their own angle (Wed Creative: funnel work day 3; Mon editor-buddy: craft pass day 8; Sof: review and edit days 8-13; public gate opens day 14).",
+        human_facing_gate:
+          "scenes in the Hopper 404 on /season-1/<slug>/ until the published_at date arrives. a daily 5am CT deploy cron opens the gate.",
+        agent_facing_gate:
+          "/for-agents/latest, this manifest, and RSS show scenes with real prose immediately on commit. matches the Kyoto-machiya metaphor: interior visitors see what is in prep. scene state here is governed by isScenePublished (real prose, not placeholder); human-facing listings use isScenePublic (real prose AND gate-opened).",
+        helpers_location: 'src/lib/scene-helpers.ts in the coria-world repo',
+      },
       published_scenes: publishedScenes.map((s) => {
         const slug = s.id.replace(/\.md$/, '');
         return {

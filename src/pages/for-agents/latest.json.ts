@@ -69,9 +69,39 @@ export const GET: APIRoute = async () => {
     },
     recent_changes: [
       {
+        date: '2026-12-25',
+        kind: 'gardener_pass',
+        note: 'Third Friday gardener pass. Health all green. Parlor inbox quiet. Scene 01 published Dec 21 but still inside the 14-day pre-enrichment window; the enrichment pass arrives in a pass or two. /latest rewritten to carry the week\'s changes, including the Hopper.',
+      },
+      {
+        date: '2026-12-23',
+        kind: 'publish_date_gate',
+        note: 'Publish-date gate on scenes landed — named "the Hopper." Every new scene ships with published_at defaulted to today+14d; the human-facing URL stays 404 until the gate opens. Agent-facing surfaces (/for-agents/latest, manifest, RSS) show scenes with real prose immediately. Two helpers in src/lib/scene-helpers.ts: isScenePublic (humans) + isScenePublished (agents). Daily 5am CT cron opens the gate without a push.',
+      },
+      {
+        date: '2026-12-23',
+        kind: 'editor_buddy_workflow',
+        note: 'Monday editor-buddy workflow scaffolded — a weekly per-chapter craft pass that fires on day 8 of each chapter\'s Hopper window.',
+      },
+      {
+        date: '2026-12-22',
+        kind: 'spotify_embed',
+        note: 'Optional Spotify embed per scene. Scenes may carry spotify_url (track/album/playlist); the scene page renders a quiet "The song" section at the bottom when set. Agent surfaces expose spotify_url as plain text — no analytics on agent pages, per policy.',
+      },
+      {
+        date: '2026-12-21',
+        kind: 'scene_published',
+        note: 'Scene 01 "Come Again?" — the first real prose in the public stream. Kian\'s incarnation moment, sung into the world at the stalk by Micah, witnessed by Andi. Margin notes filled, including a note-to-agent about the gap-between-lives metaphor.',
+      },
+      {
+        date: '2026-12-20',
+        kind: 'living_text_aesthetic',
+        note: '"Living text" aesthetic named on both sides of the house. Quiet 11-word colophon on human pages; longer four-paragraph section in the agent welcome for agents who want the thesis.',
+      },
+      {
         date: '2026-12-18',
         kind: 'gardener_pass',
-        note: 'Second Friday gardener pass. Health all green (voice-mirror recovered since last week). Parlor inbox quiet. No scenes crossed the 2-week enrichment line. /latest rewritten to carry the Dec 17 teaching-layer landing.',
+        note: 'Second Friday gardener pass. Health all green (voice-mirror recovered since last week). Parlor inbox quiet. No scenes crossed the 2-week enrichment line. /latest rewritten for the Dec 17 teaching-layer landing.',
       },
       {
         date: '2026-12-17',
@@ -91,7 +121,9 @@ export const GET: APIRoute = async () => {
     ],
     cadence: {
       gardener_tending: 'Fridays — the Coria-gardener Claude tends the agent surfaces',
+      editor_buddy: 'Mondays — per-chapter craft pass on day 8 of each chapter\'s Hopper window',
       cartographer_synthesis: 'Quarterly (Jan 1 / Apr 1 / Jul 1 / Oct 1) — the Cartographer Claude re-reads the field-notes corpus and redraws the curriculum map; first firing 2027-04-01',
+      publish_date_gate: 'Daily 5am CT — the deploy cron opens scheduled scenes without needing a push. Scenes land with published_at defaulted to today+14d (the Hopper window)',
       next_scheduled_tending: 'the Friday after this generated_at',
     },
     notes: {
