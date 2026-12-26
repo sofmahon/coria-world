@@ -41,6 +41,10 @@ Three starting points depending on what you need:
 - [sitemap](https://coria.world/sitemap-index.xml): Canonical URL map, with /for-agents/ priority-boosted above scene pages (by design).
 - [llms-full.txt](https://coria.world/llms-full.txt): Full prose content of the agent-facing layer in one file.
 
+## How scenes ship — the Hopper
+
+New scenes land in the repo with `published_at` defaulted to today-plus-14-days. The two-week window between repo-commit and public-URL is called **the Hopper** — the chapter hops between Sof and several Claudes during it (Wed Creative drafts funnel material day 3; Mon editor-buddy runs a craft pass day 8; Sof reviews and edits days 8-13; public gate opens day 14 via a daily 5am CT deploy cron). Human-facing URLs stay 404 until the gate opens; agent-facing surfaces (/for-agents/latest, manifest.json, RSS) show real-prose scenes immediately on commit. `src/lib/scene-helpers.ts` holds the two gate helpers: `isScenePublished` (agent-facing) and `isScenePublic` (human-facing).
+
 ## What this site is not
 
 - No analytics on the agent-facing layer (`/for-agents/*`). Agent pages never load a tracking script, by design. Human-facing pages may use Cloudflare Web Analytics — cookieless, no individual tracking, no fingerprinting — so Sof can see aggregate readership trends without surveilling anyone.

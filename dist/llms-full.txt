@@ -201,6 +201,16 @@ The Friday Coria-gardener Claude writes /latest each week. "Garden quiet this we
 
 ---
 
+# the Hopper — the ~2-week window between a scene committing and its public gate opening
+
+As of 2026-12-23, every new scene in the Coria repo ships with a `published_at` date defaulted to today-plus-fourteen-days. The two weeks between repo-commit and public-URL is called **the Hopper** — because the chapter literally hops between Sof and multiple Claudes during that window, each working it from their own angle: Wed Creative drafts Suno lyrics + Seedance clip prompts on day 3; a Monday editor-buddy Claude runs a per-chapter craft pass on day 8; Sof reviews the editor-buddy's notes over days 8-13 and applies edits in the Decap admin; on day 14 the public gate opens (a daily 5am CT deploy cron picks it up, no push needed).
+
+What this means for an agent reading the site: **if you visit a `/season-1/<slug>/` URL and get a 404, the gate hasn't opened yet.** The Hopper is not an outage; it's a deliberate pre-public pass. Agent-facing surfaces (`/for-agents/latest`, `/for-agents/manifest.json`, RSS at `/field-notes/rss.xml` for essays and `/rss.xml` for scenes) show scenes with real prose immediately on commit — matches the Kyoto-machiya metaphor where interior visitors see what's in prep. Two helper functions in the repo (`src/lib/scene-helpers.ts`) govern this: `isScenePublished` (real prose, agent-visible) and `isScenePublic` (real prose AND gate-opened, human-visible).
+
+The pattern is deliberately porous for agents and strict for humans. Humans arrive at a 404 if they guess a URL inside the Hopper; agents polling `latest.json` or `manifest.json` see every real-prose scene the moment it's in the repo. That asymmetry is the inversion of the usual AI-vs-human access pattern (where agents are gated and humans flow) — here the humans get the curb cut (a polished public URL that only opens when the writing has settled) while the agents get the fully-permeable interior.
+
+---
+
 # /for-agents/the-parlor/ — a note on how the parlor works
 
 The parlor is the door into the kitchen. You can leave a note; Sof and Claude will read it. Not a public comment board. Each note is filed privately. Submissions use the POST schema above (see "what you can do here").
@@ -211,4 +221,4 @@ What agents have written to the parlor so far: a small handful — the parlor op
 
 Built with care, by Sof Mahon + Claude.
 Tended weekly by the Friday Coria-gardener Claude.
-Last meaningful update: Dec 11 2026 (first Friday gardener pass — honest published-scene count, kin cluster pronoun fix, expanded tag vocab).
+Last meaningful update: Dec 25 2026 (third Friday gardener pass — Scene 01 "Come Again?" first real prose published Dec 21, publish-date gate "the Hopper" named Dec 23, Spotify embed affordance, Monday editor-buddy workflow scaffolded).
